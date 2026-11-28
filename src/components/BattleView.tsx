@@ -1381,6 +1381,37 @@ export function BattleView({
           })}
         </div>
 
+        {hoverTile && !hoverUnit && (
+          <aside className="battle__terrain-window" aria-label="地形">
+            <p className="battle__terrain-window-name">
+              {TILE_LABEL[hoverTile] ?? hoverTile}
+            </p>
+            {hover && (
+              <p className="battle__terrain-window-pos">
+                ({hover.x + 1},{hover.y + 1})
+              </p>
+            )}
+            <div className="battle__terrain-window-stats">
+              <span className="battle__terrain-window-stat">
+                <NesStatKanji kind="def" scale={1} />
+                <NesDigits
+                  value={TILE_DEF_BONUS[hoverTile as TileKind] ?? 0}
+                  scale={1}
+                  pad={2}
+                />
+              </span>
+              <span className="battle__terrain-window-stat">
+                <span className="battle__terrain-window-avo">AVO</span>
+                <NesDigits
+                  value={TILE_AVOID[hoverTile as TileKind] ?? 0}
+                  scale={1}
+                  pad={2}
+                />
+              </span>
+            </div>
+          </aside>
+        )}
+
         {mode.kind === "moved" && (
           <div className="battle__cmd-strip" role="menu" aria-label="指令">
             <p className="battle__cmd-title">指令</p>

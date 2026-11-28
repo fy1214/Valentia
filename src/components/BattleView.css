@@ -224,6 +224,53 @@
   margin-left: 0.15rem;
 }
 
+/* Gaiden map terrain window — DEF/AVO on hover (empty cell) */
+.battle__terrain-window {
+  position: absolute;
+  left: 0.45rem;
+  bottom: 3.1rem;
+  z-index: 9;
+  min-width: 7.5rem;
+  padding: 0.4rem 0.45rem 0.45rem;
+  background: #000068;
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
+  color: #f8f8f8;
+  pointer-events: none;
+}
+
+.battle__terrain-window-name {
+  margin: 0 0 0.15rem;
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  color: #f8d030;
+}
+
+.battle__terrain-window-pos {
+  margin: 0 0 0.25rem;
+  font-size: 0.38rem;
+  opacity: 0.75;
+}
+
+.battle__terrain-window-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.battle__terrain-window-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.battle__terrain-window-avo {
+  font-size: 0.4rem;
+  letter-spacing: 0.08em;
+  color: #f8d030;
+}
+
 .battle__cmd-strip {
   position: absolute;
   right: 0.45rem;

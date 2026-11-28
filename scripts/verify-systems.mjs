@@ -1956,6 +1956,25 @@ mustInclude(
   "cmd-strip-talk-window",
 );
 mustInclude(
+  "src/components/BattleView.tsx",
+  [
+    "battle__terrain-window",
+    "TILE_DEF_BONUS",
+    "TILE_AVOID",
+    "NesStatKanji",
+  ],
+  "terrain-window-hud",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".battle__terrain-window",
+    'url("/art/talk-window.png")',
+    "battle__terrain-window-avo",
+  ],
+  "terrain-window-chrome",
+);
+mustInclude(
   "src/components/WorldMapView.css",
   [
     ".wmap__shop",
