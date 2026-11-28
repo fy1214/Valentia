@@ -1867,6 +1867,18 @@ mustInclude(
   "monster-32-oam-assemble",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "INFANTRY_32",
+    "assemble_infantry_frame",
+    '"fighter"',
+    '"mercenary"',
+    '"soldier"',
+    '"dread_fighter"',
+  ],
+  "infantry-32-oam-assemble",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".battle__cmd-strip",

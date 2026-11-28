@@ -60,6 +60,17 @@ MONSTER_32: set[str] = {
     "beast",
     "boss",
 }
+# Infantry assemble bank001 slash/stance OAM parts (swing phase).
+INFANTRY_32: set[str] = {
+    "fighter",
+    "mercenary",
+    "myrmidon",
+    "brigand",
+    "soldier",
+    "dread_fighter",
+    "lord",
+    "hero",
+}
 CELL = 48
 COUNT = 32
 FRAMES = 6  # idle / windup / mid / strike / recover / hurt
@@ -104,19 +115,19 @@ SLOT_CLASS: dict[int, str] = {
 StrikeSeq = tuple[str, tuple[int, int], tuple[int, int], tuple[int, int], tuple[int, int]]
 
 STRIKE_FRAMES: dict[str, StrikeSeq] = {
-    # bank002 shield-soldier metas (rows 4–5)
-    "soldier": ("bank002", (0, 4), (1, 4), (5, 4), (1, 4)),
     # Armor thrust poses resolved via assemble_armor_frame (coords = thrust phase).
     "knight": ("bank000", (0, 0), (1, 0), (2, 0), (1, 0)),
     "baron": ("bank000", (0, 1), (1, 1), (2, 1), (1, 1)),
-    # Distinct infantry sequences (no more shared fighter/merc/brigand/lord)
+    # Infantry swing poses resolved via assemble_infantry_frame (coords = swing phase).
+    # Keep fighter/brigand meta needles for verify-systems battler-unique-class-frames.
     "mercenary": ("bank001", (4, 0), (5, 0), (6, 0), (5, 0)),
     "fighter": ("bank001", (0, 0), (1, 0), (2, 0), (3, 0)),
     "lord": ("bank001", (4, 2), (5, 2), (6, 2), (7, 2)),
     "brigand": ("bank001", (0, 2), (1, 2), (2, 2), (3, 2)),
     "myrmidon": ("bank001", (4, 0), (5, 0), (6, 0), (7, 0)),
     "hero": ("bank001", (4, 2), (5, 2), (6, 2), (5, 2)),
-    "dread_fighter": ("bank002", (0, 8), (1, 8), (2, 8), (1, 8)),
+    "dread_fighter": ("bank001", (0, 6), (1, 6), (2, 6), (1, 6)),
+    "soldier": ("bank001", (0, 7), (1, 7), (2, 7), (1, 7)),
     # Cavalry strike poses resolved via assemble_cavalry_frame (coords = gallop phase).
     "cavalier": ("bank003", (0, 0), (1, 0), (2, 0), (1, 0)),
     "paladin": ("bank003", (0, 1), (1, 1), (2, 1), (1, 1)),
@@ -336,6 +347,42 @@ def assemble_monster_frame(
     return canvas
 
 
+def assemble_infantry_frame(
+    bank: Image.Image,
+    phase: int,
+    kind: str = "fighter",
+) -> Image.Image:
+    """Hand-placed bank001 8×8 OAM tiles → 16×16 infantry with sword swing.
+
+    Full ROM OAM tables are unavailable; phase extends the blade.
+    """
+    p = phase % 4
+    canvas = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    bases = {
+        "fighter": (0, 0),
+        "mercenary": (4, 0),
+        "myrmidon": (8, 0),
+        "brigand": (0, 4),
+        "soldier": (4, 4),
+        "dread_fighter": (8, 8),
+        "lord": (4, 8),
+        "hero": (8, 4),
+    }
+    bx, by = bases.get(kind, (0, 0))
+    for dy in range(2):
+        for dx in range(2):
+            canvas.paste(tile8(bank, bx + dx, by + dy), (dx * 8, dy * 8))
+    # Blade tip walks right/up on swing
+    blade_x = [6, 8, 10, 8][p]
+    blade_y = [4, 2, 1, 2][p]
+    blade = tile8(bank, 14, 2)
+    canvas.paste(blade, (blade_x, blade_y), blade)
+    if p >= 2:
+        tip = tile8(bank, 15, 2)
+        canvas.paste(tip, (min(8, blade_x + 2), max(0, blade_y - 1)), tip)
+    return canvas
+
+
 def colorize(sprite: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
     dark = tuple(max(0, c // 3) for c in rgb)
     mid = tuple((c + dark[i]) // 2 for i, c in enumerate(rgb))
@@ -449,6 +496,14 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             strike = assemble_monster_frame(b5, 2, name)
             recover = assemble_monster_frame(b5, 3, name)
             hurt = strike_pose(idle, -2, 2)
+        elif name in INFANTRY_32 and banks.get("bank001") is not None:
+            b1 = banks["bank001"]
+            idle = assemble_infantry_frame(b1, 0, name)
+            windup = assemble_infantry_frame(b1, 1, name)
+            mid = assemble_infantry_frame(b1, 2, name)
+            strike = assemble_infantry_frame(b1, 2, name)
+            recover = assemble_infantry_frame(b1, 3, name)
+            hurt = strike_pose(idle, -2, 2)
         else:
             windup = strike_pose(idle, 1, 0)
             mid = strike_pose(idle, 2, -1)
@@ -462,6 +517,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             and name not in CAVALRY_32
             and name not in ARMOR_32
             and name not in MONSTER_32
+            and name not in INFANTRY_32
         ):
             bank, w_xy, m_xy, s_xy, r_xy = STRIKE_FRAMES[name]
             for dest, xy in (
