@@ -734,9 +734,11 @@
   max-width: min(420px, 94vw);
   max-height: min(86vh, 720px);
   overflow: auto;
-  background: #000080 !important;
-  border: 4px solid #f8f8f8 !important;
-  box-shadow: 4px 4px 0 #000 !important;
+  background: #000068 !important;
+  /* bank000 talk-window — Gaiden deploy/编制 chrome */
+  border: 8px solid transparent !important;
+  border-image: url("/art/talk-window.png") 8 fill;
+  box-shadow: none !important;
   border-radius: 0 !important;
   font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
 }
@@ -2500,8 +2502,9 @@
   font-weight: 400 !important;
 }
 .deploy {
-  background: #000080;
-  border: 4px solid #f8f8f8;
+  background: #000068;
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
   color: #f8f8f8;
 }
 

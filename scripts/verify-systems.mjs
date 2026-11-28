@@ -2099,6 +2099,24 @@ mustInclude(
   "map-title-dmc",
 );
 mustInclude(
+  "src/components/EndingView.css",
+  [
+    ".ending__crawl",
+    'url("/art/talk-window.png")',
+    "ending cast crawl chrome",
+  ],
+  "ending-talk-window",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".deploy",
+    'url("/art/talk-window.png")',
+    "deploy/编制 chrome",
+  ],
+  "deploy-talk-window",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",
