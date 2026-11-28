@@ -1760,8 +1760,28 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
-  ["bank006", "bank007", "meta32", "FLYING_32"],
+  [
+    "bank006",
+    "bank007",
+    "meta32",
+    "FLYING_32",
+    "assemble_flier_frame",
+    '"pegasus_knight"',
+    '"gargoyle"',
+  ],
   "battler-bank006-007",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    'FLYING_32: set[str] = {',
+    '"pegasus_knight"',
+    '"falcon_knight"',
+    '"gargoyle"',
+    '"deathgoyle"',
+    "assemble_flier_frame",
+  ],
+  "flying-32-oam-assemble",
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
@@ -1849,7 +1869,7 @@ mustInclude(
 );
 mustInclude(
   "src/components/CombatHud.tsx",
-  ["ExpGainToast", "NesLabel", "NesDigits", 'kind="exp"'],
+  ["ExpGainToast", "NesLabel", "NesDigits", 'kind="exp"', "NesExpBar"],
   "exp-gain-toast-component",
 );
 mustInclude(
@@ -1973,8 +1993,29 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-battle-terrain.py",
-  ["bank015", "meta16_chr", "CASTLE_CHR", "SHRINE_CHR"],
+  [
+    "bank015",
+    "meta16_chr",
+    "CASTLE_CHR",
+    "SHRINE_CHR",
+    "LANDMARK_VILLAGE",
+    "LANDMARK_FORT",
+    "nes-buildings",
+    "compose_village",
+    "compose_fort",
+  ],
   "battle-terrain-bank015-landmarks",
+);
+mustInclude(
+  "scripts/build-battle-terrain.py",
+  [
+    "world-landmarks.png",
+    "nes-buildings.png",
+    "landmark_icon",
+    "LANDMARK_VILLAGE = 4",
+    "LANDMARK_FORT = 7",
+  ],
+  "battle-terrain-village-fort-chr",
 );
 mustInclude(
   "src/components/BattleView.css",
@@ -2013,8 +2054,25 @@ mustInclude(
 );
 mustInclude(
   "src/components/NesHudGlyphs.tsx",
-  ["NesCaret", "ROWS = 3", "combat-ui.png"],
+  [
+    "NesCaret",
+    "ROWS = 3",
+    "combat-ui.png",
+    "NesExpBar",
+    "NesStatKanji",
+    "STAT_KANJI_COL",
+  ],
   "nes-hud-glyphs",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["NesExpBar", "unit-card__stats", "NesStatKanji", "NesCaret"],
+  "nes-unit-card-exp-bar",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["nes-exp-bar", "unit-card__stats", "unit-card__stat", "battle__hud-stat"],
+  "nes-unit-card-exp-css",
 );
 {
   const buf = readFileSync(join(root, "public/art/combat-ui.png"));
