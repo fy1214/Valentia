@@ -127,6 +127,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     # Sexdecary temple-glint pip — denser face OAM (full ROM tables still WEAK)
     temple_glint = meta16(im, mx, my).crop((0, 0, 8, 8))
     out.paste(temple_glint, (0, 4), temple_glint)
+    # Septendecary cheek-flare pip — denser face OAM (full ROM tables still WEAK)
+    cheek_flare = meta16(im, mx + 2, my + 1).crop((0, 0, 8, 8))
+    out.paste(cheek_flare, (20, 12), cheek_flare)
     return out
 
 
@@ -232,7 +235,7 @@ def main() -> None:
         f"bank003+009+010 tertiary-pip=True quaternary-cheek-pip=True "
         f"quinary-temple-jaw-pip=True senary-chin-ear-pip=True "
         f"septenary-brow-collar-pip=True octonary-nose-cheek-pip=True "
-        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True undenary-chin-flare-pip=True duodenary-cheek-glint-pip=True tridecary-brow-glint-pip=True tetradecary-nose-glint-pip=True quindecary-lip-glint-pip=True sexdecary-temple-glint-pip=True"
+        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True undenary-chin-flare-pip=True duodenary-cheek-glint-pip=True tridecary-brow-glint-pip=True tetradecary-nose-glint-pip=True quindecary-lip-glint-pip=True sexdecary-temple-glint-pip=True septendecary-cheek-flare-pip=True"
     )
 
 
