@@ -2179,6 +2179,9 @@ mustInclude(
     "Quaternary wing-edge spark OAM on flap",
     "Quaternary staff-flare OAM on cast",
     "Quaternary fang-glint OAM on lurch",
+    "Quaternary bless-spark OAM on raise",
+    "Quaternary bowtip glint OAM on draw",
+    "Quaternary step-dust OAM under carry",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
