@@ -33,6 +33,9 @@ FRAME_OFF_SEPT_TILE = (10, 24)
 # Octonary SE tip pip (raw 8×8 CHR) — denser blink OAM (full ROM still WEAK)
 FRAME_ON_OCT_TILE = (5, 24)
 FRAME_OFF_OCT_TILE = (15, 24)
+# Nonary NW tip pip (raw 8×8 CHR) — denser blink OAM (full ROM still WEAK)
+FRAME_ON_NON_TILE = (1, 24)
+FRAME_OFF_NON_TILE = (11, 24)
 
 
 def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -113,15 +116,34 @@ def compose_frame_oct(
     return out
 
 
+def compose_frame_non(
+    bank: Image.Image,
+    base_xy: tuple[int, int],
+    over_xy: tuple[int, int],
+    pip_xy: tuple[int, int],
+    quat_xy: tuple[int, int],
+    quin_xy: tuple[int, int],
+    sen_xy: tuple[int, int],
+    sept_tile: tuple[int, int],
+    oct_tile: tuple[int, int],
+    non_tile: tuple[int, int],
+) -> Image.Image:
+    out = compose_frame_oct(bank, base_xy, over_xy, pip_xy, quat_xy, quin_xy, sen_xy, sept_tile, oct_tile)
+    # Nonary NW tip pip — denser blink OAM (full ROM cursor tables still WEAK)
+    nw = tile8(bank, *non_tile)
+    out.paste(nw, (0, 0), nw)
+    return out
+
+
 def main() -> None:
     if not BANK.exists():
         raise SystemExit(f"missing {BANK}")
     bank = Image.open(BANK).convert("RGBA")
-    on = compose_frame_oct(
-        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE, FRAME_ON_OCT_TILE
+    on = compose_frame_non(
+        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE, FRAME_ON_OCT_TILE, FRAME_ON_NON_TILE
     )
-    off = compose_frame_oct(
-        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE, FRAME_OFF_OCT_TILE
+    off = compose_frame_non(
+        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE, FRAME_OFF_OCT_TILE, FRAME_OFF_NON_TILE
     )
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
     atlas.paste(on, (0, 0))
@@ -134,7 +156,8 @@ def main() -> None:
         "quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True "
         "septenary-ne-tip-pip=True "
-        "octonary-se-tip-pip=True"
+        "octonary-se-tip-pip=True "
+        "nonary-nw-tip-pip=True"
     )
 
 
