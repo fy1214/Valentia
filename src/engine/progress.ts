@@ -372,10 +372,10 @@ export function loadProgress(): CampaignProgress | null {
     if (!data.locationIdCelica) data.locationIdCelica = START_NODES.celica;
     const almN = CAMPAIGN_NODES[data.locationIdAlm];
     const celN = CAMPAIGN_NODES[data.locationIdCelica];
-    if (data.mapXAlm == null) data.mapXAlm = data.mapX ?? almN?.x ?? 12;
-    if (data.mapYAlm == null) data.mapYAlm = data.mapY ?? almN?.y ?? 82;
-    if (data.mapXCelica == null) data.mapXCelica = data.mapX ?? celN?.x ?? 88;
-    if (data.mapYCelica == null) data.mapYCelica = data.mapY ?? celN?.y ?? 88;
+    if (data.mapXAlm == null) data.mapXAlm = data.mapX ?? almN?.x ?? 26;
+    if (data.mapYAlm == null) data.mapYAlm = data.mapY ?? almN?.y ?? 88;
+    if (data.mapXCelica == null) data.mapXCelica = data.mapX ?? celN?.x ?? 50;
+    if (data.mapYCelica == null) data.mapYCelica = data.mapY ?? celN?.y ?? 90;
     if (!data.equipment) data.equipment = {};
     if (!data.bags) data.bags = {};
     if (!data.fallen) data.fallen = [];

@@ -35,7 +35,7 @@ const NES_OVERWORLD_ART = "/art/world-map-fe2.png";
 
 const STEP = 1.6;
 const ENTER_RADIUS = 4.2;
-const BOUNDS = { minX: 4, maxX: 96, minY: 6, maxY: 94 };
+const BOUNDS = { minX: 20, maxX: 60, minY: 2, maxY: 94 };
 
 function clamp(n: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, n));
