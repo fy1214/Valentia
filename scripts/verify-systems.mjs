@@ -1938,6 +1938,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesPulseDutySequencerClockStep",
+    "masks[d]!",
+    "high",
+  ],
+  "nes-2a03-pulse-duty-sequencer",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",

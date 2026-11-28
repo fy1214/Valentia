@@ -40,6 +40,25 @@ export function nesPulseDutyFromReg(bits67: number): DutyCycle {
   return ([0.125, 0.25, 0.5, 0.75] as const)[sel]!;
 }
 
+/**
+ * One pulse duty sequencer clock (2A03). The hardware walks an 8-step
+ * sequence; duty select 0–3 chooses how many of those steps are high
+ * (12.5%/25%/50%/75%). Returns next step and whether the DAC is high.
+ * Still WEAK vs authentic NSF — no ROM phrase tables.
+ */
+export function nesPulseDutySequencerClockStep(
+  step: number,
+  dutySelect: number,
+): { step: number; high: boolean } {
+  const s = ((step | 0) % 8 + 8) % 8;
+  const next = (s + 1) % 8;
+  const d = Math.max(0, Math.min(3, dutySelect | 0));
+  // Hardware sequences (high steps): 0→bit0, 1→bits0–1, 2→bits0–3, 3→bits0–5
+  const masks = [0b00000001, 0b00000011, 0b00001111, 0b00111111] as const;
+  const high = ((masks[d]! >> s) & 1) === 1;
+  return { step: next, high };
+}
+
 function periodicDuty(ac: AudioContext, duty: DutyCycle): PeriodicWave {
   let wave = dutyWaves.get(duty);
   if (wave) return wave;
