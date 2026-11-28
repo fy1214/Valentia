@@ -2681,6 +2681,7 @@ mustInclude(
     "septendecary-secondary-slash-pip=True",
     "octodecary-tertiary-gash-pip=True",
     "novemdecary-quaternary-bruise-pip=True",
+    "vigesimal-quinary-welt-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
