@@ -20,6 +20,10 @@ CASTLE_OVERLAY_CHR = (2, 10)
 # Dense water ripple + swamp reed overlays
 WATER_OVERLAY_CHR = (1, 6)
 SWAMP_REED_CHR = (0, 6)
+# Dense sand grain + shrine glow + warp ring overlays
+SAND_OVERLAY_CHR = (3, 6)
+SHRINE_GLOW_CHR = (3, 8)
+WARP_RING_CHR = (4, 8)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -146,6 +150,9 @@ def main() -> None:
     ripple = meta16_chr(bank15, *WATER_OVERLAY_CHR)
     water.paste(ripple, (0, 0), ripple)
     shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
+    # Dense shrine: base + glow accent
+    shrine_glow = meta16_chr(bank15, *SHRINE_GLOW_CHR)
+    shrine_tile.paste(shrine_glow, (0, 0), shrine_glow)
     # Dense forest: nes forest base + bank015 canopy overlay
     forest = tile(nes, 1, 3).copy()
     canopy = meta16_chr(bank15, *FOREST_OVERLAY_CHR)
@@ -162,6 +169,14 @@ def main() -> None:
     swamp = compose_swamp(water, plains)
     reeds = meta16_chr(bank15, *SWAMP_REED_CHR)
     swamp.paste(reeds, (0, 0), reeds)
+    # Dense sand: nes sand + grain overlay
+    sand = tile(nes, 2, 15).copy()
+    grain = meta16_chr(bank15, *SAND_OVERLAY_CHR)
+    sand.paste(grain, (0, 0), grain)
+    # Dense warp: concentric ring compose + CHR ring overlay
+    warp = compose_warp(shrine_tile.copy())
+    warp_ring = meta16_chr(bank15, *WARP_RING_CHR)
+    warp.paste(warp_ring, (0, 0), warp_ring)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
         plains,  # 0 plains
@@ -170,11 +185,11 @@ def main() -> None:
         compose_fort(plains, landmarks),  # 3 fort — landmark fort icon
         compose_village(plains, landmarks, buildings),  # 4 village — landmark + nes-buildings
         water,  # 5 water — dense ripple overlay
-        tile(nes, 2, 15),  # 6 sand
+        sand,  # 6 sand — dense grain overlay
         castle,  # 7 castle — dense parapet overlay
-        shrine_tile,  # 8 shrine
+        shrine_tile,  # 8 shrine — dense glow overlay
         swamp,  # 9 swamp — dense reed overlay
-        compose_warp(shrine_tile.copy()),  # 10 warp
+        warp,  # 10 warp — dense ring overlay
     ]
     kinds = [
         "plains",

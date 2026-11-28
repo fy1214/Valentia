@@ -2175,6 +2175,18 @@ mustInclude(
   "water-swamp-dense",
 );
 mustInclude(
+  "scripts/build-battle-terrain.py",
+  [
+    "SAND_OVERLAY_CHR",
+    "SHRINE_GLOW_CHR",
+    "WARP_RING_CHR",
+    "dense grain overlay",
+    "dense glow overlay",
+    "dense ring overlay",
+  ],
+  "sand-shrine-warp-dense",
+);
+mustInclude(
   "src/engine/sfx.ts",
   [
     "type NoiseOpts",
