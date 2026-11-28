@@ -37,6 +37,8 @@ BOLT_PIP = (3, 24)
 STUD_PIP = (0, 25)
 # Tridecary rivet pip — denser dialog chrome (full ROM OAM still WEAK)
 RIVET_PIP = (1, 25)
+# Tetradecary peg pip — denser dialog chrome (full ROM OAM still WEAK)
+PEG_PIP = (3, 25)
 BORDER = (248, 248, 248, 255)
 INNER = (0, 0, 104, 255)  # matches .talk-box #000068
 
@@ -104,6 +106,7 @@ def main() -> None:
     bolt = tile8(bank, *BOLT_PIP)
     stud = tile8(bank, *STUD_PIP)
     rivet = tile8(bank, *RIVET_PIP)
+    peg = tile8(bank, *PEG_PIP)
 
     def with_pip(base: Image.Image, pip: Image.Image, at=(0, 0)) -> Image.Image:
         out = base.copy()
@@ -133,6 +136,7 @@ def main() -> None:
         out.paste(stud, (0, 0), stud)
         # Tridecary rivet pip (full ROM dialog OAM still WEAK)
         out.paste(rivet, (2, 0), rivet)
+        out.paste(peg, (6, 2), peg)
         return out
 
     tiles = {
@@ -160,7 +164,7 @@ def main() -> None:
         "septenary-corner-spark-pip=True "
         "octonary-rim-pip=True "
         "nonary-hinge-pip=True "
-        "denary-latch-pip=True undenary-bolt-pip=True duodenary-stud-pip=True tridecary-rivet-pip=True"
+        "denary-latch-pip=True undenary-bolt-pip=True duodenary-stud-pip=True tridecary-rivet-pip=True tetradecary-peg-pip=True"
     )
 
 
