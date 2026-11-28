@@ -107,12 +107,50 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "est",
     },
   ],
+  "alm-south-zofia-2": [
+    {
+      enemyId: "clair",
+      speakers: ["alm"],
+      lines: ["克莱尔：「解放军的骑士克莱尔——请让我同行。」"],
+      recruitId: "clair",
+    },
+  ],
+  "alm-deliverance": [
+    {
+      enemyId: "clive",
+      speakers: ["alm"],
+      lines: ["克莱夫：「为了索菲亚。解放军欢迎你们。」"],
+      recruitId: "clive",
+    },
+    {
+      enemyId: "forsyth",
+      speakers: ["alm", "clive"],
+      lines: ["福赛斯：「克莱夫大人！……我也加入。」"],
+      recruitId: "forsyth",
+    },
+  ],
   "alm-desaix": [
     {
       enemyId: "mathilda",
       speakers: ["alm", "clive"],
       lines: ["玛希尔达：「克莱夫……？谢谢你们来救我。」"],
       recruitId: "mathilda",
+    },
+  ],
+  "alm-sluice": [
+    {
+      enemyId: "python",
+      speakers: ["alm", "clive", "forsyth"],
+      lines: ["派森：「别指望我冲在最前面。」"],
+      recruitId: "python",
+    },
+  ],
+  "alm-rigel-forest": [
+    {
+      enemyId: "luthier",
+      speakers: ["alm"],
+      lines: ["琉希尔：「……我在找妹妹。路上就麻烦你们了。」"],
+      recruitId: "luthier",
     },
   ],
   "alm-last-bastion": [

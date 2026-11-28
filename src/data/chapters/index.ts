@@ -187,7 +187,9 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("clive", "player", 6, 6),
+      // Clive & Forsyth hold the hideout — Talk (Alm) to join Deliverance.
+      unitFromCharacter("clive", "enemy", 6, 3),
+      unitFromCharacter("forsyth", "enemy", 7, 3),
       ...foes([
         ["e1", "帝国兵", "soldier", 9, 2],
         ["e2", "重装", "knight", 10, 3],
@@ -342,7 +344,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [2, 6],
         [5, 7],
       ]),
-      unitFromCharacter("clair", "player", 6, 6),
+      // Clair flies in to aid Alm — Talk to recruit (Gaiden).
+      unitFromCharacter("clair", "enemy", 6, 3),
       ...foes([
         ["e1", "重装", "knight", 9, 2],
         ["e2", "法师", "mage_m", 11, 3],
@@ -368,8 +371,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 7],
         [5, 7],
       ]),
-      unitFromCharacter("clive", "player", 6, 8),
-      unitFromCharacter("forsyth", "player", 7, 8),
       // Mathilda imprisoned by Desaix — Talk (Clive/Alm) to recruit (Gaiden).
       unitFromCharacter("mathilda", "enemy", 8, 1),
       ...foes([
@@ -397,7 +398,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("clive", "player", 6, 7),
       ...foes([
         ["e1", "守门兵", "soldier", 10, 2],
         ["e2", "弓兵", "archer", 11, 3],
@@ -448,7 +448,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("python", "player", 6, 7),
+      // Python lounges at the sluice — Talk (Alm/Clive) to recruit.
+      unitFromCharacter("python", "enemy", 6, 3),
       ...foes([
         ["e1", "帝国兵", "soldier", 10, 2],
         ["e2", "弓兵", "archer", 11, 3],
@@ -473,8 +474,7 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [2, 6],
         [5, 7],
       ]),
-      unitFromCharacter("python", "player", 6, 7),
-      unitFromCharacter("luthier", "player", 1, 7),
+      unitFromCharacter("luthier", "enemy", 1, 3),
       ...foes([
         ["e1", "利格尔兵", "soldier", 10, 2],
         ["e2", "女巫", "mage_f", 11, 3],
@@ -701,7 +701,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("saber", "player", 6, 7),
       ...foes([
         ["e1", "海盗", "brigand", 10, 2],
         ["e2", "海盗", "fighter", 11, 3],
