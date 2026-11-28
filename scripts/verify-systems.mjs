@@ -2822,6 +2822,9 @@ mustInclude(
     "tertiary-pip=True",
     "Dense tertiary talk-window pip",
     "full ROM dialog OAM still WEAK",
+    "INNER_PIP",
+    "Quaternary inner corner pip",
+    "quaternary-inner-pip=True",
   ],
   "talk-window-tertiary-pip",
 );
