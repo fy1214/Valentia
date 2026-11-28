@@ -485,8 +485,15 @@ mustInclude(
     "celica-pirate",
     'recruitId: "valbar"',
     'recruitId: "kamui"',
+    "alm-last-bastion",
+    'recruitId: "mycen"',
   ],
   "talk-recruit-gaiden",
+);
+mustInclude(
+  "scripts/import-fe2-maps.mjs",
+  ['"alm-thieves-shrine": "cave-room"', "tiny prop TMX"],
+  "fe2-map-links",
 );
 mustInclude(
   "scripts/verify-dual-clear.mjs",

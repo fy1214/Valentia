@@ -1175,7 +1175,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     "最后堡垒",
     [
       ...almParty([[2, 8], [3, 8], [4, 8], [1, 7], [5, 7]]),
-      unitFromCharacter("mycen", "player", 6, 8),
+      // Mycen returns for the final Alm push — Talk (Alm) if not yet recruited.
+      unitFromCharacter("mycen", "enemy", 6, 4),
       ...foes([
         ["e1", "帝国残兵", "knight", 7, 2],
         ["e2", "帝国残兵", "sniper", 8, 3],

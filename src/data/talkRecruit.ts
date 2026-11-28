@@ -115,6 +115,14 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "mathilda",
     },
   ],
+  "alm-last-bastion": [
+    {
+      enemyId: "mycen",
+      speakers: ["alm"],
+      lines: ["迈森：「阿尔姆……你已经能独当一面了。这把剑，借你一用。」"],
+      recruitId: "mycen",
+    },
+  ],
   "alm-nuibaba": [
     {
       enemyId: "tatiana",

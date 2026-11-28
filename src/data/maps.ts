@@ -1,17 +1,5 @@
 /** Auto-generated from fe2 TMX — run scripts/import-fe2-maps.mjs */
 export const MAPS = {
-  "alm-thieves-shrine": [
-    "mmSSSSSSmmmmmm",
-    "mS........SSmm",
-    "S....ff....SSm",
-    "S.....F.....Sm",
-    "S...........Sm",
-    "SS....vv....SS",
-    "mS..........Sm",
-    "mmS...FF...Smm",
-    "mmmSSSSSSSSmmm",
-    "mmmmmmmmmmmmmm"
-  ],
   "alm-ram-valley": [
     "mmmmmmmmmmmmmm",
     "mmfff....fffmm",
@@ -84,17 +72,17 @@ export const MAPS = {
     "mmmffffffmmmmm",
     "mmmmmmmmmmmmmm"
   ],
-  "celica-mila-statue": [
-    "mmSSSSSSSSSSmm",
-    "mS..........Sm",
-    "S....ffff....S",
-    "S...ffSSff...S",
-    "S....FSSF....S",
-    "S.....SS.....S",
-    "SS....vv....SS",
-    "mS..........Sm",
-    "mmS...FF...Smm",
-    "mmmSSSSSSSSmmm"
+  "celica-arena": [
+    "cccccccccccccc",
+    "c............c",
+    "c..ff....ff..c",
+    "c............c",
+    "c.....FF.....c",
+    "c..vv....vv..c",
+    "c............c",
+    "c..ff....ff..c",
+    "c............c",
+    "cccccccccccccc"
   ],
   "celica-mouth": [
     "mmmmmmmmmmmmmm",
@@ -120,17 +108,17 @@ export const MAPS = {
     "..SSSSSSSSSS..",
     ".............."
   ],
-  "celica-arena": [
-    "cccccccccccccc",
-    "c............c",
-    "c..ff....ff..c",
-    "c............c",
-    "c.....FF.....c",
-    "c..vv....vv..c",
-    "c............c",
-    "c..ff....ff..c",
-    "c............c",
-    "cccccccccccccc"
+  "celica-mila-statue": [
+    "mmSSSSSSSSSSmm",
+    "mS..........Sm",
+    "S....ffff....S",
+    "S...ffSSff...S",
+    "S....FSSF....S",
+    "S.....SS.....S",
+    "SS....vv....SS",
+    "mS..........Sm",
+    "mmS...FF...Smm",
+    "mmmSSSSSSSSmmm"
   ],
   "ch1": [
     "ffffffffffffffff",
@@ -566,6 +554,23 @@ export const MAPS = {
     "ffffffffffffffffffffffff",
     "ffffffffffffffffffffffff",
     "ffffffffffffffffffffffff"
+  ],
+  "alm-thieves-shrine": [
+    "...........ff...",
+    "..ffffffffffff..",
+    "...........ff...",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    "..ffffffffffff..",
+    ".fffff.ff.fffff.",
+    ".......ff......."
   ],
   "celica-mila": [
     "cccccccccccccccccccfff.f",

@@ -43,7 +43,8 @@ const LINKS = {
   "celica-grieth": "grieths-citadel",
   "celica-dolth": "dolth-keep",
   "celica-mire": "dead-mans-mire",
-  // mouth-of-truth / white-door / statue-of-mila are tiny prop TMX — use templates
+  // mouth-of-truth / white-door / statue-of-mila are tiny prop TMX — keep hand layouts
+  "alm-thieves-shrine": "cave-room",
   "celica-mila": "temple-of-mila",
   "celica-duma-tower-1": "duma-tower-1",
   "celica-duma-tower": "duma-tower-2",
