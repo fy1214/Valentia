@@ -196,6 +196,15 @@ FRAME_VIG20 = [
     ("bank008", 3, 11),
     ("bank008", 5, 11),
 ]
+# Unvigesimal SE tip pip (8×8) — denser spell OAM (full ROM tables still WEAK)
+FRAME_UNV21 = [
+    ("bank008", 7, 11),
+    ("bank008", 0, 12),
+    ("bank008", 1, 12),
+    ("bank008", 2, 12),
+    ("bank008", 7, 11),
+    ("bank008", 1, 12),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -375,6 +384,12 @@ def main() -> None:
         v20p = tile8(banks[vb20], vx20, vy20)
         # Vigesimal NW tip pip (full ROM spell OAM still WEAK)
         composed.paste(v20p, (0, 0), v20p)
+        ub21, ux21, uy21 = FRAME_UNV21[i]
+        if ub21 not in banks:
+            banks[ub21] = Image.open(ART / f"{ub21}.png").convert("RGBA")
+        u21p = tile8(banks[ub21], ux21, uy21)
+        # Unvigesimal SE tip pip (full ROM spell OAM still WEAK)
+        composed.paste(u21p, (4, 4), u21p)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -389,7 +404,7 @@ def main() -> None:
         f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True septenary-sw-mid-pip=True octonary-ne-mid-pip=True "
-        "nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True "
+        "nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True "
         "bank008=impact"
     )
 
