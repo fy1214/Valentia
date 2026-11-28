@@ -62,6 +62,9 @@ def assemble_face(im: Image.Image, mx: int, my: int, tw: int, th: int) -> Image.
     # Octonary nose-bridge pip — denser talk-face OAM (full ROM tables still WEAK)
     nose = meta16(im, mx + 1, my + 1).crop((4, 0, 12, 8))
     out.paste(nose, (tw * 8 - 4, 16), nose)
+    # Nonary lip-edge pip — denser talk-face OAM (full ROM tables still WEAK)
+    lip = meta16(im, mx + 1, my + 2).crop((0, 0, 8, 8))
+    out.paste(lip, (tw * 8 - 8, th * 16 - 16), lip)
     return out
 
 
@@ -88,6 +91,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     # Octonary cheek-bone pip — denser face OAM (full ROM tables still WEAK)
     cheekbone = meta16(im, mx, my + 1).crop((8, 0, 16, 8))
     out.paste(cheekbone, (16, 12), cheekbone)
+    # Nonary temple-flare pip — denser face OAM (full ROM tables still WEAK)
+    flare = meta16(im, mx + 1, my).crop((0, 0, 8, 8))
+    out.paste(flare, (24, 4), flare)
     return out
 
 
@@ -192,7 +198,8 @@ def main() -> None:
         f"celica@{CELICA_SLOT} saber@{SABER_SLOT} alm@{ALM_SLOT} lukas@{LUKAS_SLOT} "
         f"bank003+009+010 tertiary-pip=True quaternary-cheek-pip=True "
         f"quinary-temple-jaw-pip=True senary-chin-ear-pip=True "
-        f"septenary-brow-collar-pip=True octonary-nose-cheek-pip=True"
+        f"septenary-brow-collar-pip=True octonary-nose-cheek-pip=True "
+        f"nonary-lip-temple-pip=True"
     )
 
 

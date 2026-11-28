@@ -86,13 +86,21 @@ def main() -> None:
             )
             ne = ne_src.crop((CELL // 2, 0, CELL, CELL // 2))
             composed.paste(ne, (CELL // 2, 0), ne)
+            # Nonary SW tip pip from neighbor column left-2
+            # (denser overworld OAM; full ROM landmark tables still WEAK)
+            tip_gx = max(0, gx + t - 3)
+            tip_src = im.crop(
+                (tip_gx * CELL, gy * CELL, (tip_gx + 1) * CELL, (gy + 1) * CELL)
+            )
+            tip = tip_src.crop((0, CELL // 2, CELL // 2, CELL))
+            composed.paste(tip, (0, CELL // 2), tip)
             atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
         "dense-overlay=True tertiary-pip=True quaternary-side-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True"
     )
 
 
