@@ -2107,6 +2107,10 @@ mustInclude(
     "$4010 bit 6",
     "IRQ path: hold silence",
     "Still WEAK vs authentic Gaiden NSF",
+    "nesDmcSampleBytes",
+    "$4013 sample length",
+    "(N + 1) × 16",
+    "sampleLength: 1",
   ],
   "nes-2a03-dmc-loop-irq",
 );
