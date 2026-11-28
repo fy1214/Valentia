@@ -2262,6 +2262,9 @@ mustInclude(
     "SPARK_PIP",
     "tertiary-pip=True",
     "Dense tertiary slash pip",
+    "MELEE_QUAT",
+    "Quaternary tip pip at SE",
+    "quaternary-tip-pip=True",
   ],
   "slash-fx-tertiary-pip",
 );
