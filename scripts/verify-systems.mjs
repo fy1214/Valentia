@@ -2564,6 +2564,7 @@ mustInclude(
     "Denary pinion pip OAM on flap",
     "Denary scrape pip OAM on hurt",
     "denary-pinion-scrape-pip=True",
+    "undenary-vane-bruise-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
