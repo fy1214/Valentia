@@ -1876,6 +1876,18 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesTriangleWrite400A",
+    "nesTriangleTimerFromRegs",
+    "nesTriangleWrite400B",
+    "$400A write",
+    "linearReloadFlag: true",
+  ],
+  "nes-2a03-triangle-timer-register",
+);
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesPulseWrite4002",
     "nesPulseTimerFromRegs",
     "$4002 / $4006",

@@ -323,6 +323,40 @@ export function nesTriangleUltrasonicMute(timer: number): boolean {
   return timer < 2 || timer > 0x7ff;
 }
 
+/**
+ * Map $400A write (triangle timer low byte) to the low 8 bits of the 11-bit
+ * triangle timer. Pair with $400B bits 0–2 via nesTriangleTimerFromRegs.
+ * Still WEAK vs authentic NSF — no ROM pitch tables.
+ */
+export function nesTriangleWrite400A(reg: number): number {
+  return reg & 0xff;
+}
+
+/**
+ * Assemble the 11-bit triangle timer from $400A low + $400B bits 0–2 high.
+ * Hardware: t = (high3 << 8) | low. Still WEAK vs NSF phrase tables.
+ */
+export function nesTriangleTimerFromRegs(low: number, high3: number): number {
+  return ((high3 & 0x07) << 8) | (low & 0xff);
+}
+
+/**
+ * Decode a $400B write: timer high (bits 0–2), length index (bits 3–7), and
+ * the linear-counter reload flag (always set on $400B write). Still WEAK vs NSF.
+ */
+export function nesTriangleWrite400B(reg: number): {
+  timerHigh: number;
+  lengthIndex: number;
+  linearReloadFlag: true;
+} {
+  const v = reg & 0xff;
+  return {
+    timerHigh: v & 0x07,
+    lengthIndex: (v >> 3) & 0x1f,
+    linearReloadFlag: true,
+  };
+}
+
 /** One sweep-unit step on a raw timer period (mute if result overflows 0x7ff). */
 export function nesSweepStep(
   timerPeriod: number,
