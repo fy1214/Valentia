@@ -207,6 +207,25 @@ SPARK_DEN = [
     ("bank007", 14, 10),
     ("bank007", 15, 10),
 ]
+# Undenary NW tip pips (8×8) — denser slash OAM (full ROM still WEAK)
+MELEE_UND = [
+    ("bank002", 10, 19),
+    ("bank002", 11, 19),
+    ("bank002", 10, 27),
+    ("bank002", 11, 27),
+]
+BOW_UND = [
+    ("bank001", 4, 15),
+    ("bank011", 12, 6),
+    ("bank011", 13, 6),
+    ("bank011", 12, 6),
+]
+SPARK_UND = [
+    ("bank007", 8, 11),
+    ("bank007", 9, 11),
+    ("bank007", 10, 11),
+    ("bank007", 11, 11),
+]
 
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
@@ -262,11 +281,11 @@ def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
     rows = (
-        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN, MELEE_SEPT, MELEE_OCT, MELEE_NON, MELEE_DEN),
-        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN, BOW_SEPT, BOW_OCT, BOW_NON, BOW_DEN),
-        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN, SPARK_SEPT, SPARK_OCT, SPARK_NON, SPARK_DEN),
+        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN, MELEE_SEPT, MELEE_OCT, MELEE_NON, MELEE_DEN, MELEE_UND),
+        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN, BOW_SEPT, BOW_OCT, BOW_NON, BOW_DEN, BOW_UND),
+        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN, SPARK_SEPT, SPARK_OCT, SPARK_NON, SPARK_DEN, SPARK_UND),
     )
-    for row, (kind, srcs, overlays, pips, quats, quins, sens, septs, octs, nons, dens) in enumerate(rows):
+    for row, (kind, srcs, overlays, pips, quats, quins, sens, septs, octs, nons, dens, unds) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
@@ -326,6 +345,12 @@ def main() -> None:
             denp = tile8(banks[db], dx, dy)
             # Denary SE tip pip (full ROM slash OAM still WEAK)
             composed.paste(denp, (8, 8), denp)
+            ub, ux, uy = unds[col]
+            if ub not in banks:
+                banks[ub] = Image.open(ART / f"{ub}.png").convert("RGBA")
+            undp = tile8(banks[ub], ux, uy)
+            # Undenary NW tip pip (full ROM slash OAM still WEAK)
+            composed.paste(undp, (0, 0), undp)
             fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -334,7 +359,7 @@ def main() -> None:
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
         "dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
         "quinary-nw-tip-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True "
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True "
         "bank002/001/011/007"
     )
 
