@@ -136,6 +136,8 @@ export function BattleView({
   const [sideOpen, setSideOpen] = useState(false);
   const [units, setUnits] = useState<BattleUnit[]>([]);
   const enemyTurnRef = useRef(0);
+  /** NES Gaiden player-turn counter (Jedah barrier uses turns 4/8/12…). */
+  const [playerTurn, setPlayerTurn] = useState(1);
   const firedWaves = useRef<Set<number>>(new Set());
   const [rosterDelta, setRosterDelta] = useState<Record<string, RosterUnitState>>({});
   const [visitedVillages, setVisitedVillages] = useState<Set<string>>(() => new Set());
@@ -341,14 +343,23 @@ export function BattleView({
     if (selectedUnit.team === hoverUnit.team) return null;
     if (mode.kind !== "moved" && mode.kind !== "selected") return null;
     if (!mode.attackCells.includes(key(hoverUnit.x, hoverUnit.y))) return null;
-    return forecastDamage(selectedUnit, hoverUnit, map);
-  }, [selectedUnit, hoverUnit, mode, map]);
+    return forecastDamage(selectedUnit, hoverUnit, map, playerTurn);
+  }, [selectedUnit, hoverUnit, mode, map, playerTurn]);
 
   const endPlayerTurn = useCallback(() => {
     setMode({ kind: "idle" });
     setPhase("enemy");
     pushLog("—— 敌方回合 ——");
   }, [pushLog]);
+
+  // Advance player-turn counter when returning to the player phase.
+  const prevPhase = useRef(phase);
+  useEffect(() => {
+    if (prevPhase.current === "enemy" && phase === "player") {
+      setPlayerTurn((t) => t + 1);
+    }
+    prevPhase.current = phase;
+  }, [phase]);
 
   // Fort/shrine + Angel Ring regen when a phase begins.
   const phaseHealDone = useRef<Phase | null>(null);
@@ -469,7 +480,7 @@ export function BattleView({
           let nid = logId.current;
           const defWasAlive = def.alive;
           const atkWasAlive = atk.alive;
-          resolveAttack(atk, def, map, entries, () => nid++, next);
+          resolveAttack(atk, def, map, entries, () => nid++, next, playerTurn);
           if (defWasAlive && !def.alive && def.classId === "cantor") {
             dismissCantorSummons(next, def.id, entries, () => nid++);
           }
@@ -509,7 +520,7 @@ export function BattleView({
       cancelled = true;
       enemyBusy.current = false;
     };
-  }, [phase, map, pushLog, deployed, chapter.id]);
+  }, [phase, map, pushLog, deployed, chapter.id, playerTurn]);
 
   function armyIds(): string[] {
     return army ?? Object.keys(roster);
@@ -824,7 +835,7 @@ export function BattleView({
           const entries: BattleLogEntry[] = [];
           let nid = logId.current;
           const wasAlive = def.alive;
-          resolveAttack(atk, def, map, entries, () => nid++, next);
+          resolveAttack(atk, def, map, entries, () => nid++, next, playerTurn);
           if (wasAlive && !def.alive && def.classId === "cantor") {
             dismissCantorSummons(next, def.id, entries, () => nid++);
           }
@@ -1200,6 +1211,7 @@ export function BattleView({
               {hoverUnit?.name ?? selectedUnit?.name ?? chapter.subtitle}
             </strong>
             <span className="battle__hud-meta">
+              第{playerTurn}回合 ·{" "}
               {phase === "player"
                 ? "我方"
                 : phase === "enemy"
@@ -1223,7 +1235,9 @@ export function BattleView({
           )}
           {forecast && (
             <p className="battle__hud-stats">
-              预估 {forecast.dmg}
+              预估 {forecast.dmg === 0 && hoverUnit?.boss && hoverUnit.name === "杰达"
+                ? "0（杰达结界）"
+                : forecast.dmg}
               {forecast.double ? "×2" : ""} · 命中 {forecast.hit}% · 必杀{" "}
               {forecast.crit}%
             </p>
@@ -1604,6 +1618,7 @@ export function BattleView({
                 setVisitedVillages(new Set());
                 enemyTurnRef.current = 0;
                 firedWaves.current = new Set();
+                setPlayerTurn(1);
                 setPhase("player");
                 setMode({ kind: "idle" });
                 setTalk(null);

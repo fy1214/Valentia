@@ -169,12 +169,26 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "celica-duma-tower": [
     {
+      speaker: "杰达",
+      lines: [
+        "呵呵，索菲亚的公主……我等你很久了。",
+        "我是杜马第一使徒——教团之首杰达。",
+      ],
+    },
+    {
       speaker: "赛莉卡",
       portraitId: "celica",
       lines: ["杰达把信徒关在塔里。", "我不会让教团继续亵渎信仰。"],
     },
   ],
   "final-duma": [
+    {
+      speaker: "杰达",
+      lines: [
+        "不知杜马之力的蠢货……",
+        "结界每第4回合才会松动——尽管来吧。",
+      ],
+    },
     {
       speaker: "阿尔姆",
       portraitId: "alm",
@@ -268,9 +282,16 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "alm-sluice": [
     {
+      speaker: "塔塔拉",
+      lines: [
+        "呵呵呵。戴尔西娅！用奥拉消灭这些蠢货！",
+        "向他们展示神之怒！！",
+      ],
+    },
+    {
       speaker: "福赛斯",
       portraitId: "forsyth",
-      lines: ["切断水门，切断补给！"],
+      lines: ["切断水门，切断补给！小心术士塔塔拉。"],
     },
   ],
   "alm-rigel-forest": [
@@ -391,9 +412,16 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "celica-mire": [
     {
+      speaker: "多尔斯",
+      lines: [
+        "……咯呵呵……污秽的生灵啊，",
+        "遵从杰达大人的命令——击退他们！",
+      ],
+    },
+    {
       speaker: "卡缪",
       portraitId: "kamui",
-      lines: ["沼泽……别陷进去。"],
+      lines: ["沼泽……别陷进去。死灵龙也在附近。"],
     },
   ],
   "celica-mouth": [

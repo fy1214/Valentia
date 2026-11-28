@@ -643,6 +643,26 @@ mustInclude(
   "nes-seize-lord",
 );
 mustInclude(
+  "src/engine/battle.ts",
+  [
+    "jedahBarrierUp",
+    "isJedahUnit",
+    "playerTurn % 4",
+    "每第4回合才可伤害",
+  ],
+  "jedah-gaiden-barrier",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  ["phaseRegen: 5", "selfHurt: true", "hpCost", "No durability"],
+  "gaiden-weapon-quirks",
+);
+mustInclude(
+  "src/data/dialogue.ts",
+  ["结界每第4回合", "戴尔西娅！用奥拉", "杜马第一使徒"],
+  "jedah-opening-script",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["commandSeize", "bossBattleQuoteFor", "君主占领"],
   "seize-ux",

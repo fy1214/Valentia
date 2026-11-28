@@ -525,10 +525,27 @@ const TERROR_CLASSES = new Set([
   "cantor",
 ]);
 
+/** NES Gaiden: Jedah only takes damage on player turns 4, 8, 12, … */
+export function isJedahUnit(unit: BattleUnit): boolean {
+  return (
+    !!unit.boss &&
+    (unit.name === "杰达" || unit.characterId === "jedah")
+  );
+}
+
+/** True when Jedah's barrier is active (no damage this turn). */
+export function jedahBarrierUp(unit: BattleUnit, playerTurn: number): boolean {
+  if (!isJedahUnit(unit)) return false;
+  // playerTurn <= 0: autoplay / unspecified — do not soft-lock clears.
+  if (playerTurn <= 0) return false;
+  return playerTurn % 4 !== 0;
+}
+
 export function forecastDamage(
   attacker: BattleUnit,
   defender: BattleUnit,
   map: MapDef,
+  playerTurn = 0,
 ): { dmg: number; hit: number; crit: number; double: boolean; weaponName?: string } {
   const tile = tileAt(map, defender.x, defender.y) ?? "plains";
   const defBonus = TILE_DEF_BONUS[tile];
@@ -564,6 +581,17 @@ export function forecastDamage(
     dmg = 1;
   }
   if (wpn.drain && dmg < 1) dmg = Math.max(1, attacker.atk - defender.res);
+  // NES Gaiden Jedah: barrier blocks all damage except every 4th turn (cap 1).
+  if (jedahBarrierUp(defender, playerTurn)) {
+    dmg = 0;
+  } else if (
+    playerTurn > 0 &&
+    isJedahUnit(defender) &&
+    dmg > 0 &&
+    !wpn.setHpToOne
+  ) {
+    dmg = 1;
+  }
   let hit = hitRate(attacker, defender, tile);
   // Hexlock Shield: enemy black magic hits at 10%
   if (defAcc?.passive === "hexlock" && magical) {
@@ -661,6 +689,7 @@ export function resolveAttack(
   log: BattleLogEntry[],
   nextId: () => number,
   allUnits?: BattleUnit[],
+  playerTurn = 0,
 ): void {
   const paid = new Set<string>();
   const roster = allUnits ?? [attacker, defender];
@@ -692,7 +721,14 @@ export function resolveAttack(
       log.push({ id: nextId(), text: `${a.name} 以${wpn.name}驱散了 ${d.name}` });
       return;
     }
-    const { dmg, hit, crit } = forecastDamage(a, d, map);
+    if (jedahBarrierUp(d, playerTurn)) {
+      log.push({
+        id: nextId(),
+        text: `${d.name} 的结界挡下了攻击！（每第4回合才可伤害）`,
+      });
+      return;
+    }
+    const { dmg, hit, crit } = forecastDamage(a, d, map, playerTurn);
     const roll = Math.random() * 100;
     if (!forceCrit && roll > hit) {
       log.push({ id: nextId(), text: `${a.name} 未命中 ${d.name}` });

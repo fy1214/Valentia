@@ -1,5 +1,9 @@
 /** Gaiden NES weapons & magic — mt added to atk, range may override class. */
 
+/**
+ * NES Gaiden weapons: No durability / uses — gear is permanent until sold.
+ * Black magic spends HP (hpCost); blessed arms restore HP each phase (phaseRegen).
+ */
 export type WeaponKind = "sword" | "lance" | "axe" | "bow" | "magic" | "ring" | "shield";
 
 export type RingPassive =
