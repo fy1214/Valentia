@@ -259,6 +259,9 @@ def assemble_caster_frame(bank: Image.Image, phase: int, witch: bool = False) ->
     for dy in range(2):
         for dx in range(2):
             canvas.paste(tile8(bank, bx + dx, by + dy), (dx * 8, dy * 8))
+    # Dense OAM: sleeve fold under robe
+    sleeve = tile8(bank, bx, by + 2 if by + 2 < 32 else by)
+    canvas.paste(sleeve, (0, 8), sleeve)
     # Staff / cast tip walks up on windup→strike
     staff_x = [3, 5, 9, 5][p]
     staff_y = [5, 3, 0, 3][p]
@@ -267,6 +270,8 @@ def assemble_caster_frame(bank: Image.Image, phase: int, witch: bool = False) ->
     if p >= 2:
         glow = tile8(bank, 14, 4)
         canvas.paste(glow, (max(0, staff_x - 2), max(0, staff_y - 1)), glow)
+        orb = tile8(bank, 15, 4)
+        canvas.paste(orb, (max(0, staff_x + 2), max(0, staff_y)), orb)
     # Head accent for witch (denser CHR at 14,6)
     if witch:
         hood = tile8(bank, 14, 6)
@@ -302,11 +307,18 @@ def assemble_cavalry_frame(
     for dx, tx in enumerate((0, 1)):
         t = tile8(bank, tx, 10)
         canvas.paste(t, (4 + dx * 4, max(0, 2 + rider_y)), t)
+    # Dense OAM: reins + mane bob
+    rein = tile8(bank, 2, 10)
+    canvas.paste(rein, (6, max(0, 6 + bob)), rein)
+    mane = tile8(bank, base_x, max(0, base_y - 2))
+    canvas.paste(mane, (2, max(0, bob)), mane)
     # Lance / bow tip on strike
     if p >= 2:
         tip = tile8(bank, 14, 18)
         tip_x = 10 if kind != "bow_knight" else 0
         canvas.paste(tip, (tip_x, max(0, 1 + bob)), tip)
+        dust = tile8(bank, 15, 18)
+        canvas.paste(dust, (0, max(0, 10 + bob)), dust)
     return canvas
 
 
@@ -330,6 +342,11 @@ def assemble_armor_frame(
     # Shield overlay on left
     shield = tile8(bank, 14 if baron else 10, 22)
     canvas.paste(shield, (0, 4), shield)
+    # Dense OAM: helm crest + pauldron
+    helm = tile8(bank, bx, by - 2 if by >= 2 else by)
+    canvas.paste(helm, (4, 0), helm)
+    pauldron = tile8(bank, bx + 2 if bx + 2 < 16 else bx, by)
+    canvas.paste(pauldron, (8, 2), pauldron)
     # Lance thrust to the right
     lance_x = [6, 8, 10, 8][p]
     lance = tile8(bank, 14, 20)
@@ -337,6 +354,8 @@ def assemble_armor_frame(
     if p >= 2:
         tip = tile8(bank, 15, 20)
         canvas.paste(tip, (min(8, lance_x + 4), 2), tip)
+        spark = tile8(bank, 15, 22)
+        canvas.paste(spark, (min(8, lance_x + 6), 1), spark)
     return canvas
 
 
@@ -367,10 +386,15 @@ def assemble_monster_frame(
         for dx in range(2):
             t = tile8(bank, bx + dx, by + dy)
             canvas.paste(t, (dx * 8 + lean, max(0, dy * 8 + bob)), t)
+    # Dense OAM: eye glow / horn accent
+    eye = tile8(bank, 15, 22)
+    canvas.paste(eye, (max(0, 4 + lean), max(0, 2 + bob)), eye)
     # Claw / jaw overlay on strike
     if p >= 2:
         claw = tile8(bank, 14, 24)
         canvas.paste(claw, (min(8, 8 + lean), max(0, 4 + bob)), claw)
+        jaw = tile8(bank, 15, 24)
+        canvas.paste(jaw, (min(8, 6 + lean), max(0, 8 + bob)), jaw)
     return canvas
 
 

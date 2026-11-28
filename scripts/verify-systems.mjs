@@ -2063,6 +2063,16 @@ mustInclude(
   "dense-oam-overlays",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "Dense OAM: reins + mane bob",
+    "Dense OAM: helm crest + pauldron",
+    "Dense OAM: eye glow / horn accent",
+    "Dense OAM: sleeve fold under robe",
+  ],
+  "dense-oam-cavalry-armor-monster-caster",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",
