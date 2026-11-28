@@ -1,0 +1,946 @@
+/**
+ * Headless checks for growth / promote / recruit / chapter catalog.
+ * Run: node scripts/verify-systems.mjs
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+function mustInclude(file, needles, label) {
+  const text = readFileSync(join(root, file), "utf8");
+  for (const n of needles) {
+    if (!text.includes(n)) {
+      console.error(`FAIL ${label}: missing ${n} in ${file}`);
+      process.exit(1);
+    }
+  }
+}
+
+mustInclude(
+  "src/engine/growth.ts",
+  [
+    "gainExp",
+    "canPromote",
+    "promote",
+    "promoteTargets",
+    "rosterFromCharacter",
+    "growthsFor",
+  ],
+  "growth",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "playSfx",
+    "unlockAudio",
+    "startBgm",
+    "stopBgm",
+    "levelup",
+    "hit",
+    "select",
+    "dungeon",
+    "DUNGEON_PHRASE",
+  ],
+  "sfx",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ['startBgm("map")', "stopBgm"],
+  "map-bgm",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ['startBgm("battle")', "stopBgm"],
+  "battle-bgm",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ['playSfx("hit")', 'playSfx("levelup")', 'playSfx("select")'],
+  "battle-sfx",
+);
+mustInclude(
+  "src/data/growths.ts",
+  ["GROWTHS", "alm", "celica", "est", "zeke"],
+  "rom-growths",
+);
+mustInclude(
+  "src/data/mapFactory.ts",
+  ["dungeonizeTiles", "mapWantsFog"],
+  "dungeon-tiles",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  [
+    "combat-scene",
+    "combatFx",
+    "combatStyleFor",
+    "combat-scene__arrow",
+    "combat-scene__bolt",
+  ],
+  "combat-scene",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["combat-arrow", "combat-bolt", "combat-scene--bow", "combat-scene--magic"],
+  "combat-projectiles-css",
+);
+mustInclude(
+  "src/data/classes.ts",
+  ["forest: 40"],
+  "nes-forest-avoid",
+);
+mustInclude(
+  "src/engine/progress.ts",
+  [
+    "recruitCharacter",
+    "mergeChapterRecruits",
+    "newGame",
+    "markCleared",
+    "applyCasualties",
+    "withMapPos",
+    "mapPosFor",
+    "armyForRoute",
+    "armyForFocus",
+    "armiesMerged",
+    "ensureRouteArmy",
+    "goldFor",
+    "addGold",
+    "goldAlm",
+    "goldCelica",
+    "poolGoldOnMerge",
+    "switchFocusRoute",
+    "mapPosFor",
+    "withMapPos",
+    "markDungeonRoom",
+    "dungeonClearedRooms",
+  ],
+  "progress",
+);
+mustInclude(
+  "src/data/dungeons.ts",
+  [
+    "DUNGEONS",
+    "alm-thieves-shrine",
+    "alm-fear-shrine",
+    "celica-mila",
+    "celica-seabound",
+    "celica-sylvan",
+    "celica-tower-1",
+    "celica-tower",
+    "celica-tower-3",
+    "duma-temple-1",
+    "duma-temple-2",
+    "duma-temple-3",
+    "duma-temple-4",
+    "duma-temple-5",
+    "duma-temple-6",
+    "isDungeonNode",
+  ],
+  "dungeons-catalog",
+);
+mustInclude(
+  "src/components/DungeonView.tsx",
+  ["onEnterBoss", "dung__stage", "搜刮宝藏", 'startBgm("dungeon")'],
+  "dungeon-view",
+);
+mustInclude(
+  "src/App.tsx",
+  ['screen === "dungeon"', "onEnterDungeon", "dungeonRoomId"],
+  "dungeon-app",
+);
+mustInclude(
+  "src/data/types.ts",
+  ["goldAlm", "goldCelica"],
+  "dual-gold-types",
+);
+mustInclude(
+  "src/components/DeployView.tsx",
+  ["allowedOnChapter", "chapter.route"],
+  "dual-army-deploy",
+);
+mustInclude(
+  "src/App.tsx",
+  ["armyForRoute"],
+  "dual-army-app",
+);
+mustInclude(
+  "scripts/verify-dual-army.mjs",
+  ["armyForFocus", "armiesMerged", "ensureRouteArmy"],
+  "dual-army-verify",
+);
+mustInclude(
+  "scripts/verify-dungeons.mjs",
+  ["OK dungeons", "clearRoom", "duma-temple-6"],
+  "dungeons-verify-script",
+);
+mustInclude(
+  "src/data/recruits.ts",
+  ["HUB_RECRUITS", "alm-hub-zofia", "merge-ready"],
+  "recruits",
+);
+mustInclude(
+  "src/data/sprites.ts",
+  ["ARCHETYPE_PATHS", "classArchetype", "CLASS_HUE", "atlasIndexForClass", "ATLAS_COUNT"],
+  "sprites",
+);
+mustInclude(
+  "src/data/portraits.ts",
+  ["PORTRAIT_INDEX", "portraitIndexFor", "PORTRAIT_COUNT"],
+  "portraits",
+);
+mustInclude(
+  "src/components/Portrait.tsx",
+  ["Portrait", "portrait-atlas"],
+  "Portrait",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  [
+    "FLYING",
+    "moveCostFor",
+    "physTaken",
+    "magTaken",
+    "killExpAmount",
+    "combatExpAmount",
+    "wpn.mt * 3",
+    "applyPhaseTerrainHazard",
+    "visibleCells",
+    "applyRingPassives",
+  ],
+  "flying-resist-exp-combat-eff-swamp-fog-rings",
+);
+mustInclude(
+  "src/data/mapFactory.ts",
+  ["mapWantsFog"],
+  "fog-maps",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  ["angel_ring", 'passive: "regen"', "rewarp", 'passive: "rewarp"'],
+  "angel-ring-rewarp",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  [
+    "falchion",
+    "royal_sword",
+    "excalibur",
+    "aura",
+    "seraphim",
+    "ragnarok",
+    "gradivus",
+    "sol",
+    "luna",
+    "blessed_lance",
+    "lightning",
+  ],
+  "remake-weapons-catalog",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["wmap__node-glyph"],
+  "world-location-glyphs",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["emptyPassableCells"],
+  "rewarp-cells",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["fallenIds", "阵亡离队"],
+  "permadeath-ui",
+);
+mustInclude(
+  "src/components/UnitSprite.tsx",
+  ["striking", "hitFlash", "unit--strike"],
+  "combat-anim",
+);
+mustInclude(
+  "src/data/chapters/index.ts",
+  ["celica-arena"],
+  "arena-chapter",
+);
+if (!existsSync(join(root, "public/art/battle-terrain.png"))) {
+  console.error("FAIL battle-terrain-art: missing public/art/battle-terrain.png");
+  process.exit(1);
+}
+if (!existsSync(join(root, "scripts/build-battle-terrain.py"))) {
+  console.error("FAIL battle-terrain-script: missing scripts/build-battle-terrain.py");
+  process.exit(1);
+}
+mustInclude(
+  "src/components/UnitSprite.tsx",
+  ["UnitSprite", "unit__svg"],
+  "UnitSprite",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["creditKill", "applyVillageHeal", "levelFlash", "fallenIds", "combatFx", "striking"],
+  "BattleView",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  [
+    "recruitsForHub",
+    "canPromote",
+    "promoteTargets",
+    "转职",
+    "入队",
+    "武器店",
+    "shopStockForHub",
+    "classCanUseWeapon",
+    "出售",
+    "英灵录",
+    "accessories",
+    "passiveAmount",
+    "竞技场",
+    "celica-arena",
+    "圣泉",
+    "圣泉祈愿",
+  ],
+  "WorldMap",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  [
+    "WEAPONS",
+    "CLASS_DEFAULT_WEAPON",
+    "weaponForClass",
+    "SHOP_STOCK",
+    "shopStockForHub",
+    "classCanUseWeapon",
+    "hpCost",
+    "excalibur",
+    "aura",
+    "recover",
+    "falchion",
+    "royal_sword",
+    "blessed_lance",
+    "blessed_sword",
+    "brave_sword",
+    "lightning_sword",
+    "shadow_sword",
+    "ridersbane",
+    "gradivus",
+    "steel_lance",
+    "silver_bow",
+    "blessed_bow",
+    "seraphim",
+    "ragnarok",
+    "nosferatu",
+    "medusa",
+    "sagittae",
+    "physic",
+    "drain",
+    "phaseRegen",
+    "ignoreAtk",
+    "setHpToOne",
+    "selfHurt",
+    "lightning",
+    "angel",
+    "effectiveVs",
+  ],
+  "weapons",
+);
+mustInclude(
+  "src/data/classes.ts",
+  ["brigand", "revenant", "bonewalker", 'promotesTo: "villager"'],
+  "gaiden-enemy-classes-dread-loop",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["phaseRegen", "drain", "setHpToOne", "selfHurt", "ignoreAtk"],
+  "weapon-effect-combat",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["triangleAttackReady", "WHITEWINGS", "三角形攻击"],
+  "triangle-attack",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  [
+    "blessed_ring",
+    "mage_ring",
+    "prayer_ring",
+    "speed_ring",
+    "leather_shield",
+    "steel_shield",
+    "silver_shield",
+    "blessed_shield",
+    "hexlock_shield",
+    "dracoshield",
+    "expel",
+    "warp",
+    "doubleGrowth",
+    "fixLck",
+    "magicRange",
+    "terrorDefBonus",
+  ],
+  "gaiden-rings-shields",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["applyAccessoryBonuses", "falcon_knight", "圣光治愈", "expelTerrors", "hexlock"],
+  "accessory-saint-falcon-expel",
+);
+mustInclude(
+  "src/engine/growth.ts",
+  ["doubleGrowth"],
+  "angel-double-growth",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["allyWarp", "准备传送", "payMagicCost"],
+  "warp-white-magic",
+);
+mustInclude(
+  "src/data/types.ts",
+  ['kind: "allyWarp"'],
+  "ally-warp-ui-mode",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["conjureClassFor", "dismissCantorSummons", "revenant", "necrodragon"],
+  "cantor-conjure-types",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["TradePanel", "物品交换", "交给"],
+  "hub-item-trade",
+);
+mustInclude(
+  "src/data/chapters/index.ts",
+  ["杰达", "maxHp: 52"],
+  "jedah-boss",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
+  ["bank001", "STRIKE_FRAMES", "bank012"],
+  "battler-bank001-strikes",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["换装", "onEquipChange", "bags"],
+  "mid-battle-equip",
+);
+mustInclude(
+  "src/App.tsx",
+  ["onEquipChange", "bags={progress.bags}"],
+  "equip-persist",
+);
+mustInclude(
+  "src/engine/progress.ts",
+  [
+    "seedBagFor",
+    "grantStoryWeapon",
+    "applyStoryWeaponUnlocks",
+    "royal_sword",
+    "falchion",
+    "clearedGame",
+  ],
+  "seed-bags-story-weapons",
+);
+mustInclude(
+  "src/App.tsx",
+  ["onViewEnding", "clearedGame", 'setScreen("ending")'],
+  "ending-preview",
+);
+mustInclude(
+  "src/data/classes.ts",
+  ["skogul: \"cavalry\"", "arcanist: \"mage\""],
+  "promoted-move-groups",
+);
+mustInclude(
+  "src/data/bossDrops.ts",
+  ["BOSS_DROPS", "angel_ring", "falchion", "bossDropForChapter"],
+  "boss-drops",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["onBossDrop", "bossDropForChapter", "缴获了"],
+  "boss-drop-ui",
+);
+mustInclude(
+  "src/data/villages.ts",
+  ["item?: string", 'item: "angel_ring"'],
+  "village-item-rewards",
+);
+mustInclude(
+  "src/engine/growth.ts",
+  ["minLv", "promoteOptions"],
+  "promote-level-gate",
+);
+mustInclude(
+  "src/data/reinforcements.ts",
+  [
+    "REINFORCEMENTS",
+    "wavesForChapter",
+    "ch1",
+    "final-duma",
+    "alm-nuibaba",
+    "celica-grieth",
+    "duma-temple-6",
+    "celica-arena",
+  ],
+  "reinforcements",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["spawnReinforcementUnits"],
+  "reinforcement-spawn",
+);
+mustInclude(
+  "src/data/classes.ts",
+  ["physTaken", "magTaken", "necrodragon", "mogall"],
+  "monster-resist",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["payMagicCost", "resolveAttack", "resolveHeal"],
+  "magic-hp",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["computeHealCells", "resolveHeal", "canHeal"],
+  "heal",
+);
+mustInclude(
+  "src/data/maps.ts",
+  [
+    "ch1",
+    "alm-thieves-shrine",
+    "alm-ram-valley",
+    "alm-deliverance",
+    "final-duma",
+    "alm-desaix",
+    "celica-mila-statue",
+    "celica-mouth",
+    "celica-white-door",
+    "celica-arena",
+  ],
+  "maps",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["applyPhaseTerrainHeal", "applyPhaseTerrainHazard", "swamp"],
+  "fort-phase-heal-swamp-hazard",
+);
+mustInclude(
+  "src/data/types.ts",
+  ['| "swamp"', '| "warp"', "warps?", 'kind: "trade"'],
+  "swamp-warp-trade-types",
+);
+mustInclude(
+  "src/data/classes.ts",
+  ["CLASS_MOVE_GROUP", "GROUP_TILE_COST", "cavalry", "armor"],
+  "class-terrain-groups",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["adjacentAllies", "tryWarpPad", "CLASS_MOVE_GROUP"],
+  "trade-warp-class-move",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["BattleTradePanel", "tradeCells", "tryWarpPad", "onInventoryChange"],
+  "battle-trade-warp-ui",
+);
+mustInclude(
+  "src/data/mapFactory.ts",
+  ["autoPairWarps", 'T: "warp"'],
+  "warp-pad-factory",
+);
+mustInclude(
+  "src/data/maps.ts",
+  ["alm-swamps", "b"],
+  "alm-swamps-bog-tiles",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  ["exclusiveTo", 'exclusiveTo: ["alm"]', "weight"],
+  "alm-exclusive-weapons",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["weaponWeight", "atkAs", "defAs"],
+  "weapon-weight-as",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  [
+    "wmap__routes",
+    "wmap__route--lit",
+    "wmap__party",
+    "ENTER_RADIUS",
+    "ArrowLeft",
+    "switchFocusRoute",
+    "mapPosFor",
+    "withMapPos",
+    "wmap__party--parked",
+    "showParkedOther",
+    "armiesMerged",
+  ],
+  "world-routes-roam",
+);
+mustInclude(
+  "src/data/types.ts",
+  ["mapX?", "mapY?"],
+  "overworld-pos",
+);
+mustInclude(
+  "src/data/villages.ts",
+  [
+    "VILLAGE_EVENTS",
+    "ram-elder",
+    "alm-rigel-forest",
+    "alm-fear-mountain",
+    "alm-duma-gate",
+    "celica-duma-tower",
+    "alm-zofia-castle",
+    "celica-dragons-maw",
+    "celica-white-door",
+    "alm-fleecer",
+  ],
+  "villages",
+);
+mustInclude(
+  "src/data/dialogue.ts",
+  [
+    "CHAPTER_OPENINGS",
+    "DEATH_QUOTES",
+    "BOSS_QUOTES",
+    "openingForChapter",
+    "deathQuoteFor",
+    "ch1",
+    "alm-thieves-shrine",
+    "alm-ram-valley",
+    "alm-deliverance",
+    "final-duma",
+    "alm-south-zofia-1",
+    "duma-temple-6",
+    "celica-white-door",
+  ],
+  "dialogue",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["witchWarpCells", "cantorSummonSpot", "makeCantorSummon", "warped"],
+  "witch-cantor-ai",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  [
+    "openingForChapter",
+    "deathQuoteFor",
+    "briefingQueue",
+    "act.warped",
+    "act.summon",
+    "talkCells",
+    "matchTalkRule",
+    "DeployView",
+    "deployed",
+  ],
+  "battle-dialogue",
+);
+mustInclude(
+  "src/components/DeployView.tsx",
+  ["DeployView", "出战编制", "领主"],
+  "deploy",
+);
+if (!existsSync(join(root, "public/art/world-map.png"))) {
+  console.error("FAIL missing public/art/world-map.png");
+  process.exit(1);
+}
+mustInclude(
+  "src/data/talkRecruit.ts",
+  ["TALK_RECRUITS", "matchTalkRule", "jesse", "zeke", "delthea"],
+  "talk-recruit",
+);
+mustInclude("src/data/types.ts", ["bags"], "inventory");
+mustInclude("src/data/joins.ts", ["JOIN_LINES", "clair", "saber"], "joins");
+mustInclude("src/data/sprites.ts", ["ATLAS_INDEX", "ATLAS_CELL"], "atlas");
+
+const chapters = readFileSync(join(root, "src/data/chapters/index.ts"), "utf8");
+const chapterIds = [
+  "ch1",
+  "alm-thieves-shrine",
+  "alm-ram-valley",
+  "alm-deliverance",
+  "alm-south-zofia-1",
+  "alm-south-zofia-2",
+  "alm-desaix",
+  "alm-northern-gate",
+  "alm-sofia-port",
+  "alm-sluice",
+  "alm-rigel-forest",
+  "alm-rigel-falls",
+  "alm-fear-mountain",
+  "alm-fear-shrine",
+  "alm-nuibaba",
+  "alm-rigel-castle",
+  "alm-duma-gate",
+  "alm-swamps",
+  "celica-novis",
+  "celica-pirate",
+  "celica-pirate-throne",
+  "celica-seabound",
+  "celica-desert",
+  "celica-desert-keep",
+  "celica-valley",
+  "celica-grieth",
+  "celica-dolth",
+  "celica-mila",
+  "celica-mila-statue",
+  "celica-sylvan",
+  "celica-duma-tower-1",
+  "celica-duma-tower",
+  "celica-duma-tower-3",
+  "merge-border",
+  "duma-temple-1",
+  "duma-temple-2",
+  "duma-temple-3",
+  "duma-temple-4",
+  "duma-temple-5",
+  "duma-temple-6",
+  "alm-zofia-forest",
+  "alm-fleecer",
+  "alm-last-bastion",
+  "celica-pirate-2",
+  "celica-mire",
+  "celica-dragons-maw",
+  "alm-zofia-castle",
+  "alm-forest-cross",
+  "alm-forest-skirmish",
+  "alm-lost-treescape",
+  "celica-mouth",
+  "celica-beast-hunt",
+  "celica-fire-skirmish",
+  "celica-white-door",
+  "final-duma"
+];
+for (const id of chapterIds) {
+  if (!chapters.includes(`"${id}"`) && !chapters.includes(`'${id}'`) && !chapters.includes(`ch1:`)) {
+    // ch1 is special
+  }
+  if (id === "ch1") {
+    if (!chapters.includes("ch1:")) {
+      console.error("FAIL missing ch1");
+      process.exit(1);
+    }
+  } else if (!chapters.includes(`"${id}"`)) {
+    console.error("FAIL missing chapter", id);
+    process.exit(1);
+  }
+}
+
+const classes = readFileSync(join(root, "src/data/classes.ts"), "utf8");
+for (const id of [
+  "villager",
+  "fighter",
+  "hero",
+  "soldier",
+  "knight",
+  "baron",
+  "cavalier",
+  "paladin",
+  "gold_knight",
+  "pegasus_knight",
+  "falcon_knight",
+  "mercenary",
+  "myrmidon",
+  "dread_fighter",
+  "archer",
+  "sniper",
+  "mage_m",
+  "mage_f",
+  "sage",
+  "cleric",
+  "saint",
+  "priestess",
+  "princess",
+  "bow_knight",
+  "skogul",
+  "witch",
+  "cantor",
+  "gargoyle",
+  "necrodragon",
+  "mogall",
+  "deathgoyle",
+  "arcanist",
+]) {
+  if (!classes.includes(`${id}:`)) {
+    console.error("FAIL missing class", id);
+    process.exit(1);
+  }
+}
+
+const chars = readFileSync(join(root, "src/data/characters.ts"), "utf8");
+/** Full NES Gaiden playable cast — catalog gate for parity. */
+const GAIDEN_CAST = [
+  "alm",
+  "celica",
+  "mycen",
+  "nomah",
+  "lukas",
+  "kliff",
+  "tobin",
+  "gray",
+  "clair",
+  "clive",
+  "forsyth",
+  "python",
+  "mathilda",
+  "silque",
+  "luthier",
+  "delthea",
+  "tatiana",
+  "zeke",
+  "mae",
+  "boey",
+  "genny",
+  "saber",
+  "kamui",
+  "valbar",
+  "leo",
+  "atlas",
+  "jesse",
+  "sonya",
+  "deen",
+  "catria",
+  "palla",
+  "est",
+];
+for (const id of GAIDEN_CAST) {
+  if (!chars.includes(`${id}:`)) {
+    console.error("FAIL missing character", id);
+    process.exit(1);
+  }
+}
+
+mustInclude(
+  "src/data/classes.ts",
+  [
+    "promoteOptions",
+    "witch",
+    "cantor",
+    "gargoyle",
+    "necrodragon",
+    "mogall",
+    "deathgoyle",
+    "brigand",
+    "revenant",
+    "bonewalker",
+  ],
+  "gaiden-classes",
+);
+
+/** Gaiden Act 1 landmark battles that must exist as playable chapters. */
+mustInclude(
+  "src/data/chapters/index.ts",
+  [
+    "ch1",
+    "alm-fleecer",
+    "alm-thieves-shrine",
+    "alm-ram-valley",
+    "alm-sofia-port",
+    "alm-south-zofia-1",
+    "alm-south-zofia-2",
+    "alm-deliverance",
+    "alm-desaix",
+    "alm-zofia-castle",
+  ],
+  "gaiden-act1-landmarks",
+);
+mustInclude(
+  "src/data/campaign.ts",
+  [
+    "battle-ram-woods",
+    "alm-fleecer",
+    "alm-thieves-shrine",
+    "alm-ram-valley",
+    "alm-sofia-port",
+    "alm-deliverance",
+    "alm-zofia-castle",
+    'next: ["alm-fleecer"]',
+    'next: ["alm-sofia-port"]',
+    'title: "南方前哨"',
+  ],
+  "gaiden-act1-campaign",
+);
+mustInclude(
+  "scripts/verify-campaign.mjs",
+  [
+    '"battle-ram-woods": ["alm-fleecer"]',
+    '"alm-fleecer": ["alm-thieves-shrine"]',
+    '"alm-ram-valley": ["alm-sofia-port"]',
+    '"alm-sofia-port": ["alm-south-1"]',
+  ],
+  "gaiden-act1-verify-order",
+);
+mustInclude(
+  "src/data/villages.ts",
+  ["alm-thieves-shrine", "alm-ram-valley", "alm-deliverance"],
+  "gaiden-act1-villages",
+);
+
+
+mustInclude(
+  "src/data/chapters/index.ts",
+  ["celica-seabound", "celica-sylvan", "alm-swamps", "merge-border"],
+  "gaiden-landmark-shrines",
+);
+mustInclude(
+  "src/data/campaign.ts",
+  ["celica-seabound", "celica-sylvan", "alm-swamps", "merge-border"],
+  "gaiden-landmark-campaign",
+);
+
+
+mustInclude(
+  "scripts/import-fe2-maps.mjs",
+  [
+    "ram-woods",
+    "fleecers-forest",
+    "southern-outpost",
+    "first-battle-of-southern-zofia",
+    "desaixs-fortress",
+    "zofia-castle",
+    "grieths-citadel",
+    "temple-of-mila",
+    "duma-temple-6",
+    "final-battle",
+  ],
+  "fe2-map-links",
+);
+
+const classCount = [...classes.matchAll(/^  ([a-z_]+): \{\n\s+id:/gm)].length;
+
+for (const art of [
+  "public/art/battle-terrain.png",
+  "public/art/unit-atlas-player.png",
+  "public/art/unit-atlas-enemy.png",
+  "public/art/portrait-atlas.png",
+  "public/art/battler-atlas-player.png",
+  "public/art/battler-atlas-enemy.png",
+  "public/art/nes-tileset.png",
+  "public/art/nes-buildings.png",
+  "public/art/nes-worldtiles.png",
+  "public/art/world-map.png",
+]) {
+  if (!existsSync(join(root, art))) {
+    console.error("FAIL missing art", art);
+    process.exit(1);
+  }
+}
+console.log("OK art-atlases", 10);
+
+console.log("OK systems", {
+  chapters: chapterIds.length,
+  classes: classCount,
+  sampleCast: GAIDEN_CAST.length,
+  weapons: 57,
+});

@@ -1,0 +1,482 @@
+/**
+ * Gaiden-style battle briefings and death / boss quotes.
+ * Shown at chapter start and on unit defeat.
+ */
+
+export interface DialogueBeat {
+  speaker: string;
+  /** Optional portrait lookup — character id or class id */
+  portraitId?: string;
+  classId?: string;
+  lines: string[];
+}
+
+/** Opening briefing when a battle begins (first overlay). */
+export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
+  ch1: [
+    {
+      speaker: "迈森",
+      portraitId: "mycen",
+      lines: ["阿尔姆，森林里有山贼。", "保护村庄，也保护你自己。"],
+    },
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["我们走。格雷、托宾、克里夫——跟上！"],
+    },
+  ],
+  "alm-thieves-shrine": [
+    {
+      speaker: "托宾",
+      portraitId: "tobin",
+      lines: ["神殿里全是山贼……", "小心脚下，别被伏击。"],
+    },
+  ],
+  "alm-ram-valley": [
+    {
+      speaker: "卢卡",
+      portraitId: "lukas",
+      lines: ["谷口有巡逻队。", "冲过去，打开南下之路。"],
+    },
+  ],
+  "alm-deliverance": [
+    {
+      speaker: "克莱夫",
+      portraitId: "clive",
+      lines: ["欢迎来到解放军的隐匿处。", "从这里出发，我们夺回索菲亚城。"],
+    },
+  ],
+  "celica-seabound": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["海上神殿……海盗把这里也玷污了。", "我们去净化它。"],
+    },
+  ],
+  "celica-sylvan": [
+    {
+      speaker: "吉妮",
+      portraitId: "genny",
+      lines: ["这座神殿感觉很温暖……", "米拉大人的力量还在这里。"],
+    },
+  ],
+  "alm-swamps": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["沼泽里的空气令人窒息。", "小心脚下，怪物随时会冒出来。"],
+    },
+  ],
+  "merge-border": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["赛莉卡……我们终于并肩作战了。"],
+    },
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["一起冲破国境，迎战杜马。"],
+    },
+  ],
+  "alm-zofia-castle": [
+    {
+      speaker: "克莱夫",
+      portraitId: "clive",
+      lines: ["索菲亚城近在眼前。", "解放军的旗帜，今天必须升起。"],
+    },
+  ],
+  "alm-desaix": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["德塞……你对索菲亚做的一切，今天了结。"],
+    },
+  ],
+  "alm-nuibaba": [
+    {
+      speaker: "琉希尔",
+      portraitId: "luthier",
+      lines: ["戴尔西娅……等等我。", "奴伊芭芭，放开她！"],
+    },
+  ],
+  "alm-rigel-castle": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["利格尔城……父亲？不——我们先夺回这座城。"],
+    },
+  ],
+  "celica-novis": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["诺维斯港外有海盗。", "梅伊、博伊，我们去看看。"],
+    },
+  ],
+  "celica-grieth": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["格里斯要塞里还有被奴役的人。", "我们不会袖手旁观。"],
+    },
+  ],
+  "celica-mila": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["米拉神殿……雕像破碎了？", "究竟发生了什么……"],
+    },
+  ],
+  "celica-duma-tower": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["杰达把信徒关在塔里。", "我不会让教团继续亵渎信仰。"],
+    },
+  ],
+  "final-duma": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["杜马……瓦伦西亚的苦难到此为止。"],
+    },
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["我们一起。米拉与杜马，终将和解。"],
+    },
+  ],
+  "alm-sofia-port": [
+    {
+      speaker: "卢卡",
+      portraitId: "lukas",
+      lines: ["前方是德塞军的南方前哨。", "拿下据点，南索菲亚就敞开了。"],
+    },
+  ],
+  "alm-fleecer": [
+    {
+      speaker: "托宾",
+      portraitId: "tobin",
+      lines: ["剪羊毛者之林……山贼又在抢劫商人。", "我们去教训他们。"],
+    },
+  ],
+  "alm-duma-gate": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["杜马之门……没有回头路了。"],
+    },
+  ],
+  "celica-dragons-maw": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["龙之口……死灵龙的巢穴。", "带上勇气前进。"],
+    },
+  ],
+  "merge-ready": [
+    {
+      speaker: "迈森",
+      portraitId: "mycen",
+      lines: ["两军汇合。瓦伦西亚的命运，握在你们手中。"],
+    },
+  ],
+  "alm-south-zofia-1": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["南索菲亚的道路并不平静。", "小心德塞的巡逻队。"],
+    },
+  ],
+  "alm-south-zofia-2": [
+    {
+      speaker: "格雷",
+      portraitId: "gray",
+      lines: ["前面还有卡哨。", "一口气冲过去！"],
+    },
+  ],
+  "alm-forest-cross": [
+    {
+      speaker: "克里夫",
+      portraitId: "kliff",
+      lines: ["岔路口……选错方向就麻烦了。"],
+    },
+  ],
+  "alm-forest-skirmish": [
+    {
+      speaker: "鲁卡思",
+      portraitId: "lukas",
+      lines: ["帝国斥候在附近。", "别被发现包围。"],
+    },
+  ],
+  "alm-zofia-forest": [
+    {
+      speaker: "克莱尔",
+      portraitId: "clair",
+      lines: ["城外森林里有埋伏。", "飞马可以从上空侦察。"],
+    },
+  ],
+  "alm-northern-gate": [
+    {
+      speaker: "克莱夫",
+      portraitId: "clive",
+      lines: ["北门一开，索菲亚就自由了。"],
+    },
+  ],
+  "alm-sluice": [
+    {
+      speaker: "福赛斯",
+      portraitId: "forsyth",
+      lines: ["切断水门，切断补给！"],
+    },
+  ],
+  "alm-rigel-forest": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["利格尔的森林……帝国的影子更浓了。"],
+    },
+  ],
+  "alm-rigel-falls": [
+    {
+      speaker: "派森",
+      portraitId: "python",
+      lines: ["瀑布后面有巡逻。", "我可不想被浇成落汤鸡。"],
+    },
+  ],
+  "alm-fear-mountain": [
+    {
+      speaker: "丝尔珂",
+      portraitId: "silque",
+      lines: ["恐惧之山……米拉的光也照不进这里。"],
+    },
+  ],
+  "alm-fear-shrine": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["被污染的神殿……我们夺回来。"],
+    },
+  ],
+  "alm-last-bastion": [
+    {
+      speaker: "玛希尔达",
+      portraitId: "mathilda",
+      lines: ["守住这座堡垒！", "解放军不能在这里倒下。"],
+    },
+  ],
+  "alm-lost-treescape": [
+    {
+      speaker: "迈森",
+      portraitId: "mycen",
+      lines: ["迷失的树海会吞噬粗心的人。", "跟着彼此前进。"],
+    },
+  ],
+  "celica-pirate": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["港口外有海盗。", "先救下被抓的人。"],
+    },
+  ],
+  "celica-pirate-2": [
+    {
+      speaker: "赛巴",
+      portraitId: "saber",
+      lines: ["又是海盗？", "报酬可别少算。"],
+    },
+  ],
+  "celica-pirate-throne": [
+    {
+      speaker: "巴尔博",
+      portraitId: "valbar",
+      lines: ["海盗王座就在前方！"],
+    },
+  ],
+  "celica-desert": [
+    {
+      speaker: "博伊",
+      portraitId: "boey",
+      lines: ["沙漠行军……注意补给。"],
+    },
+  ],
+  "celica-desert-keep": [
+    {
+      speaker: "梅伊",
+      portraitId: "mae",
+      lines: ["沙漠要塞里还有奴隶……快救人！"],
+    },
+  ],
+  "celica-valley": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["峡谷埋伏着山贼。", "小心两侧峭壁。"],
+    },
+  ],
+  "celica-dolth": [
+    {
+      speaker: "珍妮",
+      portraitId: "genny",
+      lines: ["多尔斯砦的魔物……米拉保佑。"],
+    },
+  ],
+  "celica-mila-statue": [
+    {
+      speaker: "诺玛",
+      portraitId: "nomah",
+      lines: ["米拉的雕像……愿她仍在守望。"],
+    },
+  ],
+  "celica-duma-tower-1": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["塔下有石像鬼。", "一层一层往上。"],
+    },
+  ],
+  "celica-duma-tower-3": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["塔顶近了……杰达就在上面。"],
+    },
+  ],
+  "celica-mire": [
+    {
+      speaker: "卡缪",
+      portraitId: "kamui",
+      lines: ["沼泽……别陷进去。"],
+    },
+  ],
+  "celica-mouth": [
+    {
+      speaker: "雷欧",
+      portraitId: "leo",
+      lines: ["洞穴前面就是神殿入口。"],
+    },
+  ],
+  "celica-beast-hunt": [
+    {
+      speaker: "阿特拉斯",
+      portraitId: "atlas",
+      lines: ["魔物从神殿方向涌来！"],
+    },
+  ],
+  "celica-fire-skirmish": [
+    {
+      speaker: "杰西",
+      portraitId: "jesse",
+      lines: ["火焰魔法……小心脚下。"],
+    },
+  ],
+  "celica-white-door": [
+    {
+      speaker: "帕奥拉",
+      portraitId: "palla",
+      lines: ["白之门后是禁地。", "三姐妹，一起上。"],
+    },
+  ],
+  "duma-temple-1": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["杜马神殿……开始了。"],
+    },
+  ],
+  "duma-temple-2": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["越往下，气息越重。"],
+    },
+  ],
+  "duma-temple-3": [
+    {
+      speaker: "杰刚",
+      portraitId: "zeke",
+      lines: ["石像鬼的翅膀……抬头。"],
+    },
+  ],
+  "duma-temple-4": [
+    {
+      speaker: "塔齐亚娜",
+      portraitId: "tatiana",
+      lines: ["……请小心。"],
+    },
+  ],
+  "duma-temple-5": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["死灵龙……法尔西昂，拜托了。"],
+    },
+  ],
+  "duma-temple-6": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["门后就是邪神。", "我们一起。"],
+    },
+  ],
+};
+
+/** Spoken when a unit is defeated (bosses get priority boss quotes). */
+export const DEATH_QUOTES: Record<string, string> = {
+  alm: "……还不能在这里倒下……",
+  celica: "米拉……请保佑大家……",
+  lukas: "解放军……拜托了……",
+  gray: "……可恶……",
+  tobin: "阿尔姆……抱歉……",
+  kliff: "……就这样吗……",
+  clair: "克莱夫哥哥……",
+  clive: "索菲亚……自由……",
+  forsyth: "克莱夫大人……",
+  python: "……早知道就不来了……",
+  mathilda: "克莱夫……",
+  silque: "米拉……",
+  saber: "……报酬……算了……",
+  mycen: "阿尔姆……相信你……",
+  mae: "赛莉卡……对不起……",
+  boey: "赛莉卡大人……",
+  genny: "……米拉保佑……",
+  luthier: "戴尔西娅……",
+  delthea: "哥哥……",
+  zeke: "塔齐亚娜……",
+  tatiana: "杰刚……",
+};
+
+export const BOSS_QUOTES: Record<string, string> = {
+  德塞: "索菲亚……永远是我的……！",
+  奴伊芭芭: "巫术……不会……消亡……",
+  "奴伊芭芭亲卫": "为主人……献上……",
+  杰达: "教团……不会……败给……小孩……",
+  格里斯: "沙漠……会埋葬你们……",
+  海盗王: "宝藏……是我的……",
+  古龙: "……吼……",
+  杜马: "力量……才是……真理……！",
+  鲁道夫: "阿尔姆……我的……儿子……原谅我……",
+  多尔斯: "……魔物……永远……",
+  "扉之守护": "白扉……不可……开启……",
+};
+
+export function openingForChapter(chapterId: string): DialogueBeat[] {
+  return CHAPTER_OPENINGS[chapterId] ?? [];
+}
+
+export function deathQuoteFor(unit: {
+  name: string;
+  characterId?: string;
+  boss?: boolean;
+}): string | undefined {
+  if (unit.boss) {
+    const b = BOSS_QUOTES[unit.name];
+    if (b) return b;
+  }
+  if (unit.characterId && DEATH_QUOTES[unit.characterId]) {
+    return DEATH_QUOTES[unit.characterId];
+  }
+  if (unit.boss) return `${unit.name}：……不可……能……`;
+  return undefined;
+}

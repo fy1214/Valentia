@@ -1,0 +1,833 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CAMPAIGN_NODES } from "../data/campaign";
+import { CHARACTERS } from "../data/characters";
+import { CLASSES } from "../data/classes";
+import { isDungeonNode } from "../data/dungeons";
+import { recruitsForHub } from "../data/recruits";
+import {
+  classCanUseWeapon,
+  shopStockForHub,
+  WEAPONS,
+  weaponForClass,
+} from "../data/weapons";
+import type { CampaignProgress } from "../data/types";
+import { canPromote, gainExp, promote, promoteTargets } from "../engine/growth";
+import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
+import { Portrait } from "./Portrait";
+import { UnitSprite } from "./UnitSprite";
+import {
+  addGold,
+  armiesMerged,
+  armyForFocus,
+  availableNodes,
+  goldFor,
+  mapPosFor,
+  recruitCharacter,
+  switchFocusRoute,
+  visitHub,
+  withMapPos,
+} from "../engine/progress";
+import "./BattleView.css";
+import "./WorldMapView.css";
+
+const STEP = 1.6;
+const ENTER_RADIUS = 4.2;
+const BOUNDS = { minX: 4, maxX: 96, minY: 6, maxY: 94 };
+
+function clamp(n: number, lo: number, hi: number) {
+  return Math.max(lo, Math.min(hi, n));
+}
+
+function dist(ax: number, ay: number, bx: number, by: number) {
+  const dx = ax - bx;
+  const dy = ay - by;
+  return Math.hypot(dx, dy);
+}
+
+interface Props {
+  progress: CampaignProgress;
+  onProgress: (p: CampaignProgress) => void;
+  onEnterBattle: (chapterId: string, nodeId: string) => void;
+  onEnterDungeon?: (nodeId: string) => void;
+  onEnding: () => void;
+  onTitle: () => void;
+}
+
+export function WorldMapView({
+  progress,
+  onProgress,
+  onEnterBattle,
+  onEnterDungeon,
+  onEnding,
+  onTitle,
+}: Props) {
+  useEffect(() => {
+    startBgm("map");
+    return () => stopBgm();
+  }, []);
+  const cleared = new Set(progress.cleared);
+  const available = new Set(availableNodes(progress));
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState(() => mapPosFor(progress));
+  const [facing, setFacing] = useState<"left" | "right">("right");
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
+  const persistTimer = useRef<number | null>(null);
+
+  // When focus route changes (tab), snap the avatar to that army's parked spot.
+  useEffect(() => {
+    setPos(mapPosFor(progress));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on army switch
+  }, [progress.focusRoute]);
+
+  const lordId = progress.focusRoute === "alm" ? "alm" : "celica";
+  const lordClass =
+    progress.units[lordId]?.classId ?? CHARACTERS[lordId]?.classId ?? "fighter";
+  const otherRoute = progress.focusRoute === "alm" ? "celica" : "alm";
+  const otherLordId = otherRoute === "alm" ? "alm" : "celica";
+  const otherLordClass =
+    progress.units[otherLordId]?.classId ??
+    CHARACTERS[otherLordId]?.classId ??
+    "priestess";
+  const otherPos = mapPosFor(progress, otherRoute);
+  const showParkedOther = !armiesMerged(progress);
+
+  const nearestOpen = useMemo(() => {
+    let best: { id: string; d: number } | null = null;
+    for (const node of Object.values(CAMPAIGN_NODES)) {
+      const open = available.has(node.id) || node.id === progress.locationId;
+      if (!open) continue;
+      const d = dist(pos.x, pos.y, node.x, node.y);
+      if (!best || d < best.d) best = { id: node.id, d };
+    }
+    return best && best.d <= ENTER_RADIUS ? best : null;
+  }, [pos.x, pos.y, available, progress.locationId]);
+
+  const select = (nodeId: string, fromRoam = false) => {
+    const node = CAMPAIGN_NODES[nodeId];
+    if (!node) return;
+    if (!available.has(nodeId) && nodeId !== progressRef.current.locationId) return;
+    unlockAudio();
+    playSfx(fromRoam ? "ok" : "select");
+    setPos({ x: node.x, y: node.y });
+    const parked = withMapPos(progressRef.current, node.x, node.y, nodeId);
+
+    if (node.kind === "ending") {
+      playSfx("ok");
+      onProgress(parked);
+      onEnding();
+      return;
+    }
+
+    if (node.kind === "hub") {
+      playSfx("ok");
+      onProgress(visitHub(parked, nodeId));
+      return;
+    }
+
+    if (node.kind === "battle" && node.chapterId) {
+      playSfx("ok");
+      onProgress(parked);
+      if (isDungeonNode(nodeId) && onEnterDungeon) {
+        onEnterDungeon(nodeId);
+        return;
+      }
+      onEnterBattle(node.chapterId, nodeId);
+    }
+  };
+
+  useEffect(() => {
+    stageRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (e.key === "Enter" || e.key === " " || e.key === "e" || e.key === "E") {
+        if (nearestOpen) {
+          e.preventDefault();
+          select(nearestOpen.id, true);
+        }
+        return;
+      }
+
+      let dx = 0;
+      let dy = 0;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") dx = -STEP;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") dx = STEP;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") dy = -STEP;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") dy = STEP;
+      if (!dx && !dy) return;
+      e.preventDefault();
+      unlockAudio();
+      playSfx("move");
+      if (dx) setFacing(dx < 0 ? "left" : "right");
+      setPos((p) => {
+        const next = {
+          x: clamp(p.x + dx, BOUNDS.minX, BOUNDS.maxX),
+          y: clamp(p.y + dy, BOUNDS.minY, BOUNDS.maxY),
+        };
+        const merged = withMapPos(
+          progressRef.current,
+          next.x,
+          next.y,
+          progressRef.current.locationId,
+        );
+        progressRef.current = merged;
+        if (persistTimer.current != null) window.clearTimeout(persistTimer.current);
+        persistTimer.current = window.setTimeout(() => {
+          onProgressRef.current(merged);
+        }, 120);
+        return next;
+      });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [nearestOpen]);
+
+  // Persist roam coords when leaving the map screen / unmount
+  useEffect(() => {
+    return () => {
+      const p = progressRef.current;
+      onProgress(withMapPos(p, pos.x, pos.y, p.locationId));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <section className="wmap">
+      <header className="wmap__top">
+        <div>
+          <p className="wmap__brand">VALENTIA</p>
+          <h1 className="wmap__title">瓦伦西亚大陆</h1>
+          <p className="wmap__lede">
+            外传双军同图：停驻军可见；切换路线回到该军位置。WASD 步行，Enter 进入。
+          </p>
+        </div>
+        <div className="wmap__actions">
+          <button
+            type="button"
+            className={
+              progress.focusRoute === "alm" ? "wmap__tab wmap__tab--on" : "wmap__tab"
+            }
+            onClick={() => {
+              playSfx("ok");
+              onProgress(switchFocusRoute(progress, "alm", pos));
+            }}
+          >
+            阿尔姆线
+          </button>
+          <button
+            type="button"
+            className={
+              progress.focusRoute === "celica"
+                ? "wmap__tab wmap__tab--on"
+                : "wmap__tab"
+            }
+            onClick={() => {
+              playSfx("ok");
+              onProgress(switchFocusRoute(progress, "celica", pos));
+            }}
+          >
+            赛莉卡线
+          </button>
+          <button type="button" className="battle__btn" onClick={onTitle}>
+            标题
+          </button>
+        </div>
+      </header>
+
+      <div
+        className="wmap__stage"
+        ref={stageRef}
+        tabIndex={0}
+        role="application"
+        aria-label="瓦伦西亚大地图，可用方向键移动"
+      >
+        <div className="wmap__sea" aria-hidden />
+        <div className="wmap__land" aria-hidden />
+        <svg className="wmap__routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+          {Object.values(CAMPAIGN_NODES).flatMap((node) =>
+            node.next.map((nid) => {
+              const dest = CAMPAIGN_NODES[nid];
+              if (!dest) return null;
+              const lit = cleared.has(node.id) || available.has(nid) || nid === progress.locationId;
+              return (
+                <line
+                  key={`${node.id}->${nid}`}
+                  x1={node.x}
+                  y1={node.y}
+                  x2={dest.x}
+                  y2={dest.y}
+                  className={lit ? "wmap__route wmap__route--lit" : "wmap__route"}
+                />
+              );
+            }),
+          )}
+        </svg>
+        {Object.values(CAMPAIGN_NODES).map((node) => {
+          const isCleared = cleared.has(node.id);
+          const isHere = progress.locationId === node.id;
+          const isOpen = available.has(node.id) || isHere;
+          const near = nearestOpen?.id === node.id;
+          const dimRoute =
+            node.route !== "shared" &&
+            node.route !== progress.focusRoute &&
+            !isHere;
+          return (
+            <button
+              key={node.id}
+              type="button"
+              className={[
+                "wmap__node",
+                `wmap__node--${node.kind}`,
+                `wmap__node--${node.route}`,
+                isDungeonNode(node.id) ? "wmap__node--dungeon" : "",
+                isCleared ? "wmap__node--cleared" : "",
+                isHere ? "wmap__node--here" : "",
+                isOpen ? "wmap__node--open" : "wmap__node--locked",
+                near ? "wmap__node--near" : "",
+                dimRoute ? "wmap__node--dim" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              style={{ left: `${node.x}%`, top: `${node.y}%` }}
+              disabled={!isOpen}
+              onClick={() => select(node.id)}
+              title={
+                isDungeonNode(node.id)
+                  ? `${node.blurb}（神殿／塔内多房间探索）`
+                  : node.blurb
+              }
+            >
+              <span className="wmap__node-glyph" aria-hidden />
+              <span className="wmap__node-label">{node.title}</span>
+            </button>
+          );
+        })}
+        {showParkedOther && (
+          <div
+            className={`wmap__party wmap__party--parked wmap__party--${otherRoute}`}
+            style={{ left: `${otherPos.x}%`, top: `${otherPos.y}%` }}
+            title={`${CHARACTERS[otherLordId]?.name ?? otherLordId}军（停驻）`}
+            aria-hidden
+          >
+            <UnitSprite
+              name={CHARACTERS[otherLordId]?.name ?? otherLordId}
+              classId={otherLordClass}
+              team="player"
+              hp={progress.units[otherLordId]?.maxHp ?? 20}
+              maxHp={progress.units[otherLordId]?.maxHp ?? 20}
+            />
+            <span className="wmap__party-tag">
+              {otherRoute === "alm" ? "阿尔姆" : "赛莉卡"}
+            </span>
+          </div>
+        )}
+        <div
+          className={`wmap__party wmap__party--active wmap__party--${progress.focusRoute} wmap__party--${facing}`}
+          style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+          aria-hidden
+        >
+          <UnitSprite
+            name={CHARACTERS[lordId]?.name ?? lordId}
+            classId={lordClass}
+            team="player"
+            hp={progress.units[lordId]?.maxHp ?? 20}
+            maxHp={progress.units[lordId]?.maxHp ?? 20}
+          />
+          <span className="wmap__party-tag wmap__party-tag--active">
+            {progress.focusRoute === "alm" ? "阿尔姆" : "赛莉卡"}
+          </span>
+        </div>
+        {nearestOpen && (
+          <div
+            className="wmap__enter-hint"
+            style={{
+              left: `${CAMPAIGN_NODES[nearestOpen.id]!.x}%`,
+              top: `${Math.max(2, CAMPAIGN_NODES[nearestOpen.id]!.y - 6)}%`,
+            }}
+          >
+            Enter 进入 · {CAMPAIGN_NODES[nearestOpen.id]!.title}
+            {isDungeonNode(nearestOpen.id) ? "（神殿）" : ""}
+          </div>
+        )}
+      </div>
+
+      <aside className="wmap__panel">
+        <h2>{CAMPAIGN_NODES[progress.locationId]?.title ?? "——"}</h2>
+        <p>
+          {CAMPAIGN_NODES[progress.locationId]?.blurb}
+          {isDungeonNode(progress.locationId)
+            ? " · 进入后将探索神殿内部房间。"
+            : ""}
+        </p>
+        <p className="wmap__meta">
+          已通关节点 {progress.cleared.length} · 本军{" "}
+          {armyForFocus(progress).length} 人 · 名册 {progress.roster.length} · 本军金币{" "}
+          {goldFor(progress)}G
+          {nearestOpen ? ` · 靠近「${CAMPAIGN_NODES[nearestOpen.id]?.title}」` : ""}
+        </p>
+        <p className="wmap__hint">
+          方向键／WASD 步行；双军分进——阿尔姆与赛莉卡各自编制，汇合前不可混编。走近地点后 Enter／空格／E 进入。
+        </p>
+
+        {(CAMPAIGN_NODES[progress.locationId]?.kind === "hub" ||
+          (progress.cleared.includes(progress.locationId) &&
+            (isDungeonNode(progress.locationId) ||
+              progress.locationId.includes("statue") ||
+              progress.locationId.includes("shrine")))) && (
+          <>
+            {CAMPAIGN_NODES[progress.locationId]?.kind === "hub" && (
+              <>
+            <div className="wmap__promote">
+              <h3>村庄招募</h3>
+              <ul>
+                {recruitsForHub(progress.locationId)
+                  .filter((id) => !progress.roster.includes(id))
+                  .filter((id) => {
+                    const c = CHARACTERS[id];
+                    if (!c) return false;
+                    if (progress.locationId === "merge-ready") return true;
+                    const focus = progress.focusRoute;
+                    return c.route === focus || c.route === "both";
+                  })
+                  .map((id) => {
+                    const c = CHARACTERS[id];
+                    if (!c) return null;
+                    return (
+                      <li key={id}>
+                        <span className="wmap__recruit-row">
+                          <Portrait
+                            characterId={id}
+                            classId={c.classId}
+                            name={c.name}
+                            size={36}
+                          />
+                          {c.name} · {CLASSES[c.classId]?.name} Lv.{c.level}
+                        </span>
+                        <button
+                          type="button"
+                          className="battle__btn"
+                          onClick={() => onProgress(recruitCharacter(progress, id))}
+                        >
+                          入队
+                        </button>
+                      </li>
+                    );
+                  })}
+              </ul>
+              {recruitsForHub(progress.locationId).every((id) =>
+                progress.roster.includes(id),
+              ) && <p className="wmap__hint">此地暂无新同伴。</p>}
+            </div>
+
+            <ShopPanel
+              progress={progress}
+              hubId={progress.locationId}
+              onProgress={onProgress}
+            />
+
+            <TradePanel progress={progress} onProgress={onProgress} />
+
+            <div className="wmap__promote">
+              <h3>圣泉</h3>
+              <p className="wmap__hint">
+                外传圣泉：涤净伤势，全员获得少许经验（每座村庄可祈愿一次）。
+              </p>
+              <button
+                type="button"
+                className="battle__btn"
+                disabled={progress.cleared.includes(`spring:${progress.locationId}`)}
+                onClick={() => {
+                  const mark = `spring:${progress.locationId}`;
+                  if (progress.cleared.includes(mark)) return;
+                  const units = { ...progress.units };
+                  for (const id of armyForFocus(progress)) {
+                    const st = units[id];
+                    if (!st) continue;
+                    units[id] = gainExp(st, 8).state;
+                  }
+                  onProgress({
+                    ...progress,
+                    units,
+                    cleared: [...progress.cleared, mark],
+                  });
+                }}
+              >
+                {progress.cleared.includes(`spring:${progress.locationId}`)
+                  ? "已祈愿"
+                  : "圣泉祈愿"}
+              </button>
+            </div>
+
+            {(progress.focusRoute === "celica" ||
+              progress.locationId.startsWith("celica") ||
+              progress.locationId === "merge-ready") && (
+              <div className="wmap__promote">
+                <h3>竞技场</h3>
+                <p className="wmap__hint">
+                  外传式试炼战：赢得金币，败则撤回地图（不影响主线）。
+                </p>
+                <button
+                  type="button"
+                  className="battle__btn"
+                  onClick={() => onEnterBattle("celica-arena", "celica-arena")}
+                >
+                  挑战竞技场
+                </button>
+              </div>
+            )}
+
+            {(progress.fallen?.length ?? 0) > 0 && (
+              <div className="wmap__promote wmap__fallen">
+                <h3>英灵录</h3>
+                <p className="wmap__hint">
+                  {progress.fallen
+                    .map((id) => CHARACTERS[id]?.name ?? id)
+                    .join("、")}
+                  — 已永久离队（外传规则）。
+                </p>
+              </div>
+            )}
+              </>
+            )}
+
+            <div className="wmap__promote">
+              <h3>神殿转职（Lv.3+）</h3>
+              <ul>
+                {armyForFocus(progress).map((id) => {
+                  const st = progress.units[id];
+                  if (!st || !canPromote(st)) return null;
+                  const targets = promoteTargets(st);
+                  const multi = targets.length > 1;
+                  return (
+                    <li key={id}>
+                      <span>
+                        {CHARACTERS[id]?.name ?? id} · {CLASSES[st.classId]?.name}{" "}
+                        Lv.{st.level}
+                        {!multi && targets[0]
+                          ? ` → ${CLASSES[targets[0]]?.name ?? targets[0]}`
+                          : multi
+                            ? " · 选择职业"
+                            : ""}
+                      </span>
+                      {multi ? (
+                        <span className="wmap__promote-picks">
+                          {targets.map((tid) => (
+                            <button
+                              key={tid}
+                              type="button"
+                              className="battle__btn"
+                              onClick={() => {
+                                const p = promote(st, tid);
+                                if (!p) return;
+                                onProgress({
+                                  ...progress,
+                                  units: { ...progress.units, [id]: p },
+                                });
+                              }}
+                            >
+                              {CLASSES[tid]?.name ?? tid}
+                            </button>
+                          ))}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="battle__btn"
+                          onClick={() => {
+                            const p = promote(st);
+                            if (!p) return;
+                            onProgress({
+                              ...progress,
+                              units: { ...progress.units, [id]: p },
+                            });
+                          }}
+                        >
+                          转职
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </>
+        )}
+      </aside>
+    </section>
+  );
+}
+
+function ShopPanel({
+  progress,
+  hubId,
+  onProgress,
+}: {
+  progress: CampaignProgress;
+  hubId: string;
+  onProgress: (p: CampaignProgress) => void;
+}) {
+  const army = armyForFocus(progress);
+  const [buyer, setBuyer] = useState(army[0] ?? "alm");
+  const classId = progress.units[buyer]?.classId ?? CHARACTERS[buyer]?.classId ?? "fighter";
+  const equipped =
+    progress.equipment?.[buyer] ?? weaponForClass(classId).id;
+  const accessory = progress.accessories?.[buyer];
+  const stock = shopStockForHub(hubId);
+  const gold = goldFor(progress);
+
+  return (
+    <div className="wmap__promote">
+      <h3>武器店 · {gold}G</h3>
+      <label className="wmap__shop-buyer">
+        装备对象
+        <select value={buyer} onChange={(e) => setBuyer(e.target.value)}>
+          {army.map((id) => (
+            <option key={id} value={id}>
+              {CHARACTERS[id]?.name ?? id}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="wmap__hint">
+        武器：{WEAPONS[equipped]?.name ?? equipped}
+        {accessory ? ` · 饰品：${WEAPONS[accessory]?.name ?? accessory}` : ""} ·{" "}
+        {CLASSES[classId]?.name ?? classId}
+      </p>
+      <ul>
+        {stock.map((wid) => {
+          const w = WEAPONS[wid];
+          if (!w || w.cost <= 0) return null;
+          const usable = classCanUseWeapon(classId, wid, buyer);
+          if (!usable) return null;
+          const isAccessory =
+            w.kind === "shield" ||
+            !!(w.passive && w.passive !== "expel" && w.passive !== "warp") ||
+            !!w.defBonus ||
+            !!w.doubleGrowth;
+          return (
+            <li key={wid}>
+              <span>
+                {w.name}
+                {isAccessory
+                  ? w.kind === "shield"
+                    ? ` · 防+${w.defBonus ?? 0}${w.resBonus ? ` 魔防+${w.resBonus}` : ""}${w.terrorDefBonus ? " · 对魔物" : ""}`
+                    : w.passive === "rewarp"
+                      ? " · 战斗中传送一次"
+                      : w.passive === "speed"
+                        ? " · 移动+5 · 速度锁定"
+                        : w.passive === "mage"
+                          ? " · 魔法射程5"
+                          : w.passive === "prayer"
+                            ? " · 残血必暴"
+                            : w.passive === "angel"
+                              ? " · 幸运40 · 成长加倍"
+                              : ` · 每回合回${w.passiveAmount ?? 5}HP`
+                  : ` · Mt${w.mt} Hit${w.hit}`}
+                {w.hpCost ? ` · HP${w.hpCost}` : ""} · {w.cost}G
+              </span>
+              <button
+                type="button"
+                className="battle__btn"
+                disabled={gold < w.cost}
+                onClick={() => {
+                  if (goldFor(progress) < w.cost) return;
+                  const bag = progress.bags?.[buyer] ?? [];
+                  const nextBag = bag.includes(w.id) ? bag : [...bag, w.id];
+                  const paid = addGold(progress, -w.cost);
+                  if (isAccessory) {
+                    onProgress({
+                      ...paid,
+                      accessories: {
+                        ...(paid.accessories ?? {}),
+                        [buyer]: w.id,
+                      },
+                      bags: { ...(paid.bags ?? {}), [buyer]: nextBag },
+                    });
+                  } else {
+                    onProgress({
+                      ...paid,
+                      equipment: { ...(paid.equipment ?? {}), [buyer]: w.id },
+                      bags: { ...(paid.bags ?? {}), [buyer]: nextBag },
+                    });
+                  }
+                }}
+              >
+                购入并装备
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {(progress.bags?.[buyer]?.length ?? 0) > 0 && (
+        <>
+          <h3>背包 · 装备 / 出售</h3>
+          <ul>
+            {(progress.bags?.[buyer] ?? []).map((wid) => {
+              const w = WEAPONS[wid];
+              if (!w) return null;
+              const isAccessory = !!w.passive;
+              const on = isAccessory ? accessory === wid : equipped === wid;
+              const sell = Math.floor(w.cost / 2);
+              return (
+                <li key={wid}>
+                  <span>
+                    {w.name}
+                    {on ? "（装备中）" : ""}
+                    {sell > 0 ? ` · 售价 ${sell}G` : ""}
+                  </span>
+                  <button
+                    type="button"
+                    className="battle__btn"
+                    disabled={on || !classCanUseWeapon(classId, wid, buyer)}
+                    onClick={() =>
+                      isAccessory
+                        ? onProgress({
+                            ...progress,
+                            accessories: {
+                              ...(progress.accessories ?? {}),
+                              [buyer]: wid,
+                            },
+                          })
+                        : onProgress({
+                            ...progress,
+                            equipment: {
+                              ...(progress.equipment ?? {}),
+                              [buyer]: wid,
+                            },
+                          })
+                    }
+                  >
+                    装备
+                  </button>
+                  <button
+                    type="button"
+                    className="battle__btn battle__btn--ghost"
+                    disabled={on || sell <= 0}
+                    onClick={() => {
+                      const bag = (progress.bags?.[buyer] ?? []).filter(
+                        (id) => id !== wid,
+                      );
+                      const nextAcc = { ...(progress.accessories ?? {}) };
+                      if (isAccessory && nextAcc[buyer] === wid) {
+                        delete nextAcc[buyer];
+                      }
+                      const sold = addGold(progress, sell);
+                      onProgress({
+                        ...sold,
+                        bags: { ...(sold.bags ?? {}), [buyer]: bag },
+                        accessories: nextAcc,
+                      });
+                    }}
+                  >
+                    出售
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Gaiden-style hub item trade between roster members. */
+function TradePanel({
+  progress,
+  onProgress,
+}: {
+  progress: CampaignProgress;
+  onProgress: (p: CampaignProgress) => void;
+}) {
+  const living = armyForFocus(progress);
+  const [from, setFrom] = useState(living[0] ?? "");
+  const [to, setTo] = useState(living[1] ?? living[0] ?? "");
+  if (living.length < 2) return null;
+  const bag = progress.bags?.[from] ?? [];
+  const fromName = CHARACTERS[from]?.name ?? from;
+  const toName = CHARACTERS[to]?.name ?? to;
+
+  const give = (wid: string) => {
+    if (!from || !to || from === to) return;
+    const fromBag = (progress.bags?.[from] ?? []).filter((id) => id !== wid);
+    const toBag = [...(progress.bags?.[to] ?? [])];
+    if (!toBag.includes(wid)) toBag.push(wid);
+    const equipment = { ...(progress.equipment ?? {}) };
+    const accessories = { ...(progress.accessories ?? {}) };
+    if (equipment[from] === wid) delete equipment[from];
+    if (accessories[from] === wid) delete accessories[from];
+    onProgress({
+      ...progress,
+      bags: {
+        ...(progress.bags ?? {}),
+        [from]: fromBag,
+        [to]: toBag,
+      },
+      equipment,
+      accessories,
+    });
+  };
+
+  return (
+    <div className="wmap__promote">
+      <h3>物品交换</h3>
+      <p className="wmap__hint">在整备点于同伴之间移交武器与饰品。</p>
+      <div className="wmap__trade-pick">
+        <label>
+          交出
+          <select value={from} onChange={(e) => setFrom(e.target.value)}>
+            {living.map((id) => (
+              <option key={id} value={id}>
+                {CHARACTERS[id]?.name ?? id}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          接收
+          <select value={to} onChange={(e) => setTo(e.target.value)}>
+            {living.map((id) => (
+              <option key={id} value={id}>
+                {CHARACTERS[id]?.name ?? id}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {bag.length === 0 ? (
+        <p className="wmap__hint">{fromName} 的行囊是空的。</p>
+      ) : (
+        <ul>
+          {bag.map((wid) => {
+            const w = WEAPONS[wid];
+            if (!w) return null;
+            return (
+              <li key={wid}>
+                <span>
+                  {w.name}
+                  {progress.equipment?.[from] === wid ? " · 已装备" : ""}
+                  {progress.accessories?.[from] === wid ? " · 饰品" : ""}
+                </span>
+                <button
+                  type="button"
+                  className="battle__btn"
+                  disabled={from === to}
+                  onClick={() => give(wid)}
+                >
+                  交给{toName}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

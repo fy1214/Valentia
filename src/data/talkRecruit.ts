@@ -1,0 +1,73 @@
+/**
+ * Gaiden-style "Talk" recruitment: a player unit adjacent to a flagged
+ * enemy can convert them mid-battle (character joins, enemy removed).
+ */
+
+export interface TalkRecruitRule {
+  /** Match enemy by characterId (preferred) or unit id */
+  enemyId: string;
+  /** Who may initiate the talk (character ids). Empty = any player. */
+  speakers: string[];
+  lines: string[];
+  /** Character id added to roster on success */
+  recruitId: string;
+}
+
+/** Per-chapter talk recruit opportunities. */
+export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
+  "celica-valley": [
+    {
+      enemyId: "jesse",
+      speakers: ["celica", "saber"],
+      lines: ["杰西：「佣金谈妥了？那就跟你们混一阵子。」"],
+      recruitId: "jesse",
+    },
+    {
+      enemyId: "sonya",
+      speakers: ["celica"],
+      lines: ["索尼娅：「……有趣。我加入你们。」"],
+      recruitId: "sonya",
+    },
+  ],
+  "celica-grieth": [
+    {
+      enemyId: "deen",
+      speakers: ["celica", "saber"],
+      lines: ["迪恩：「格里斯已经完了。刀刃该换一边了。」"],
+      recruitId: "deen",
+    },
+  ],
+  "alm-nuibaba": [
+    {
+      enemyId: "delthea",
+      speakers: ["luthier", "alm"],
+      lines: ["戴尔西娅：「哥哥……？我、我回来了！」"],
+      recruitId: "delthea",
+    },
+    {
+      enemyId: "zeke",
+      speakers: ["alm", "tatiana"],
+      lines: ["杰刚：「……为了塔齐亚娜，我的枪会为你们挥。」"],
+      recruitId: "zeke",
+    },
+  ],
+};
+
+export function talkRulesForChapter(chapterId: string): TalkRecruitRule[] {
+  return TALK_RECRUITS[chapterId] ?? [];
+}
+
+export function matchTalkRule(
+  chapterId: string,
+  speaker: { characterId?: string; id: string },
+  enemy: { characterId?: string; id: string; team: string },
+): TalkRecruitRule | undefined {
+  if (enemy.team !== "enemy") return undefined;
+  const speakerId = speaker.characterId ?? speaker.id;
+  return talkRulesForChapter(chapterId).find((r) => {
+    const eid = enemy.characterId ?? enemy.id;
+    if (eid !== r.enemyId && enemy.id !== r.enemyId) return false;
+    if (r.speakers.length && !r.speakers.includes(speakerId)) return false;
+    return true;
+  });
+}

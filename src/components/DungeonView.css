@@ -1,0 +1,243 @@
+.dung {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(70, 48, 28, 0.55), transparent 60%),
+    linear-gradient(180deg, #1a1410 0%, #2a2218 40%, #12100c 100%);
+  color: #f0e6d4;
+}
+
+.dung__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid rgba(240, 230, 212, 0.12);
+}
+
+.dung__brand {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0.16em;
+  color: #c9a66b;
+  font-size: 0.85rem;
+}
+
+.dung__title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.dung__lede {
+  margin: 0.35rem 0 0;
+  max-width: 36rem;
+  color: rgba(240, 230, 212, 0.65);
+  font-size: 0.92rem;
+}
+
+.dung__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dung__ghost {
+  background: transparent;
+  border: 1px solid rgba(240, 230, 212, 0.28);
+  color: inherit;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dung__ghost:hover {
+  border-color: #c9a66b;
+  color: #c9a66b;
+}
+
+.dung__stage {
+  position: relative;
+  margin: 1rem clamp(0.75rem, 3vw, 2rem);
+  min-height: min(52vh, 420px);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  overflow: hidden;
+  background: #0e0c0a;
+}
+
+.dung__floor {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 47px,
+      rgba(201, 166, 107, 0.04) 47px,
+      rgba(201, 166, 107, 0.04) 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 47px,
+      rgba(201, 166, 107, 0.04) 47px,
+      rgba(201, 166, 107, 0.04) 48px
+    ),
+    radial-gradient(ellipse at 50% 70%, rgba(90, 60, 30, 0.35), transparent 55%);
+}
+
+.dung__node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 4.2rem;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid rgba(240, 230, 212, 0.22);
+  background: rgba(30, 24, 18, 0.92);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  z-index: 2;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.dung__node:hover {
+  border-color: #c9a66b;
+  z-index: 3;
+}
+
+.dung__node.is-here {
+  border-color: #e8c97a;
+  box-shadow: 0 0 0 1px rgba(232, 201, 122, 0.35);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.dung__node.is-cleared .dung__glyph {
+  opacity: 0.45;
+}
+
+.dung__node--boss {
+  border-color: rgba(180, 70, 50, 0.55);
+}
+
+.dung__node--treasure {
+  border-color: rgba(201, 166, 107, 0.45);
+}
+
+.dung__node--spring {
+  border-color: rgba(90, 160, 140, 0.45);
+}
+
+.dung__glyph {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: #c9a66b;
+}
+
+.dung__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.2;
+  color: rgba(240, 230, 212, 0.85);
+}
+
+.dung__party {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.35rem 0 0 -0.35rem;
+  border-radius: 50%;
+  background: #e8c97a;
+  box-shadow: 0 0 10px rgba(232, 201, 122, 0.55);
+  z-index: 4;
+  pointer-events: none;
+  transition: left 0.25s ease, top 0.25s ease;
+}
+
+.dung__panel {
+  padding: 1rem clamp(1rem, 3vw, 2rem) 1.4rem;
+  border-top: 1px solid rgba(240, 230, 212, 0.12);
+  background: rgba(12, 10, 8, 0.75);
+}
+
+.dung__panel h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: #e8c97a;
+}
+
+.dung__panel p {
+  margin: 0.4rem 0 0;
+  color: rgba(240, 230, 212, 0.75);
+  max-width: 40rem;
+}
+
+.dung__flash {
+  color: #c9a66b !important;
+}
+
+.dung__actions {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.dung__btn {
+  border: 1px solid #c9a66b;
+  background: rgba(201, 166, 107, 0.15);
+  color: #f0e6d4;
+  padding: 0.45rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dung__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dung__btn--fight {
+  border-color: #b44632;
+  background: rgba(180, 70, 50, 0.25);
+}
+
+.dung__exits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.dung__exit {
+  border: 1px solid rgba(240, 230, 212, 0.22);
+  background: transparent;
+  color: inherit;
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dung__exit:hover {
+  border-color: #c9a66b;
+}
+
+@media (max-width: 640px) {
+  .dung__node {
+    width: 3.4rem;
+  }
+  .dung__label {
+    font-size: 0.55rem;
+  }
+}
