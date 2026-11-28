@@ -45,6 +45,8 @@ CARET_Q15 = (0, 24)
 CARET_SEX = (11, 24)
 # Septendecary caret NE tip pip — denser blink OAM (full ROM UI tables still WEAK)
 CARET_SEPT17 = (14, 24)
+# Octodecary caret SW tip pip — denser blink OAM (full ROM UI tables still WEAK)
+CARET_OCT18 = (8, 25)
 
 
 def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
@@ -118,6 +120,7 @@ def main() -> None:
     q15p = colorize_caret(tile8(bank000, *CARET_Q15), dark, mid, hi)
     sexp = colorize_caret(tile8(bank000, *CARET_SEX), dark, mid, hi)
     s17p = colorize_caret(tile8(bank000, *CARET_SEPT17), dark, mid, hi)
+    o18p = colorize_caret(tile8(bank000, *CARET_OCT18), dark, mid, hi)
     composed = caret_on.copy()
     composed.paste(tip, (0, 0), tip)
     # Dense tertiary caret edge pip (brightens ▶ blink)
@@ -146,6 +149,7 @@ def main() -> None:
     composed.paste(q15p, (1, 0), q15p)
     composed.paste(sexp, (2, 3), sexp)
     composed.paste(s17p, (4, 1), s17p)
+    composed.paste(o18p, (3, 3), o18p)
     caret_off = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
     # 2-frame vertical atlas for cmd-caret-blink (on / off)
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
@@ -176,6 +180,7 @@ def main() -> None:
         "quindecary-caret-se-tip-pip=True",
         "sexdecary-caret-sw-tip-pip=True",
         "septendecary-caret-ne-tip-pip=True",
+        "octodecary-caret-sw-tip-pip=True",
         "frames=2",
     )
 
