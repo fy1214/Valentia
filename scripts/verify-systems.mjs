@@ -586,7 +586,7 @@ mustInclude(
 );
 mustInclude(
   "src/data/chapters/index.ts",
-  ['"奴伊芭芭"', "witch"],
+  ['"奴伊芭芭"', "arcanist"],
   "nuibaba-boss",
 );
 mustInclude(
@@ -981,6 +981,38 @@ for (const id of GAIDEN_CAST) {
     process.exit(1);
   }
 }
+{
+  const charKeys = [
+    ...chars.matchAll(/\n  ([a-z_]+): \{\n    id: "/g),
+  ].map((m) => m[1]);
+  if (charKeys.length !== GAIDEN_CAST.length) {
+    console.error(
+      "FAIL cast size",
+      charKeys.length,
+      "expected",
+      GAIDEN_CAST.length,
+      charKeys.filter((k) => !GAIDEN_CAST.includes(k)),
+    );
+    process.exit(1);
+  }
+  for (const k of charKeys) {
+    if (!GAIDEN_CAST.includes(k)) {
+      console.error("FAIL extra character beyond NES Gaiden cast", k);
+      process.exit(1);
+    }
+  }
+  console.log("OK gaiden-cast-exact", GAIDEN_CAST.length);
+}
+mustInclude(
+  "src/engine/progress.ts",
+  ["locationOffersServices", "goldAlm: 0", "goldCelica: 100"],
+  "freeroam-services-gold",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["locationOffersServices", "canReenterDungeon", "进入地城"],
+  "freeroam-cleared-landmarks",
+);
 
 mustInclude(
   "src/data/classes.ts",

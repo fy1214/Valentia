@@ -32,6 +32,7 @@ import {
   recruitCharacter,
   restOnWorldMap,
   switchFocusRoute,
+  locationOffersServices,
   visitHub,
   withMapPos,
 } from "../engine/progress";
@@ -159,8 +160,10 @@ export function WorldMapView({
     }
 
     if (node.kind === "battle" && node.chapterId) {
-      // Cleared battle / shrine nodes reopen as hubs (shop / spring / promote).
-      if (cleared.has(nodeId) && !fromRoam) {
+      // Gaiden freeroam: cleared landmarks reopen as village/fort services.
+      // Dungeons may still be entered from the facilities sheet / second Enter.
+      if (cleared.has(nodeId)) {
+        playSfx("ok");
         onProgress(visitHub(parked, nodeId));
         setHubOpen(true);
         return;
@@ -307,23 +310,11 @@ export function WorldMapView({
   const here = CAMPAIGN_NODES[progress.locationId];
   const nearNode = nearestOpen ? CAMPAIGN_NODES[nearestOpen.id] : null;
   const locId = progress.locationId;
-  const atHubServices =
-    here?.kind === "hub" ||
-    (progress.cleared.includes(locId) &&
-      (isDungeonNode(locId) ||
-        locId.includes("statue") ||
-        locId.includes("shrine") ||
-        locId.includes("castle") ||
-        locId.includes("fort") ||
-        locId.includes("gate") ||
-        locId.includes("bastion") ||
-        locId.includes("throne") ||
-        locId.includes("village") ||
-        locId.includes("port") ||
-        locId.includes("hub") ||
-        locId.includes("temple")));
+  const atHubServices = locationOffersServices(progress, locId);
   const atMilaStatue =
     locId.includes("mila") || locId.includes("statue");
+  const canReenterDungeon =
+    atHubServices && isDungeonNode(locId) && !!onEnterDungeon;
 
   return (
     <section className="wmap">
@@ -547,6 +538,23 @@ export function WorldMapView({
               </button>
               <h2>{here?.title ?? "据点"}</h2>
               <p>{here?.blurb}</p>
+
+              {canReenterDungeon && (
+                <div className="wmap__promote">
+                  <h3>再入地城</h3>
+                  <p className="wmap__hint">外传神殿／塔可再次探索未清房间。</p>
+                  <button
+                    type="button"
+                    className="battle__btn"
+                    onClick={() => {
+                      setHubOpen(false);
+                      onEnterDungeon?.(locId);
+                    }}
+                  >
+                    进入地城
+                  </button>
+                </div>
+              )}
 
               {recruitsForHub(progress.locationId).length > 0 && (
                 <div className="wmap__promote">

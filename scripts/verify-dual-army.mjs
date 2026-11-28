@@ -57,10 +57,11 @@ if (!both.includes("alm") || !both.includes("celica")) {
   console.error("FAIL merged army", both);
   process.exit(1);
 }
+// Gaiden start purses: Alm 0G, Celica 100G — debit/credit must stay route-isolated.
 p = addGold(newGame("alm"), -100, "alm");
 p = addGold(p, 50, "celica");
-if (goldFor(p, "alm") !== 400) { console.error("FAIL alm gold", goldFor(p,"alm")); process.exit(1); }
-if (goldFor({...p, focusRoute:"celica"}, "celica") !== 550) { console.error("FAIL cel gold", goldFor(p,"celica")); process.exit(1); }
+if (goldFor(p, "alm") !== 0) { console.error("FAIL alm gold", goldFor(p,"alm")); process.exit(1); }
+if (goldFor({...p, focusRoute:"celica"}, "celica") !== 150) { console.error("FAIL cel gold", goldFor({...p, focusRoute:"celica"},"celica")); process.exit(1); }
 
 let parked = newGame("alm");
 parked = { ...parked, mapX: 30, mapY: 40, mapXAlm: 30, mapYAlm: 40, locationId: "alm-start" };

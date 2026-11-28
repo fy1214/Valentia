@@ -209,8 +209,9 @@ export function newGame(focusRoute: "alm" | "celica" = "alm"): CampaignProgress 
     focusRoute,
     roster: starters,
     units,
-    goldAlm: 500,
-    goldCelica: 500,
+    // Gaiden: Alm often begins with empty purse; Celica keeps a little for Novis hire.
+    goldAlm: 0,
+    goldCelica: 100,
     mapX: active.x,
     mapY: active.y,
     mapXAlm: almNode.x,
@@ -450,6 +451,21 @@ export function visitHub(p: CampaignProgress, hubId: string): CampaignProgress {
   }
   const cleared = p.cleared.includes(hubId) ? p.cleared : [...p.cleared, hubId];
   return withMapPos({ ...p, cleared }, hub.x, hub.y, hubId);
+}
+
+/**
+ * Gaiden freeroam: hubs always offer services; any cleared landmark
+ * (battle / shrine / fort) reopens as shop / spring / promote on revisit.
+ * Ending nodes never do.
+ */
+export function locationOffersServices(
+  p: CampaignProgress,
+  locationId: string = p.locationId,
+): boolean {
+  const node = CAMPAIGN_NODES[locationId];
+  if (!node || node.kind === "ending") return false;
+  if (node.kind === "hub") return true;
+  return p.cleared.includes(locationId);
 }
 
 export function isEndingReached(p: CampaignProgress): boolean {
