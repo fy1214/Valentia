@@ -1552,8 +1552,7 @@
   }
 }
 
-.battle__overlay--level,
-.battle__overlay--talk {
+.battle__overlay--level {
   background: rgba(0, 0, 0, 0.72);
 }
 
