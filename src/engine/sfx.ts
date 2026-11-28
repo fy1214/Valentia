@@ -1641,6 +1641,57 @@ export function nesApuMixFilteredSample(
   );
 }
 
+/**
+ * One NSF/ROM phrase-table step: timer period, duty, and volume nibble.
+ * Still WEAK vs authentic Gaiden NSF — no cartridge phrase dumps in-tree.
+ */
+export type NesApuPhraseStep = {
+  period: number;
+  duty: 0 | 1 | 2 | 3;
+  volume: number;
+};
+
+/** Looping phrase-table state (CPU music engine stand-in). Still WEAK vs NSF. */
+export type NesApuPhraseTable = {
+  steps: readonly NesApuPhraseStep[];
+  loopStart: number;
+};
+
+/**
+ * Build a phrase table. `loopStart` is the index resumed after the last step.
+ * Still WEAK vs authentic Gaiden NSF ROM banks.
+ */
+export function nesApuPhraseTableInit(
+  steps: readonly NesApuPhraseStep[],
+  loopStart = 0,
+): NesApuPhraseTable {
+  const list = steps.length > 0 ? steps : [{ period: 0, duty: 2 as const, volume: 0 }];
+  const loop = Math.max(0, Math.min(loopStart | 0, list.length - 1));
+  return { steps: list, loopStart: loop };
+}
+
+/**
+ * Advance one phrase-table index; wraps to `loopStart` after the last step.
+ * Still WEAK vs authentic Gaiden NSF — no ROM tempo / transposition tables.
+ */
+export function nesApuPhraseTableStep(
+  table: NesApuPhraseTable,
+  index: number,
+): { step: NesApuPhraseStep; nextIndex: number } {
+  const i = ((index | 0) % table.steps.length + table.steps.length) % table.steps.length;
+  const step = table.steps[i]!;
+  const nextIndex = i + 1 >= table.steps.length ? table.loopStart : i + 1;
+  return { step, nextIndex };
+}
+
+/** Tiny map-BGM pulse stub (register-shaped only). Still WEAK vs Gaiden NSF. */
+export const NES_APU_MAP_PHRASE_STUB: readonly NesApuPhraseStep[] = [
+  { period: 0x1ab, duty: 2, volume: 10 },
+  { period: 0x17c, duty: 2, volume: 8 },
+  { period: 0x151, duty: 1, volume: 9 },
+  { period: 0x17c, duty: 2, volume: 7 },
+];
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
