@@ -2236,6 +2236,7 @@ mustInclude(
     "Quinary horn-tip OAM on lurch",
     "Quinary stole-edge OAM on raise",
     "Quinary quiver-fletch OAM on draw",
+    "Quinary sack-rim OAM under carry",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );

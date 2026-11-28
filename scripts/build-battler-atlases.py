@@ -580,6 +580,9 @@ def assemble_villager_frame(bank: Image.Image, phase: int) -> Image.Image:
         # Quaternary step-dust OAM under carry (full ROM tables still WEAK)
         dust = tile8(bank, 15, 8)
         canvas.paste(dust, (0, max(0, 12 + bob)), dust)
+        # Quinary sack-rim OAM under carry (full ROM tables still WEAK)
+        rim = tile8(bank, 14, 9)
+        canvas.paste(rim, (12, max(0, 4 + bob)), rim)
         tool = tile8(bank, 15, 10)
         canvas.paste(tool, (0, max(0, 8 + bob)), tool)
     return canvas
