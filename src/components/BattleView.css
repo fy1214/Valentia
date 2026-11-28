@@ -948,13 +948,107 @@
   padding: 1.5rem 1.25rem 0.75rem;
   min-height: 55%;
   width: 100%;
-  /* NES battle backdrop: flat grass strip edge-to-edge */
-  background:
-    repeating-linear-gradient(0deg, #58a848 0 2px, #489038 2px 4px),
-    #489038;
+  /* Fallback grass if floor layer fails */
+  background: #489038;
   border: 0;
   box-shadow: none;
   image-rendering: pixelated;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* NES Gaiden sky band above the fight floor */
+.combat-scene__sky {
+  position: absolute;
+  inset: 0 0 42% 0;
+  z-index: 0;
+  background:
+    linear-gradient(#78b8f8 0%, #58a0e8 55%, #4890d0 100%);
+  pointer-events: none;
+}
+
+/* Per-kind NES 16px tiles (public/art/terrain/*.png), pixel-scaled & tiled */
+.combat-scene__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  z-index: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  --floor-tile: 48px;
+  background-image: url("/art/terrain/plains.png");
+  background-repeat: repeat;
+  background-size: var(--floor-tile) var(--floor-tile);
+  background-position: 0 0;
+  box-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.combat-scene__floor--plains {
+  background-image: url("/art/terrain/plains.png");
+}
+.combat-scene__floor--forest {
+  background-image: url("/art/terrain/forest.png");
+}
+.combat-scene__floor--mountain {
+  background-image: url("/art/terrain/mountain.png");
+}
+.combat-scene__floor--fort {
+  background-image: url("/art/terrain/fort.png");
+}
+.combat-scene__floor--village {
+  background-image: url("/art/terrain/village.png");
+}
+.combat-scene__floor--water {
+  background-image: url("/art/terrain/water.png");
+}
+.combat-scene__floor--sand {
+  background-image: url("/art/terrain/sand.png");
+}
+.combat-scene__floor--castle {
+  background-image: url("/art/terrain/castle.png");
+}
+.combat-scene__floor--shrine {
+  background-image: url("/art/terrain/shrine.png");
+}
+.combat-scene__floor--swamp {
+  background-image: url("/art/terrain/swamp.png");
+}
+.combat-scene__floor--warp {
+  background-image: url("/art/terrain/warp.png");
+}
+
+.combat-scene__arena > .battler,
+.combat-scene__arena > .combat-scene__slash,
+.combat-scene__arena > .combat-scene__arrow,
+.combat-scene__arena > .combat-scene__bolt {
+  position: relative;
+  z-index: 1;
+}
+
+/* Indoor / night-ish skies for castle / shrine / warp */
+.combat-scene__arena--castle .combat-scene__sky,
+.combat-scene__arena--shrine .combat-scene__sky {
+  background: linear-gradient(#281848 0%, #181030 60%, #100818 100%);
+}
+.combat-scene__arena--warp .combat-scene__sky {
+  background: linear-gradient(#183068 0%, #102048 60%, #081028 100%);
+}
+.combat-scene__arena--swamp .combat-scene__sky {
+  background: linear-gradient(#689070 0%, #487058 60%, #385848 100%);
+}
+.combat-scene__arena--water .combat-scene__sky {
+  background: linear-gradient(#68b0f0 0%, #4890d8 60%, #3878c0 100%);
+}
+.combat-scene__arena--sand .combat-scene__sky {
+  background: linear-gradient(#f0d090 0%, #e0b868 60%, #d0a050 100%);
+}
+.combat-scene__arena--forest .combat-scene__sky {
+  background: linear-gradient(#5890c8 0%, #4078b0 60%, #306098 100%);
+}
+.combat-scene__arena--mountain .combat-scene__sky {
+  background: linear-gradient(#a8c8e8 0%, #88a8d0 60%, #6888b8 100%);
 }
 
 .combat-scene__slash {
@@ -1012,16 +1106,13 @@
   image-rendering: pixelated;
 }
 
-.combat-scene--magic .combat-scene__arena {
-  background:
-    repeating-linear-gradient(0deg, #4848a0 0 2px, #383888 2px 4px),
-    #383888;
+/* Spell flash tints the sky — floor stays NES terrain. */
+.combat-scene--magic .combat-scene__sky {
+  background: linear-gradient(#5858b0 0%, #404098 55%, #303080 100%) !important;
 }
 
-.combat-scene--bow .combat-scene__arena {
-  background:
-    repeating-linear-gradient(0deg, #58a848 0 2px, #387028 2px 4px),
-    #387028;
+.combat-scene--bow .combat-scene__sky {
+  filter: saturate(1.1);
 }
 
 /* Gaiden spell palettes — flat NES colors, no glow. */
@@ -1032,10 +1123,8 @@
     4px -4px 0 #f86818,
     -3px 3px 0 #f8f8f8;
 }
-.combat-scene--spell-fire .combat-scene__arena {
-  background:
-    repeating-linear-gradient(0deg, #a84828 0 2px, #883818 2px 4px),
-    #883818;
+.combat-scene--spell-fire .combat-scene__sky {
+  background: linear-gradient(#c86838 0%, #a84828 55%, #883818 100%) !important;
 }
 
 .combat-scene__bolt--thunder {
@@ -1045,10 +1134,8 @@
     4px -6px 0 #f8f800,
     -2px 4px 0 #58a8f8;
 }
-.combat-scene--spell-thunder .combat-scene__arena {
-  background:
-    repeating-linear-gradient(0deg, #3858a0 0 2px, #284888 2px 4px),
-    #284888;
+.combat-scene--spell-thunder .combat-scene__sky {
+  background: linear-gradient(#4868b8 0%, #3858a0 55%, #284888 100%) !important;
 }
 
 .combat-scene__bolt--holy {
@@ -1058,10 +1145,8 @@
     4px -4px 0 #f8f8f8,
     -3px 3px 0 #f8d030;
 }
-.combat-scene--spell-holy .combat-scene__arena {
-  background:
-    repeating-linear-gradient(0deg, #a09048 0 2px, #807030 2px 4px),
-    #807030;
+.combat-scene--spell-holy .combat-scene__sky {
+  background: linear-gradient(#c0b068 0%, #a09048 55%, #807030 100%) !important;
 }
 
 .combat-scene__bolt--dark {
@@ -1071,10 +1156,8 @@
     4px -4px 0 #c870e8,
     -3px 3px 0 #581868;
 }
-.combat-scene--spell-dark .combat-scene__arena {
-  background:
-    repeating-linear-gradient(0deg, #481868 0 2px, #300848 2px 4px),
-    #300848;
+.combat-scene--spell-dark .combat-scene__sky {
+  background: linear-gradient(#682888 0%, #481868 55%, #300848 100%) !important;
 }
 
 .combat-scene__bolt--arcane {
@@ -1247,11 +1330,11 @@
 @keyframes combat-scene-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 12px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: none;
   }
 }
 
