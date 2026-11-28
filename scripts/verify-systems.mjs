@@ -2853,6 +2853,9 @@ mustInclude(
     "Senary chin pip",
     "Senary ear pip",
     "senary-chin-ear-pip=True",
+    "Septenary brow-edge pip",
+    "Septenary collar pip",
+    "septenary-brow-collar-pip=True",
   ],
   "portraits-tertiary-pip",
 );
@@ -2979,6 +2982,9 @@ mustInclude(
     "Quinary floor NW tip pip",
     "quinary-nw-tip-pip=True",
     "FLOOR_SEN",
+    "FLOOR_SEPT",
+    "WALL_SEPT",
+    "septenary-sw-mid-pip=True",
     "WALL_SEN",
     "Senary floor SE mid pip",
     "senary-se-mid-pip=True",
@@ -2999,6 +3005,8 @@ mustInclude(
     "quinary-nw-corner-pip=True",
     "Senary SE mid pip",
     "senary-se-mid-pip=True",
+    "sw_pip",
+    "septenary-sw-mid-pip=True",
   ],
   "world-map-tertiary-pip",
 );
