@@ -945,16 +945,13 @@
   gap: 1.75rem;
   padding: 0.55rem 1.25rem 0.35rem;
   min-width: min(92vw, 280px);
+  /* NES battle backdrop: flat grass strip, white frame */
   background:
-    linear-gradient(180deg, rgba(18, 36, 28, 0.15) 0%, rgba(10, 20, 16, 0.92) 55%),
-    repeating-linear-gradient(
-      90deg,
-      #2a4a32 0 8px,
-      #243e2c 8px 16px
-    );
-  border: 2px solid #d4a017;
+    repeating-linear-gradient(0deg, #58a848 0 2px, #489038 2px 4px),
+    #489038;
+  border: 4px solid #f8f8f8;
   border-bottom: 0;
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
   image-rendering: pixelated;
 }
 
@@ -962,61 +959,67 @@
   position: absolute;
   left: 50%;
   bottom: 1.4rem;
-  width: 36px;
-  height: 36px;
-  margin-left: -18px;
-  background: linear-gradient(
-    135deg,
-    transparent 40%,
-    #f0e6c8 46%,
-    #d4a017 50%,
-    #f0e6c8 54%,
-    transparent 60%
-  );
-  animation: combat-slash 0.38s ease-out;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 42%,
+      #f8f8f8 46%,
+      #f8f800 50%,
+      #f8f8f8 54%,
+      transparent 58%
+    );
+  animation: combat-slash 0.38s steps(4) both;
   opacity: 0.95;
   pointer-events: none;
+  image-rendering: pixelated;
 }
 
 .combat-scene__arrow {
   position: absolute;
   left: 22%;
   bottom: 1.55rem;
-  width: 28px;
-  height: 6px;
-  background: linear-gradient(90deg, #c9a66b 0%, #f0e6c8 55%, #fff6d8 100%);
-  clip-path: polygon(0 40%, 78% 40%, 78% 0, 100% 50%, 78% 100%, 78% 60%, 0 60%);
-  animation: combat-arrow 0.48s ease-out forwards;
+  width: 24px;
+  height: 4px;
+  background: #f8d030;
+  box-shadow: 2px 0 0 #f8f8f8;
+  clip-path: polygon(0 25%, 72% 25%, 72% 0, 100% 50%, 72% 100%, 72% 75%, 0 75%);
+  animation: combat-arrow 0.48s steps(6) forwards;
   pointer-events: none;
   z-index: 2;
+  image-rendering: pixelated;
 }
 
 .combat-scene__bolt {
   position: absolute;
   left: 28%;
   bottom: 1.35rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #e8f0ff 0%, #7ab0ff 45%, #3a5cff 100%);
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: #f8f8f8;
   box-shadow:
-    0 0 10px rgba(120, 170, 255, 0.85),
-    0 0 2px #fff;
-  animation: combat-bolt 0.5s ease-out forwards;
+    0 0 0 2px #58a8f8,
+    4px -4px 0 #58a8f8,
+    -3px 3px 0 #f8f8f8;
+  animation: combat-bolt 0.5s steps(5) forwards;
   pointer-events: none;
   z-index: 2;
+  image-rendering: pixelated;
 }
 
 .combat-scene--magic .combat-scene__arena {
   background:
-    linear-gradient(180deg, rgba(40, 28, 64, 0.35) 0%, rgba(10, 16, 28, 0.92) 55%),
-    repeating-linear-gradient(90deg, #2a3450 0 8px, #222a42 8px 16px);
+    repeating-linear-gradient(0deg, #4848a0 0 2px, #383888 2px 4px),
+    #383888;
 }
 
 .combat-scene--bow .combat-scene__arena {
   background:
-    linear-gradient(180deg, rgba(28, 40, 24, 0.2) 0%, rgba(10, 20, 16, 0.92) 55%),
-    repeating-linear-gradient(90deg, #3a5238 0 8px, #324830 8px 16px);
+    repeating-linear-gradient(0deg, #58a848 0 2px, #387028 2px 4px),
+    #387028;
 }
 
 @keyframes combat-slash {
@@ -1125,18 +1128,19 @@
 .combat-scene__strip {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.55rem 0.85rem;
-  background: linear-gradient(180deg, #1a2a22 0%, #0e1813 100%);
-  border: 2px solid #d4a017;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  background: #000080;
+  border: 4px solid #f8f8f8;
+  box-shadow: 4px 4px 0 #000;
   min-width: min(92vw, 420px);
+  font-family: "Press Start 2P", monospace;
 }
 
 .combat-scene__side {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
   flex: 1;
 }
 
@@ -1147,23 +1151,26 @@
 
 .combat-scene__side strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.48rem;
   font-weight: 400;
-  color: #e8f0ea;
+  color: #f8f8f8;
+  line-height: 1.5;
 }
 
 .combat-scene__side span {
   display: block;
-  font-size: 0.75rem;
-  color: #9bb0a2;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.38rem;
+  color: #c8c8f8;
+  line-height: 1.6;
 }
 
 .combat-scene__vs {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  color: #d4a017;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+  color: #f8d030;
   letter-spacing: 0.08em;
 }
 

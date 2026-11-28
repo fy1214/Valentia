@@ -31,8 +31,8 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       enemyId: "saber",
       speakers: ["celica"],
       lines: [
-        "赛巴：「港口谈妥了？……刀就借你们用用。」",
-        "「报酬的事，上岸再算。」",
+        "赛巴：「别吵！别打断我喝酒！」",
+        "「……雇我？呵，有点意思。行，我跟你们走。」",
       ],
       recruitId: "saber",
     },
@@ -41,15 +41,21 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "atlas",
       speakers: ["celica", "saber"],
-      lines: ["阿特拉斯：「海盗抓了我兄弟。算我一个！」"],
+      lines: [
+        "阿特拉斯：「你们要去收拾格里斯？那算我一个！」",
+        "「弟妹都被抓走了……那家伙，我亲手了结！」",
+      ],
       recruitId: "atlas",
     },
   ],
   "celica-desert": [
     {
       enemyId: "leo",
-      speakers: ["celica", "saber"],
-      lines: ["雷欧：「沙漠活不下去了。弓就借你们用用。」"],
+      speakers: ["celica", "saber", "valbar"],
+      lines: [
+        "雷欧：「大哥巴尔博要走的话，我也去。」",
+        "「弓的话——我还是有点自信的。」",
+      ],
       recruitId: "leo",
     },
   ],
@@ -57,13 +63,19 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "valbar",
       speakers: ["celica", "saber"],
-      lines: ["巴尔博：「海盗还没打完。算我一个！」"],
+      lines: [
+        "巴尔博：「抱歉……多亏你们帮忙。」",
+        "「这人情我记下了。你们去哪，我就去哪。」",
+      ],
       recruitId: "valbar",
     },
     {
       enemyId: "kamui",
       speakers: ["celica", "saber", "valbar"],
-      lines: ["卡缪：「报酬到位的话，刀就借你们。」"],
+      lines: [
+        "卡缪：「我只是巴尔博雇的——跟你们混也行。」",
+        "「不过死灵龙就算了……没有天使之力别想赢。」",
+      ],
       recruitId: "kamui",
     },
   ],
@@ -72,7 +84,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "jesse",
       speakers: ["celica", "saber"],
-      lines: ["杰西：「佣金谈妥了？那就跟你们混一阵子。」"],
+      lines: [
+        "杰西：「谢了。我叫杰西，廉价佣兵一个。」",
+        "「格里斯手下索尼娅和迪恩互相牵制——杀一个，另一个或许会倒戈。」",
+      ],
       recruitId: "jesse",
     },
   ],
@@ -84,13 +99,19 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "sonya",
       speakers: ["celica"],
-      lines: ["索尼娅：「……格里斯完了。有趣——我加入你们。」"],
+      lines: [
+        "索尼娅：「格里斯完蛋了？恶人迟早有报。」",
+        "「……人情我记下了。好，借你们一臂之力。」",
+      ],
       recruitId: "sonya",
     },
     {
       enemyId: "deen",
       speakers: ["celica", "saber"],
-      lines: ["迪恩：「格里斯已经完了。刀刃该换一边了。」"],
+      lines: [
+        "迪恩：「格里斯完蛋了？那种货色，迟早遭报应。」",
+        "「……欠你们一次。好，我借你们力量。」",
+      ],
       recruitId: "deen",
     },
   ],
@@ -98,7 +119,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "nomah",
       speakers: ["celica"],
-      lines: ["诺玛：「神殿不能就此荒废。赛莉卡，让我与你们同行。」"],
+      lines: [
+        "诺玛：「赛莉卡！你没事吧？」",
+        "「终究还是放心不下……让我与你们同行。」",
+      ],
       recruitId: "nomah",
     },
   ],
@@ -106,7 +130,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "catria",
       speakers: ["celica"],
-      lines: ["卡秋娅：「我在找妹妹艾丝特……能让我同行吗？」"],
+      lines: [
+        "卡秋娅：「要是能早日找到艾丝特就好了……」",
+        "「秘密告诉你——我们三个摆好阵型，有很厉害的招式哦。」",
+      ],
       recruitId: "catria",
     },
   ],
@@ -114,7 +141,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "palla",
       speakers: ["celica", "catria"],
-      lines: ["帕奥拉：「艾丝特还在杜马之塔。请助我一臂之力。」"],
+      lines: [
+        "帕奥拉：「太好了！我正找你们。」",
+        "「你们的旅途也会很艰辛——即使只有我们，也想助一臂之力。」",
+      ],
       recruitId: "palla",
     },
   ],
@@ -122,7 +152,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "est",
       speakers: ["celica", "palla", "catria"],
-      lines: ["艾丝特：「姐姐！……谢谢你们来救我。」"],
+      lines: [
+        "艾丝特：「啊……你们是……」",
+        "「姐姐们来了！太好了——那我也跟你们走！」",
+      ],
       recruitId: "est",
     },
   ],

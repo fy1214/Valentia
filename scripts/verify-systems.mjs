@@ -572,8 +572,21 @@ mustInclude(
     "被山贼抓进这座神殿",
     "请你指挥解放军，拯救索菲亚",
     "右臂上的印记",
+    "别打断我喝酒",
+    "索尼娅和迪恩互相牵制",
+    "姐姐们来了",
   ],
   "talk-recruit-script",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    "combat-scene__arena",
+    "steps(4)",
+    "combat-scene__bolt",
+    "#000080",
+  ],
+  "nes-combat-fx",
 );
 mustInclude(
   "src/components/WorldMapView.css",
