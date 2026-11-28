@@ -412,25 +412,18 @@
   z-index: 1;
 }
 
-/* NES Gaiden-style corner cursor */
+/* NES Gaiden map cursor — bank015 bracket atlas (map-cursor-blink) */
 .cell--hover::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  box-shadow:
-    inset 2px 2px 0 #f8f8f8,
-    inset -2px -2px 0 #f8f8f8;
-  background:
-    linear-gradient(#f8f8f8, #f8f8f8) 0 0 / 4px 1px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 0 0 / 1px 4px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 100% 0 / 4px 1px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 100% 0 / 1px 4px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 0 100% / 4px 1px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 0 100% / 1px 4px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 100% 100% / 4px 1px no-repeat,
-    linear-gradient(#f8f8f8, #f8f8f8) 100% 100% / 1px 4px no-repeat;
+  image-rendering: pixelated;
+  background-image: url("/art/map-cursor.png");
+  background-repeat: no-repeat;
+  background-size: 100% 200%;
+  animation: map-cursor-blink 0.45s steps(2) infinite;
 }
 
 .cell--seize {
@@ -1500,26 +1493,12 @@
   }
 }
 
-/* NES map cursor — blinking corner brackets on hovered cell */
-.cell--hover::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  z-index: 4;
-  pointer-events: none;
-  box-shadow:
-    inset 2px 2px 0 #f8f8f8,
-    inset -2px -2px 0 #f8f8f8;
-  animation: map-cursor-blink 0.45s steps(2) infinite;
-}
-
 @keyframes map-cursor-blink {
-  0%,
-  100% {
-    opacity: 1;
+  from {
+    background-position: 0 0;
   }
-  50% {
-    opacity: 0.25;
+  to {
+    background-position: 0 100%;
   }
 }
 

@@ -5,6 +5,22 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "public" / "art"
+BANK15 = ART / "chr" / "bank015.png"
+
+# Gaiden battle object CHR — castle / shrine / warp map tiles (bank015 meta16_chr)
+CASTLE_CHR = (1, 10)
+SHRINE_CHR = (2, 8)
+
+
+def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
+    out = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for dy in range(2):
+        for dx in range(2):
+            tile = im.crop(
+                (mx * 16 + dx * 8, my * 16 + dy * 8, mx * 16 + dx * 8 + 8, my * 16 + dy * 8 + 8)
+            )
+            out.paste(tile, (dx * 8, dy * 8))
+    return out
 
 
 def tile(im: Image.Image, tx: int, ty: int) -> Image.Image:
@@ -83,11 +99,14 @@ def compose_warp(base: Image.Image) -> Image.Image:
 
 
 def main() -> None:
+    if not BANK15.exists():
+        raise SystemExit(f"missing {BANK15}")
+    bank15 = Image.open(BANK15).convert("RGBA")
     nes = Image.open(ART / "nes-tileset.png").convert("RGBA")
     world = Image.open(ART / "nes-worldtiles.png").convert("RGBA")
-    bldg = Image.open(ART / "nes-buildings.png").convert("RGBA")
     plains = tile(nes, 0, 3)
     water = tile(nes, 1, 6)
+    shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
         plains,  # 0 plains
@@ -97,10 +116,10 @@ def main() -> None:
         compose_village(plains),  # 4 village
         water,  # 5 water
         tile(nes, 2, 15),  # 6 sand
-        tile(world, 8, 8),  # 7 castle
-        tile(bldg, 8, 8),  # 8 shrine
+        meta16_chr(bank15, *CASTLE_CHR),  # 7 castle
+        shrine_tile,  # 8 shrine
         compose_swamp(water, plains),  # 9 swamp
-        compose_warp(tile(bldg, 8, 8)),  # 10 warp
+        compose_warp(shrine_tile.copy()),  # 10 warp
     ]
     kinds = [
         "plains",
