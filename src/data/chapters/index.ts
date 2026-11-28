@@ -92,7 +92,9 @@ const ch = (
       ? {
           objectiveKind: "seize" as const,
           seizeKey: `${fortIdx % rows[0]!.length},${Math.floor(fortIdx / rows[0]!.length)}`,
-          objective: id.includes("mila") ? "进入神殿深处" : "占领据点",
+          objective: id.includes("mila")
+            ? "君主进入神殿深处并占领"
+            : "君主登上王座并占领",
         }
       : hasBoss
         ? { objectiveKind: "boss" as const, objective: "击败首领" }

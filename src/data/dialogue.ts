@@ -87,6 +87,13 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "alm-zofia-castle": [
     {
+      speaker: "德塞",
+      lines: [
+        "叛军的虫子！以为打得过我？",
+        "斯雷德，指挥骑兵——把他们冲散！",
+      ],
+    },
+    {
       speaker: "克莱夫",
       portraitId: "clive",
       lines: ["索菲亚城近在眼前。", "解放军的旗帜，今天必须升起。"],
@@ -94,12 +101,23 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "alm-desaix": [
     {
+      speaker: "德塞",
+      lines: [
+        "叛军的虫子们攻来了？",
+        "该死……弓箭手！处刑牢房里的那个丫头！！",
+      ],
+    },
+    {
       speaker: "阿尔姆",
       portraitId: "alm",
       lines: ["德塞……你对索菲亚做的一切，今天了结。"],
     },
   ],
   "alm-nuibaba": [
+    {
+      speaker: "奴伊芭芭",
+      lines: ["呵呵……踏入这座山的人，都会成为我的祭品。"],
+    },
     {
       speaker: "琉希尔",
       portraitId: "luthier",
@@ -129,6 +147,13 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     },
   ],
   "celica-grieth": [
+    {
+      speaker: "格里斯",
+      lines: [
+        "呵呵呵……蠢货。你们是来送死的吗？",
+        "让你们见识见识——我格里斯大人的力量！",
+      ],
+    },
     {
       speaker: "赛莉卡",
       portraitId: "celica",
@@ -306,9 +331,13 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "celica-pirate-throne": [
     {
+      speaker: "海盗王",
+      lines: ["敢来惹海盗王达哈的麻烦！我要把你们砍成碎片！"],
+    },
+    {
       speaker: "巴尔博",
       portraitId: "valbar",
-      lines: ["海盗王座就在前方！"],
+      lines: ["打倒达哈，他的手下就会逃散——上！"],
     },
   ],
   "celica-desert": [
@@ -547,6 +576,22 @@ export const BOSS_QUOTES: Record<string, string> = {
   杜马亲卫: "……门后……是……",
 };
 
+/** Spoken when a player first engages the boss in combat. */
+export const BOSS_BATTLE_QUOTES: Record<string, string> = {
+  德塞: "就这点本事？……不过，我德塞可不会轻易倒下！",
+  奴伊芭芭: "呵呵……踏入我的领域，就别想活着出去。",
+  杰达: "呵呵，索菲亚的公主……我等你很久了。",
+  格里斯: "呵呵呵……蠢货。你们是来送死的吗？",
+  海盗王: "敢来找海盗王达哈的麻烦！我要把你们砍成碎片！",
+  古龙: "……吼————！",
+  杜马: "力量……才是一切……！",
+  鲁道夫: "阿尔姆……来吧。用你的剑，了结这一切。",
+  多尔斯: "……咯呵呵……污秽的生灵啊，遵从杰达大人的命令！",
+  斯雷德: "死吧，叛军！",
+  塔塔拉: "呵呵呵。戴尔西娅！用奥拉消灭这些蠢货！",
+  "扉之守护": "白扉……不可开启……",
+};
+
 export function openingForChapter(chapterId: string): DialogueBeat[] {
   return CHAPTER_OPENINGS[chapterId] ?? [];
 }
@@ -565,4 +610,12 @@ export function deathQuoteFor(unit: {
   }
   if (unit.boss) return `${unit.name}：……不可……能……`;
   return undefined;
+}
+
+export function bossBattleQuoteFor(unit: {
+  name: string;
+  boss?: boolean;
+}): string | undefined {
+  if (!unit.boss) return undefined;
+  return BOSS_BATTLE_QUOTES[unit.name] ?? `${unit.name}：来吧……！`;
 }

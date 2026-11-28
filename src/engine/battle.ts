@@ -786,15 +786,29 @@ export function checkPhaseEnd(
     return phase;
   }
   if (kind === "seize" && map?.seizeKey) {
-    const [sx, sy] = map.seizeKey.split(",").map(Number);
-    const seizer = players.find((u) => u.x === sx && u.y === sy);
-    if (seizer) return "victory";
-    // Gaiden maps often allow clearing by routing remaining foes too
+    // Gaiden: standing on the throne is not enough — the lord must Seize
+    // via the 占领 command (BattleView). Routing all foes still clears.
     if (enemies.length === 0) return "victory";
     return phase;
   }
   if (enemies.length === 0) return "victory";
   return phase;
+}
+
+/** True if this living player unit is Alm or Celica. */
+export function isLordUnit(unit: BattleUnit): boolean {
+  return (
+    unit.team === "player" &&
+    unit.alive &&
+    (unit.characterId === "alm" || unit.characterId === "celica")
+  );
+}
+
+/** Gaiden Seize: lord standing on the seize throne tile. */
+export function canLordSeize(unit: BattleUnit, map: MapDef): boolean {
+  if (map.objectiveKind !== "seize" || !map.seizeKey) return false;
+  if (!isLordUnit(unit)) return false;
+  return `${unit.x},${unit.y}` === map.seizeKey;
 }
 
 export function resetMoved(units: BattleUnit[], team: "player" | "enemy"): void {

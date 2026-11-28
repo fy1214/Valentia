@@ -10,6 +10,7 @@ import type {
   UiMode,
 } from "../data/types";
 import {
+  canLordSeize,
   checkPhaseEnd,
   computeAttackCells,
   computeHealCells,
@@ -40,7 +41,11 @@ import {
   visibleCells,
 } from "../engine/battle";
 import { classCanUseWeapon, WEAPONS } from "../data/weapons";
-import { deathQuoteFor, openingForChapter } from "../data/dialogue";
+import {
+  bossBattleQuoteFor,
+  deathQuoteFor,
+  openingForChapter,
+} from "../data/dialogue";
 import { joinLine } from "../data/joins";
 import { wavesForChapter } from "../data/reinforcements";
 import {
@@ -441,6 +446,8 @@ export function BattleView({
           const def = next.find((u) => u.id === act.attackId);
           if (!def || !def.alive) continue;
           playSfx("hit");
+          const enemyBossQuote = bossBattleQuoteFor(atk);
+          if (enemyBossQuote) pushLog(`「${atk.name}」${enemyBossQuote}`);
           setCombatFx({
             atkId: atk.id,
             defId: def.id,
@@ -787,6 +794,8 @@ export function BattleView({
           const previewAtk = unitsRef.current.find((u) => u.id === atkId);
           const previewDef = unitsRef.current.find((u) => u.id === defId);
           if (previewAtk && previewDef) {
+            const bq = bossBattleQuoteFor(previewDef);
+            if (bq) pushLog(`「${previewDef.name}」${bq}`);
             playSfx("hit");
             setCombatFx({
               atkId,
@@ -896,6 +905,21 @@ export function BattleView({
     finishUnitAction(next, unit.id);
   }
 
+  /** Gaiden Seize — lord claims the throne tile. */
+  function commandSeize() {
+    if (mode.kind !== "moved") return;
+    const unit = units.find((u) => u.id === mode.unitId);
+    if (!unit || !canLordSeize(unit, map)) return;
+    const next = units.map((u) =>
+      u.id === unit.id ? { ...unit, moved: true } : u,
+    );
+    pushLog(`${unit.name} 占领了据点！`);
+    playSfx("ok");
+    setMode({ kind: "idle" });
+    setUnits(next);
+    setPhase("victory");
+  }
+
   /** Gaiden post-move command: Wait / Rest (no auto-visit). */
   function commandWait() {
     if (mode.kind !== "moved") return;
@@ -976,10 +1000,12 @@ export function BattleView({
               {map.objectiveKind === "boss"
                 ? "击败首领"
                 : map.objectiveKind === "seize"
-                  ? "占领"
+                  ? "君主占领"
                   : "歼灭"}
             </span>
-            {map.objective}
+            {map.objectiveKind === "seize"
+              ? "让阿尔姆／赛莉卡登上王座并选择「占领」"
+              : map.objective}
           </p>
         </div>
         <div className="battle__top-actions">
@@ -1143,6 +1169,17 @@ export function BattleView({
               onClick={commandVisit}
             >
               拜访
+            </button>
+            <button
+              type="button"
+              className="battle__btn"
+              disabled={
+                !units.find((u) => u.id === mode.unitId) ||
+                !canLordSeize(units.find((u) => u.id === mode.unitId)!, map)
+              }
+              onClick={commandSeize}
+            >
+              占领
             </button>
             <button type="button" className="battle__btn" onClick={commandWait}>
               待命

@@ -627,8 +627,25 @@ mustInclude(
 );
 mustInclude(
   "src/data/dialogue.ts",
-  ["Boss death", "迈森那家伙", "海盗王达哈", "不知杜马之力"],
+  [
+    "Boss death",
+    "迈森那家伙",
+    "海盗王达哈",
+    "不知杜马之力",
+    "BOSS_BATTLE_QUOTES",
+    "就这点本事",
+  ],
   "boss-quote-gaiden",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["canLordSeize", "isLordUnit", "占领 command"],
+  "nes-seize-lord",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["commandSeize", "bossBattleQuoteFor", "君主占领"],
+  "seize-ux",
 );
 mustInclude(
   "src/components/WorldMapView.tsx",
