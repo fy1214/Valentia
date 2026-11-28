@@ -2178,6 +2178,16 @@ mustInclude(
   "talk-caret-cmd-cursor",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "getFrameSequencerMode",
+    "Mode 1 (5-step) for title/ending",
+    "resetFrameSequencer(seqMode)",
+  ],
+  "frame-seq-mode1-title-ending",
+);
+
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",
