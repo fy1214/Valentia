@@ -113,6 +113,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
         # Sexdecary trailing-boot pip OAM under walk bob (full ROM tables still WEAK)
         boot2 = tile8(bank, mx * 2 + 1, my * 2 + 1)
         out.paste(boot2, (0, max(0, 14 + bob)), boot2)
+        # Septendecary leading-sole pip OAM under walk bob (full ROM tables still WEAK)
+        sole = tile8(bank, mx * 2, my * 2)
+        out.paste(sole, (14, max(0, 12 + bob)), sole)
     return out
 
 
@@ -190,6 +193,10 @@ def build_frame(
                 vambrace = tile8(bank, mx * 2 + 1, my * 2)
                 vambrace_dim = colorize(vambrace, (8, 8, 16))
                 shadowed.paste(vambrace_dim, (14, 6), vambrace_dim)
+                # Septendecary wait-gauntlet pip OAM (full ROM wait OAM still WEAK)
+                gauntlet = tile8(bank, mx * 2, my * 2 + 1)
+                gauntlet_dim = colorize(gauntlet, (4, 4, 12))
+                shadowed.paste(gauntlet_dim, (0, 8), gauntlet_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
@@ -229,6 +236,7 @@ def main() -> None:
         "tetradecary-heel-poleyn-pip=True",
         "quindecary-ankle-cuirass-pip=True",
         "sexdecary-boot-vambrace-pip=True",
+        "septendecary-sole-gauntlet-pip=True",
     )
 
 
