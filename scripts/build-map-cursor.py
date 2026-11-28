@@ -42,6 +42,9 @@ FRAME_OFF_DEN_TILE = (12, 24)
 # Undenary SE tip pip (raw 8×8 CHR) — denser blink OAM (full ROM still WEAK)
 FRAME_ON_UND_TILE = (3, 24)
 FRAME_OFF_UND_TILE = (13, 24)
+# Duodenary NW tip pip (raw 8×8 CHR) — denser blink OAM (full ROM still WEAK)
+FRAME_ON_DUO_TILE = (4, 24)
+FRAME_OFF_DUO_TILE = (10, 24)
 
 
 def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -182,15 +185,37 @@ def compose_frame_und(
     return out
 
 
+def compose_frame_duo(
+    bank: Image.Image,
+    base_xy: tuple[int, int],
+    over_xy: tuple[int, int],
+    pip_xy: tuple[int, int],
+    quat_xy: tuple[int, int],
+    quin_xy: tuple[int, int],
+    sen_xy: tuple[int, int],
+    sept_tile: tuple[int, int],
+    oct_tile: tuple[int, int],
+    non_tile: tuple[int, int],
+    den_tile: tuple[int, int],
+    und_tile: tuple[int, int],
+    duo_tile: tuple[int, int],
+) -> Image.Image:
+    out = compose_frame_und(bank, base_xy, over_xy, pip_xy, quat_xy, quin_xy, sen_xy, sept_tile, oct_tile, non_tile, den_tile, und_tile)
+    # Duodenary NW tip pip — denser blink OAM (full ROM cursor tables still WEAK)
+    nw = tile8(bank, *duo_tile)
+    out.paste(nw, (0, 0), nw)
+    return out
+
+
 def main() -> None:
     if not BANK.exists():
         raise SystemExit(f"missing {BANK}")
     bank = Image.open(BANK).convert("RGBA")
-    on = compose_frame_und(
-        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE, FRAME_ON_OCT_TILE, FRAME_ON_NON_TILE, FRAME_ON_DEN_TILE, FRAME_ON_UND_TILE
+    on = compose_frame_duo(
+        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE, FRAME_ON_OCT_TILE, FRAME_ON_NON_TILE, FRAME_ON_DEN_TILE, FRAME_ON_UND_TILE, FRAME_ON_DUO_TILE
     )
-    off = compose_frame_und(
-        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE, FRAME_OFF_OCT_TILE, FRAME_OFF_NON_TILE, FRAME_OFF_DEN_TILE, FRAME_OFF_UND_TILE
+    off = compose_frame_duo(
+        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE, FRAME_OFF_OCT_TILE, FRAME_OFF_NON_TILE, FRAME_OFF_DEN_TILE, FRAME_OFF_UND_TILE, FRAME_OFF_DUO_TILE
     )
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
     atlas.paste(on, (0, 0))
@@ -206,7 +231,8 @@ def main() -> None:
         "octonary-se-tip-pip=True "
         "nonary-nw-tip-pip=True "
         "denary-sw-tip-pip=True "
-        "undenary-se-tip-pip=True"
+        "undenary-se-tip-pip=True "
+        "duodenary-nw-tip-pip=True"
     )
 
 
