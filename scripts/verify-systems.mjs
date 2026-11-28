@@ -1227,6 +1227,9 @@ mustInclude(
     "Senary wait-boot pip OAM",
     "Septenary wait-belt pip OAM",
     "Octonary wait-pauldron pip OAM",
+    "Nonary leading-hip pip OAM",
+    "Nonary wait-gorget pip OAM",
+    "nonary-hip-gorget-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
