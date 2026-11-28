@@ -720,6 +720,14 @@ export function nesLengthClockStep(
   return Math.max(0, (remaining | 0) - 1);
 }
 
+/**
+ * Length-counter mute gate: channel is silenced when remaining count is 0.
+ * Still WEAK vs authentic NSF — no per-channel CPU-side length RAM.
+ */
+export function nesLengthChannelMute(remaining: number): boolean {
+  return (remaining | 0) <= 0;
+}
+
 export function nesLengthIndexFromReg(reg: number): number {
   return (reg >> 3) & 0x1f;
 }

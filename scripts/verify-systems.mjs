@@ -1914,6 +1914,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesLengthChannelMute",
+    "remaining",
+    "<= 0",
+  ],
+  "nes-2a03-length-channel-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepChannelMute",
     "nesSweepStep",
     "null",
