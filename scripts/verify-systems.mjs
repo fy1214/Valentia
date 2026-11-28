@@ -2545,6 +2545,12 @@ mustInclude(
     "MOUNTAIN_QUIN",
     "Quinary plains NW tip pip",
     "quinary-nw-tip-pip=True",
+    "PLAINS_SEN",
+    "FOREST_SEN",
+    "WATER_SEN",
+    "MOUNTAIN_SEN",
+    "Senary plains SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "battle-terrain-quaternary-tip",
 );
@@ -2848,6 +2854,10 @@ mustInclude(
     "WALL_QUIN",
     "Quinary floor NW tip pip",
     "quinary-nw-tip-pip=True",
+    "FLOOR_SEN",
+    "WALL_SEN",
+    "Senary floor SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "dungeon-art-tertiary-pip",
 );

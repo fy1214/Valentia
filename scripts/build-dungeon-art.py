@@ -20,6 +20,9 @@ WALL_QUAT = (7, 27)
 # Quinary NW tip pips (8×8 tile indices) — denser dungeon OAM (full ROM still WEAK)
 FLOOR_QUIN = (10, 20)
 WALL_QUIN = (6, 27)
+# Senary SE mid pips (8×8 tile indices) — denser dungeon OAM (full ROM still WEAK)
+FLOOR_SEN = (9, 20)
+WALL_SEN = (5, 27)
 
 # Room-kind glyphs (order must match DungeonView DUNGEON_GLYPH_INDEX)
 # entrance / hall / battle / treasure / spring / boss
@@ -89,6 +92,9 @@ def main() -> None:
     # Quinary floor NW tip pip (full ROM dungeon OAM still WEAK)
     floor_quin = tile8(bank, *FLOOR_QUIN)
     floor_base.paste(floor_quin, (0, 0), floor_quin)
+    # Senary floor SE mid pip (full ROM dungeon OAM still WEAK)
+    floor_sen = tile8(bank, *FLOOR_SEN)
+    floor_base.paste(floor_sen, (8, 0), floor_sen)
     floor = colorize(floor_base, (72, 68, 152))
     wall_base = meta16_chr(bank, *WALL_CHR)
     # Dense tertiary wall torch pip
@@ -100,6 +106,9 @@ def main() -> None:
     # Quinary wall NW tip pip (full ROM dungeon OAM still WEAK)
     wall_quin = tile8(bank, *WALL_QUIN)
     wall_base.paste(wall_quin, (0, 0), wall_quin)
+    # Senary wall SE mid pip (full ROM dungeon OAM still WEAK)
+    wall_sen = tile8(bank, *WALL_SEN)
+    wall_base.paste(wall_sen, (8, 0), wall_sen)
     wall = colorize(wall_base, (104, 96, 200))
     floor_path = ART / "dungeon-floor.png"
     wall_path = ART / "dungeon-wall.png"
@@ -114,7 +123,8 @@ def main() -> None:
     print(
         f"wrote {floor_path} {floor.size}; wrote {wall_path} {wall.size}; "
         f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)} "
-        "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True"
+        "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
+        "senary-se-mid-pip=True"
     )
 
 

@@ -36,6 +36,11 @@ PLAINS_QUIN = (5, 13)
 FOREST_QUIN = (0, 17)
 WATER_QUIN = (2, 13)
 MOUNTAIN_QUIN = (6, 21)
+# Senary SE mid pips (8×8 tile indices) — denser map OAM (full ROM still WEAK)
+PLAINS_SEN = (6, 13)
+FOREST_SEN = (2, 17)
+WATER_SEN = (4, 13)
+MOUNTAIN_SEN = (5, 21)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -168,6 +173,8 @@ def main() -> None:
     plains.paste(tile8(bank15, *PLAINS_QUAT), (8, 8), tile8(bank15, *PLAINS_QUAT))
     # Quinary plains NW tip pip (full ROM map OAM still WEAK)
     plains.paste(tile8(bank15, *PLAINS_QUIN), (0, 0), tile8(bank15, *PLAINS_QUIN))
+    # Senary plains SE mid pip (full ROM map OAM still WEAK)
+    plains.paste(tile8(bank15, *PLAINS_SEN), (8, 0), tile8(bank15, *PLAINS_SEN))
     water = tile(nes, 1, 6).copy()
     # Dense water: nes water + bank015 ripple overlay
     ripple = meta16_chr(bank15, *WATER_OVERLAY_CHR)
@@ -176,6 +183,8 @@ def main() -> None:
     water.paste(tile8(bank15, *WATER_QUAT), (8, 8), tile8(bank15, *WATER_QUAT))
     # Quinary water NW tip pip (full ROM map OAM still WEAK)
     water.paste(tile8(bank15, *WATER_QUIN), (0, 0), tile8(bank15, *WATER_QUIN))
+    # Senary water SE mid pip (full ROM map OAM still WEAK)
+    water.paste(tile8(bank15, *WATER_SEN), (8, 0), tile8(bank15, *WATER_SEN))
     shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
     # Dense shrine: base + glow accent
     shrine_glow = meta16_chr(bank15, *SHRINE_GLOW_CHR)
@@ -188,6 +197,8 @@ def main() -> None:
     forest.paste(tile8(bank15, *FOREST_QUAT), (8, 8), tile8(bank15, *FOREST_QUAT))
     # Quinary forest NW tip pip (full ROM map OAM still WEAK)
     forest.paste(tile8(bank15, *FOREST_QUIN), (0, 0), tile8(bank15, *FOREST_QUIN))
+    # Senary forest SE mid pip (full ROM map OAM still WEAK)
+    forest.paste(tile8(bank15, *FOREST_SEN), (8, 0), tile8(bank15, *FOREST_SEN))
     # Dense mountain: worldtile base + bank015 ridge overlay
     mountain = tile(world, 0, 10).copy()
     ridge = meta16_chr(bank15, *MOUNTAIN_OVERLAY_CHR)
@@ -196,6 +207,8 @@ def main() -> None:
     mountain.paste(tile8(bank15, *MOUNTAIN_QUAT), (8, 8), tile8(bank15, *MOUNTAIN_QUAT))
     # Quinary mountain NW tip pip (full ROM map OAM still WEAK)
     mountain.paste(tile8(bank15, *MOUNTAIN_QUIN), (0, 0), tile8(bank15, *MOUNTAIN_QUIN))
+    # Senary mountain SE mid pip (full ROM map OAM still WEAK)
+    mountain.paste(tile8(bank15, *MOUNTAIN_SEN), (8, 0), tile8(bank15, *MOUNTAIN_SEN))
     # Dense castle: bank015 castle + parapet overlay
     castle = meta16_chr(bank15, *CASTLE_CHR)
     parapet = meta16_chr(bank15, *CASTLE_OVERLAY_CHR)
@@ -251,7 +264,7 @@ def main() -> None:
     atlas.save(out)
     print(
         f"wrote {out} ({atlas.size[0]}x{atlas.size[1]}) kinds={len(tiles)}; "
-        f"also {terrain_dir}/*.png quaternary-tip-pip=True quinary-nw-tip-pip=True"
+        f"also {terrain_dir}/*.png quaternary-tip-pip=True quinary-nw-tip-pip=True senary-se-mid-pip=True"
     )
 
 
