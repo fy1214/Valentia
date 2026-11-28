@@ -104,6 +104,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
         # Tridecary leading-heel pip OAM under walk bob (full ROM tables still WEAK)
         heel = tile8(bank, mx * 2, my * 2)
         out.paste(heel, (10, max(0, 12 + bob)), heel)
+        # Tetradecary trailing-heel pip OAM under walk bob (full ROM tables still WEAK)
+        heel2 = tile8(bank, mx * 2 + 1, my * 2 + 1)
+        out.paste(heel2, (2, max(0, 12 + bob)), heel2)
     return out
 
 
@@ -169,6 +172,10 @@ def build_frame(
                 tasset = tile8(bank, mx * 2, my * 2)
                 tasset_dim = colorize(tasset, (20, 20, 28))
                 shadowed.paste(tasset_dim, (6, 10), tasset_dim)
+                # Tetradecary wait-poleyn pip OAM (full ROM wait OAM still WEAK)
+                poleyn = tile8(bank, mx * 2 + 1, my * 2)
+                poleyn_dim = colorize(poleyn, (16, 16, 24))
+                shadowed.paste(poleyn_dim, (12, 10), poleyn_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
@@ -204,7 +211,8 @@ def main() -> None:
         "denary-heel-cuisse-pip=True "
         "undenary-knee-greave-pip=True "
         "duodenary-knee-sabaton-pip=True "
-        "tridecary-heel-tasset-pip=True",
+        "tridecary-heel-tasset-pip=True "
+        "tetradecary-heel-poleyn-pip=True",
     )
 
 
