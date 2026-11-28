@@ -43,6 +43,8 @@ PEG_PIP = (3, 25)
 CLIP_PIP = (4, 25)
 # Sexdecary pin pip — denser dialog chrome (full ROM OAM still WEAK)
 PIN_PIP = (6, 25)
+# Septendecary bead pip — denser dialog chrome (full ROM OAM still WEAK)
+BEAD_PIP = (11, 24)
 BORDER = (248, 248, 248, 255)
 INNER = (0, 0, 104, 255)  # matches .talk-box #000068
 
@@ -113,6 +115,7 @@ def main() -> None:
     peg = tile8(bank, *PEG_PIP)
     clip = tile8(bank, *CLIP_PIP)
     pin = tile8(bank, *PIN_PIP)
+    bead = tile8(bank, *BEAD_PIP)
 
     def with_pip(base: Image.Image, pip: Image.Image, at=(0, 0)) -> Image.Image:
         out = base.copy()
@@ -145,6 +148,7 @@ def main() -> None:
         out.paste(peg, (6, 2), peg)
         out.paste(clip, (0, 6), clip)
         out.paste(pin, (0, 0), pin)
+        out.paste(bead, (2, 2), bead)
         return out
 
     tiles = {
@@ -172,7 +176,7 @@ def main() -> None:
         "septenary-corner-spark-pip=True "
         "octonary-rim-pip=True "
         "nonary-hinge-pip=True "
-        "denary-latch-pip=True undenary-bolt-pip=True duodenary-stud-pip=True tridecary-rivet-pip=True tetradecary-peg-pip=True quindecary-clip-pip=True sexdecary-pin-pip=True"
+        "denary-latch-pip=True undenary-bolt-pip=True duodenary-stud-pip=True tridecary-rivet-pip=True tetradecary-peg-pip=True quindecary-clip-pip=True sexdecary-pin-pip=True septendecary-bead-pip=True"
     )
 
 

@@ -96,6 +96,8 @@ def main() -> None:
     DIGIT_SW3 = to_white(tile8(bank, 11, 14))
     # Sexdecary digit NE mid pip — denser HUD OAM (full ROM UI tables still WEAK)
     DIGIT_NE3 = to_white(tile8(bank, 6, 14))
+    # Septendecary digit SE mid pip — denser HUD OAM (full ROM UI tables still WEAK)
+    DIGIT_SE4 = to_white(tile8(bank, 7, 14))
     for d in digits:
         d.paste(DIGIT_EDGE, (6, 6), DIGIT_EDGE)
         d.paste(DIGIT_NW, (0, 0), DIGIT_NW)
@@ -110,6 +112,7 @@ def main() -> None:
         d.paste(DIGIT_NW3, (2, 2), DIGIT_NW3)
         d.paste(DIGIT_SW3, (0, 2), DIGIT_SW3)
         d.paste(DIGIT_NE3, (1, 1), DIGIT_NE3)
+        d.paste(DIGIT_SE4, (5, 5), DIGIT_SE4)
     heart = to_red(tile8(bank, 13, 14))
     # Dense tertiary heart pip — hand-placed; full ROM HUD OAM still WEAK
     HEART_PIP = (12, 14)
@@ -181,6 +184,10 @@ def main() -> None:
     CARET_SE5 = (11, 24)
     caret_se5 = to_lime(tile8(bank, *CARET_SE5))
     caret.paste(caret_se5, (2, 3), caret_se5)
+    # Septendecary caret NE tip pip — denser HUD OAM (full ROM UI tables still WEAK)
+    CARET_NE4 = (14, 24)
+    caret_ne4 = to_lime(tile8(bank, *CARET_NE4))
+    caret.paste(caret_ne4, (4, 1), caret_ne4)
     kan_def = to_white(tile8(bank, 0, 15))  # 守
     kan_spd = to_white(tile8(bank, 1, 15))  # 速
     kan_skl = to_white(tile8(bank, 2, 15))  # 技
@@ -209,7 +216,7 @@ def main() -> None:
         "nonary-digit-se-pip=True nonary-caret-ne-tip-pip=True "
         "denary-digit-nw-pip=True denary-caret-se-tip-pip=True "
         "undenary-digit-sw-pip=True undenary-caret-nw-tip-pip=True "
-        "duodenary-digit-ne-pip=True duodenary-caret-se-tip-pip=True tridecary-digit-se-pip=True tridecary-caret-ne-tip-pip=True tetradecary-digit-nw-pip=True tetradecary-caret-se-tip-pip=True quindecary-digit-sw-pip=True quindecary-caret-nw-tip-pip=True sexdecary-digit-ne-pip=True sexdecary-caret-se-tip-pip=True"
+        "duodenary-digit-ne-pip=True duodenary-caret-se-tip-pip=True tridecary-digit-se-pip=True tridecary-caret-ne-tip-pip=True tetradecary-digit-nw-pip=True tetradecary-caret-se-tip-pip=True quindecary-digit-sw-pip=True quindecary-caret-nw-tip-pip=True sexdecary-digit-ne-pip=True sexdecary-caret-se-tip-pip=True septendecary-digit-se-pip=True septendecary-caret-ne-tip-pip=True"
     )
 
 
