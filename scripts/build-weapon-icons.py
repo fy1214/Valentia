@@ -108,6 +108,17 @@ ICON_DENS = [
     ("bank011", 15, 7),
     ("bank011", 8, 5),
 ]
+# Undenary NW tip pips (8×8) — denser item OAM (full ROM still WEAK)
+ICON_UNDS = [
+    ("bank011", 9, 5),
+    ("bank011", 10, 5),
+    ("bank011", 11, 5),
+    ("bank011", 12, 5),
+    ("bank011", 13, 5),
+    ("bank011", 14, 5),
+    ("bank011", 15, 5),
+    ("bank011", 9, 5),
+]
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -204,6 +215,12 @@ def main() -> None:
         denp = tile8(banks[db], dx, dy)
         # Denary SE tip pip (full ROM item OAM still WEAK)
         composed.paste(denp, (8, 8), denp)
+        ub, ux, uy = ICON_UNDS[col]
+        if ub not in banks:
+            banks[ub] = Image.open(ART / f"{ub}.png").convert("RGBA")
+        undp = tile8(banks[ub], ux, uy)
+        # Undenary NW tip pip (full ROM item OAM still WEAK)
+        composed.paste(undp, (0, 0), undp)
         atlas.paste(brighten(composed), (col * CELL, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
@@ -211,7 +228,7 @@ def main() -> None:
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons "
         f"COUNT={COUNT} tertiary-pip=True quaternary-tip-pip=True "
         f"quinary-nw-tip-pip=True senary-se-mid-pip=True "
-        f"septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True"
+        f"septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True"
     )
 
 
