@@ -424,6 +424,23 @@ export function nesPulseTimerFromRegs(low: number, high3: number): number {
   return ((high3 & 0x07) << 8) | (low & 0xff);
 }
 
+/**
+ * One pulse timer clock (2A03 CPU cycle). Decrements the 11-bit timer; when
+ * it underflows, reloads from `period` and returns `clockSequencer: true` so
+ * the duty sequencer advances. Still WEAK vs authentic NSF — no ROM tables.
+ */
+export function nesPulseTimerClockStep(
+  timer: number,
+  period: number,
+): { timer: number; clockSequencer: boolean } {
+  const p = Math.max(0, Math.min(0x7ff, period | 0));
+  let t = Math.max(0, Math.min(0x7ff, timer | 0));
+  if (t > 0) {
+    return { timer: t - 1, clockSequencer: false };
+  }
+  return { timer: p, clockSequencer: true };
+}
+
 /** NES triangle timer period from Hz: f = CPU / (32 × (t+1)). */
 export function nesTriangleTimerFromHz(freq: number): number {
   return Math.round(NES_CPU_NTSC_HZ / (32 * Math.max(1, freq)) - 1);
