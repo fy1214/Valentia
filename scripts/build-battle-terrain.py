@@ -102,12 +102,33 @@ def main() -> None:
         compose_swamp(water, plains),  # 9 swamp
         compose_warp(tile(bldg, 8, 8)),  # 10 warp
     ]
+    kinds = [
+        "plains",
+        "forest",
+        "mountain",
+        "fort",
+        "village",
+        "water",
+        "sand",
+        "castle",
+        "shrine",
+        "swamp",
+        "warp",
+    ]
     atlas = Image.new("RGBA", (16 * len(tiles), 16), (0, 0, 0, 0))
+    terrain_dir = ART / "terrain"
+    terrain_dir.mkdir(parents=True, exist_ok=True)
     for i, t in enumerate(tiles):
         atlas.paste(t, (i * 16, 0))
+        # Per-kind 16×16 tiles so combat arenas can repeat a single terrain.
+        kind = kinds[i] if i < len(kinds) else f"t{i}"
+        t.save(terrain_dir / f"{kind}.png")
     out = ART / "battle-terrain.png"
     atlas.save(out)
-    print(f"wrote {out} ({atlas.size[0]}x{atlas.size[1]}) kinds={len(tiles)}")
+    print(
+        f"wrote {out} ({atlas.size[0]}x{atlas.size[1]}) kinds={len(tiles)}; "
+        f"also {terrain_dir}/*.png"
+    )
 
 
 if __name__ == "__main__":

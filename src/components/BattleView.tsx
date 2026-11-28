@@ -179,6 +179,8 @@ export function BattleView({
     style: CombatFxStyle;
     /** Spell id for magic projectile palette (fire / thunder / holy / dark…). */
     spellId?: string;
+    /** Defender tile — NES Gaiden combat floor uses the fight hex. */
+    terrain: string;
   } | null>(null);
   const [log, setLog] = useState<BattleLogEntry[]>([
     { id: 0, text: `${chapter.title} · ${chapter.subtitle}——${map.objective}` },
@@ -488,6 +490,7 @@ export function BattleView({
             atkMaxHp: atk.maxHp,
             defHp: def.hp,
             defMaxHp: def.maxHp,
+            terrain: tileAt(map, def.x, def.y) ?? "plains",
           });
           await wait(combatStyleFor(atk) === "melee" ? 520 : 620);
           if (cancelled) {
@@ -844,6 +847,7 @@ export function BattleView({
               atkMaxHp: previewAtk.maxHp,
               defHp: previewDef.hp,
               defMaxHp: previewDef.maxHp,
+              terrain: tileAt(map, previewDef.x, previewDef.y) ?? "plains",
             });
           }
           await wait(previewAtk && combatStyleFor(previewAtk) !== "melee" ? 620 : 520);
@@ -873,6 +877,7 @@ export function BattleView({
           appendDeathQuotes(before, [atk, def], pushLog);
           // Brief counterstrike FX when the defender struck back
           if (def.alive && atk.hp < atkHpBefore) {
+            playSfx("hit");
             setCombatFx({
               atkId: def.id,
               defId: atk.id,
@@ -888,6 +893,7 @@ export function BattleView({
               atkMaxHp: def.maxHp,
               defHp: atk.hp,
               defMaxHp: atk.maxHp,
+              terrain: tileAt(map, atk.x, atk.y) ?? "plains",
             });
             await wait(380);
           }
@@ -1504,10 +1510,15 @@ export function BattleView({
 
       {combatFx && !talk && (
         <div
-          className={`combat-scene combat-scene--${combatFx.style} combat-scene--spell-${spellPalette(combatFx.spellId)}`}
+          className={`combat-scene combat-scene--${combatFx.style} combat-scene--spell-${spellPalette(combatFx.spellId)} combat-scene--terrain-${combatFx.terrain}`}
           aria-hidden
         >
-          <div className="combat-scene__arena">
+          <div className={`combat-scene__arena combat-scene__arena--${combatFx.terrain}`}>
+            <span className="combat-scene__sky" aria-hidden />
+            <span
+              className={`combat-scene__floor combat-scene__floor--${combatFx.terrain}`}
+              aria-hidden
+            />
             <BattlerSprite
               classId={combatFx.atkClass}
               team={combatFx.atkTeam}

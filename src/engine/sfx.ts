@@ -9,6 +9,7 @@ type SfxKind =
   | "move"
   | "hit"
   | "crit"
+  | "miss"
   | "levelup"
   | "ok"
   | "cancel"
@@ -63,8 +64,14 @@ function tone(
   osc.stop(t0 + dur + 0.02);
 }
 
-/** Short noise burst (hit / crash) via detuned saw pair. */
-function noiseBurst(dur = 0.08, gain = 0.04) {
+/** Duty-cycle-ish pulse: two detuned squares for thicker NES lead. */
+function pulse(freq: number, dur: number, gain = 0.04) {
+  tone(freq, dur, "square", gain);
+  tone(freq * 1.002, dur, "square", gain * 0.35);
+}
+
+/** Short noise burst (hit / crash) via buffer noise. */
+function noiseBurst(dur = 0.08, gain = 0.04, cutoff = 1200) {
   const ac = audio();
   if (!ac) return;
   const t0 = ac.currentTime;
@@ -76,7 +83,7 @@ function noiseBurst(dur = 0.08, gain = 0.04) {
   const g = ac.createGain();
   const filter = ac.createBiquadFilter();
   filter.type = "bandpass";
-  filter.frequency.value = 1200;
+  filter.frequency.value = cutoff;
   g.gain.setValueAtTime(gain, t0);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   src.connect(filter);
@@ -87,27 +94,31 @@ function noiseBurst(dur = 0.08, gain = 0.04) {
 }
 
 const PLAY: Record<SfxKind, () => void> = {
-  select: () => tone(520, 0.05, "square", 0.04),
+  select: () => pulse(520, 0.05, 0.038),
   move: () => tone(280, 0.04, "triangle", 0.035),
   hit: () => {
     tone(160, 0.08, "sawtooth", 0.05, 80);
-    noiseBurst(0.06, 0.035);
+    noiseBurst(0.06, 0.035, 900);
   },
   crit: () => {
-    tone(440, 0.06, "square", 0.05);
-    tone(660, 0.1, "square", 0.04);
-    noiseBurst(0.09, 0.04);
+    pulse(440, 0.06, 0.048);
+    pulse(660, 0.1, 0.04);
+    noiseBurst(0.09, 0.04, 1600);
+  },
+  miss: () => {
+    tone(220, 0.05, "triangle", 0.03, 110);
+    noiseBurst(0.04, 0.02, 600);
   },
   levelup: () => {
-    tone(392, 0.08, "square", 0.045);
-    setTimeout(() => tone(523, 0.08, "square", 0.045), 70);
-    setTimeout(() => tone(659, 0.12, "square", 0.05), 140);
+    pulse(392, 0.08, 0.042);
+    setTimeout(() => pulse(523, 0.08, 0.042), 70);
+    setTimeout(() => pulse(659, 0.12, 0.048), 140);
   },
-  ok: () => tone(600, 0.07, "square", 0.04, 800),
+  ok: () => pulse(600, 0.07, 0.038),
   cancel: () => tone(220, 0.06, "triangle", 0.035, 140),
   fanfare: () => {
     [523, 659, 784, 1046].forEach((f, i) => {
-      setTimeout(() => tone(f, 0.12, "square", 0.045), i * 90);
+      setTimeout(() => pulse(f, 0.12, 0.042), i * 90);
     });
   },
 };
@@ -126,21 +137,36 @@ export function unlockAudio() {
 
 /**
  * Longer phrase loops in Gaiden's mood (original square-wave motifs —
- * not ROM dumps). Pulse lead + triangle bass.
+ * not ROM dumps). Pulse lead + triangle bass + sparse noise hats.
  */
 const TITLE_PHRASE = [
   392, 392, 440, 494, 523, 494, 440, 392, 349, 392, 330, 294, 262, 294, 330, 349,
+];
+const TITLE_BASS = [
+  196, 196, 220, 247, 262, 247, 220, 196, 175, 196, 165, 147, 131, 147, 165, 175,
 ];
 const MAP_PHRASE = [
   392, 440, 494, 523, 587, 523, 494, 440, 392, 349, 330, 349, 392, 440, 392, 330,
   294, 330, 349, 392, 440, 494, 440, 392,
 ];
+const MAP_BASS = [
+  196, 220, 247, 262, 294, 262, 247, 220, 196, 175, 165, 175, 196, 220, 196, 165,
+  147, 165, 175, 196, 220, 247, 220, 196,
+];
+/** Driving battle motif — syncopated pulses like FE2 map combat cues. */
 const BATTLE_PHRASE = [
-  262, 330, 392, 523, 494, 440, 392, 330, 294, 349, 392, 440, 523, 494, 392, 330,
-  262, 294, 330, 392, 349, 330, 294, 262,
+  392, 0, 392, 523, 494, 0, 440, 392, 330, 0, 349, 392, 440, 523, 0, 494,
+  392, 330, 262, 0, 294, 330, 349, 392, 330, 0, 294, 262, 247, 262, 294, 330,
+];
+const BATTLE_BASS = [
+  98, 98, 98, 131, 123, 123, 110, 98, 82, 82, 87, 98, 110, 131, 131, 123,
+  98, 82, 65, 65, 73, 82, 87, 98, 82, 82, 73, 65, 61, 65, 73, 82,
 ];
 const DUNGEON_PHRASE = [
   196, 220, 233, 247, 262, 247, 233, 220, 196, 175, 165, 175, 196, 220, 196, 147,
+];
+const DUNGEON_BASS = [
+  98, 110, 116, 123, 131, 123, 116, 110, 98, 87, 82, 87, 98, 110, 98, 73,
 ];
 
 function tickBgm() {
@@ -153,10 +179,20 @@ function tickBgm() {
         : bgmKind === "dungeon"
           ? DUNGEON_PHRASE
           : BATTLE_PHRASE;
-  const freq = phrase[bgmStep % phrase.length]!;
+  const bass =
+    bgmKind === "title"
+      ? TITLE_BASS
+      : bgmKind === "map"
+        ? MAP_BASS
+        : bgmKind === "dungeon"
+          ? DUNGEON_BASS
+          : BATTLE_BASS;
+  const i = bgmStep % phrase.length;
+  const freq = phrase[i]!;
+  const bassFreq = bass[i % bass.length]!;
   const gain =
     bgmKind === "battle"
-      ? 0.024
+      ? 0.026
       : bgmKind === "dungeon"
         ? 0.016
         : bgmKind === "title"
@@ -164,20 +200,26 @@ function tickBgm() {
           : 0.018;
   const dur =
     bgmKind === "battle"
-      ? 0.11
+      ? 0.095
       : bgmKind === "dungeon"
         ? 0.2
         : bgmKind === "title"
           ? 0.15
           : 0.15;
-  // Pulse lead (square) + soft triangle bass — 2A03-ish layering.
-  tone(freq, dur, "square", gain);
-  if (bgmStep % 2 === 0) {
-    tone(freq / 2, dur + 0.03, "triangle", gain * 0.65);
+  // Rest (0) = silence on lead; bass still anchors the bar.
+  if (freq > 0) {
+    pulse(freq, dur, gain);
   }
-  // Battle: sparse noise hats
+  if (bgmStep % 2 === 0 && bassFreq > 0) {
+    tone(bassFreq, dur + 0.04, "triangle", gain * 0.7);
+  }
+  // Battle: sparse noise hats on off-beats
   if (bgmKind === "battle" && bgmStep % 4 === 3) {
-    noiseBurst(0.04, 0.012);
+    noiseBurst(0.035, 0.011, 2400);
+  }
+  // Dungeon: low rumble every bar
+  if (bgmKind === "dungeon" && bgmStep % 8 === 0) {
+    noiseBurst(0.12, 0.01, 280);
   }
   bgmStep += 1;
 }
@@ -199,6 +241,6 @@ export function startBgm(kind: Exclude<BgmKind, "none">) {
   bgmStep = 0;
   tickBgm();
   const ms =
-    kind === "map" ? 200 : kind === "dungeon" ? 280 : kind === "title" ? 210 : 150;
+    kind === "map" ? 200 : kind === "dungeon" ? 280 : kind === "title" ? 210 : 130;
   bgmTimer = window.setInterval(tickBgm, ms);
 }
