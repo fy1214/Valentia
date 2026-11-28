@@ -1876,6 +1876,18 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesLengthIndexFromReg",
+    "nesPulseWrite4003",
+    "$4003 / $4007 / $400B / $400F bits 3–7",
+    "timerHigh",
+    "envelopeStart: true",
+  ],
+  "nes-2a03-length-load-register",
+);
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "lengthHalt",
     "$4000 bit 5",
     "Envelope loop: reload",

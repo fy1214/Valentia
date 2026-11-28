@@ -369,6 +369,33 @@ export function nesLengthSeconds(index: number): number {
 }
 
 /**
+ * Map $4003 / $4007 / $400B / $400F bits 3–7 to a length-counter table index.
+ * Hardware loads NES_LENGTH_COUNTER[index] on the write (and sets envelope
+ * start on pulse/noise). Still WEAK vs authentic NSF phrase tables.
+ */
+export function nesLengthIndexFromReg(reg: number): number {
+  return (reg >> 3) & 0x1f;
+}
+
+/**
+ * Decode a $4003 / $4007 pulse length+timer-high write.
+ * Bits 0–2 = timer high; bits 3–7 = length index. Sets envelope start.
+ * Still WEAK vs NSF — no CPU-side timer reload side channels.
+ */
+export function nesPulseWrite4003(reg: number): {
+  timerHigh: number;
+  lengthIndex: number;
+  envelopeStart: true;
+} {
+  const v = reg & 0xff;
+  return {
+    timerHigh: v & 0x07,
+    lengthIndex: nesLengthIndexFromReg(v),
+    envelopeStart: true,
+  };
+}
+
+/**
  * NTSC APU frame sequencer (~240 Hz quarter-frames) — $4017 write.
  * Mode 0: 4-step — envelope every step, length on steps 1 & 3;
  *         frame IRQ fires after step 3 unless IRQ inhibit is set.
