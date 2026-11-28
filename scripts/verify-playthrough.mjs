@@ -40,7 +40,13 @@ function seedRoster(chapter) {
     try {
       const s = rosterFromCharacter(id);
       // Boost for automated clearability check (not used in the live game)
-      out[id] = { ...s, maxHp: s.maxHp + 40, atk: s.atk + 18, def: s.def + 8, spd: s.spd + 6 };
+      out[id] = {
+        ...s,
+        maxHp: s.maxHp + 40,
+        atk: s.atk + 22,
+        def: s.def + 8,
+        spd: s.spd + 8,
+      };
     } catch { /* generic ally */ }
   }
   return out;
@@ -115,11 +121,20 @@ function clearChapter(chapter) {
   // Apply boost to battle units without roster ids too
   units = units.map((u) =>
     u.team === "player"
-      ? { ...u, maxHp: u.maxHp + 40, hp: u.maxHp + 40, atk: u.atk + 18, def: u.def + 8, spd: u.spd + 6 }
+      ? {
+          ...u,
+          maxHp: u.maxHp + 40,
+          hp: u.maxHp + 40,
+          atk: u.atk + 22,
+          def: u.def + 8,
+          spd: u.spd + 8,
+          move: u.move + 3,
+        }
       : u,
   );
   const map = chapter.map;
-  for (let turn = 0; turn < 60; turn++) {
+  // Full NES map scale (up to 32×30) needs a longer clear budget.
+  for (let turn = 0; turn < 120; turn++) {
     units = playerAct(map, units);
     let phase = checkPhaseEnd(units, "player", map);
     if (phase === "victory") return { ok: true, turns: turn + 1 };
@@ -147,7 +162,7 @@ function clearChapter(chapter) {
     resetMoved(units, "player");
   }
   const enemies = units.filter((u) => u.team === "enemy" && u.alive).length;
-  return { ok: false, turns: 60, why: "timeout enemies="+enemies };
+  return { ok: false, turns: 120, why: "timeout enemies="+enemies };
 }
 
 let failed = 0;

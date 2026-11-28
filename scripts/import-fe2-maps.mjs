@@ -126,7 +126,11 @@ function pickTerrain(blockGids) {
   return best;
 }
 
-function toAscii({ w, h, gids }, maxW = 24, maxH = 18) {
+/**
+ * Keep NES Gaiden map scale. FE2 TMX boards are typically ≤32×30;
+ * only downsample when a source exceeds that (rare).
+ */
+function toAscii({ w, h, gids }, maxW = 32, maxH = 30) {
   const stepX = Math.max(1, Math.ceil(w / maxW));
   const stepY = Math.max(1, Math.ceil(h / maxH));
   const rows = [];

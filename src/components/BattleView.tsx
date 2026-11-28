@@ -172,7 +172,9 @@ export function BattleView({
     atkTeam: "player" | "enemy";
     defTeam: "player" | "enemy";
     /** Visual strike style from equipped weapon. */
-    style: "melee" | "bow" | "magic";
+    style: CombatFxStyle;
+    /** Spell id for magic projectile palette (fire / thunder / holy / dark…). */
+    spellId?: string;
   } | null>(null);
   const [log, setLog] = useState<BattleLogEntry[]>([
     { id: 0, text: `${chapter.title} · ${chapter.subtitle}——${map.objective}` },
@@ -477,6 +479,7 @@ export function BattleView({
             atkTeam: atk.team,
             defTeam: def.team,
             style: combatStyleFor(atk),
+            spellId: equippedWeapon(atk).id,
           });
           await wait(combatStyleFor(atk) === "melee" ? 520 : 620);
           if (cancelled) {
@@ -826,6 +829,7 @@ export function BattleView({
               atkTeam: previewAtk.team,
               defTeam: previewDef.team,
               style: combatStyleFor(previewAtk),
+              spellId: equippedWeapon(previewAtk).id,
             });
           }
           await wait(previewAtk && combatStyleFor(previewAtk) !== "melee" ? 620 : 520);
@@ -865,6 +869,7 @@ export function BattleView({
               atkTeam: def.team,
               defTeam: atk.team,
               style: combatStyleFor(def),
+              spellId: equippedWeapon(def).id,
             });
             await wait(380);
           }
@@ -1480,7 +1485,10 @@ export function BattleView({
       )}
 
       {combatFx && !talk && (
-        <div className={`combat-scene combat-scene--${combatFx.style}`} aria-hidden>
+        <div
+          className={`combat-scene combat-scene--${combatFx.style} combat-scene--spell-${spellPalette(combatFx.spellId)}`}
+          aria-hidden
+        >
           <div className="combat-scene__arena">
             <BattlerSprite
               classId={combatFx.atkClass}
@@ -1492,7 +1500,7 @@ export function BattleView({
                 combatFx.style === "bow"
                   ? "combat-scene__arrow"
                   : combatFx.style === "magic"
-                    ? "combat-scene__bolt"
+                    ? `combat-scene__bolt combat-scene__bolt--${spellPalette(combatFx.spellId)}`
                     : "combat-scene__slash"
               }
             />
@@ -1818,11 +1826,38 @@ function BattleTradePanel({
   );
 }
 
-function combatStyleFor(unit: BattleUnit): "melee" | "bow" | "magic" {
+type CombatFxStyle = "melee" | "bow" | "magic";
+
+function combatStyleFor(unit: BattleUnit): CombatFxStyle {
   const w = equippedWeapon(unit);
   if (w.magical || w.kind === "magic") return "magic";
   if (w.kind === "bow") return "bow";
   return "melee";
+}
+
+/** NES Gaiden spell projectile palette keyed by weapon id. */
+function spellPalette(spellId?: string): string {
+  switch (spellId) {
+    case "fire":
+    case "ragnarok":
+      return "fire";
+    case "thunder":
+    case "excalibur":
+      return "thunder";
+    case "seraphim":
+    case "angel":
+    case "aura":
+      return "holy";
+    case "nosferatu":
+    case "miasma":
+    case "death":
+    case "medusa":
+    case "oculus":
+    case "ocular_beam":
+      return "dark";
+    default:
+      return "arcane";
+  }
 }
 
 function wait(ms: number) {

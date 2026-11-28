@@ -82,7 +82,11 @@ function spawnUnit(
   const maxHp = o.maxHp ?? cls.maxHp;
   const cid = u.characterId ?? (u.team === "player" ? u.id : undefined);
   // Story weapons (Falchion / Royal Sword) come only via equipment / bags — never forced.
-  const weaponId = (cid && equipment?.[cid]) || weaponForClass(u.classId).id;
+  let weaponId = (cid && equipment?.[cid]) || weaponForClass(u.classId).id;
+  // NES Gaiden: Emperor Rudolf wields Gradivus on Rigel Castle.
+  if (u.name === "鲁道夫" || u.characterId === "rudolf") {
+    weaponId = "gradivus";
+  }
   const wpn = WEAPONS[weaponId] ?? weaponForClass(u.classId);
   const accessoryId = cid ? accessories?.[cid] : undefined;
   const acc = accessoryId ? WEAPONS[accessoryId] : undefined;

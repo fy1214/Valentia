@@ -1022,6 +1022,67 @@
     #387028;
 }
 
+/* Gaiden spell palettes — flat NES colors, no glow. */
+.combat-scene__bolt--fire {
+  background: #f86818;
+  box-shadow:
+    0 0 0 2px #f8d030,
+    4px -4px 0 #f86818,
+    -3px 3px 0 #f8f8f8;
+}
+.combat-scene--spell-fire .combat-scene__arena {
+  background:
+    repeating-linear-gradient(0deg, #a84828 0 2px, #883818 2px 4px),
+    #883818;
+}
+
+.combat-scene__bolt--thunder {
+  background: #f8f800;
+  box-shadow:
+    0 0 0 2px #f8f8f8,
+    4px -6px 0 #f8f800,
+    -2px 4px 0 #58a8f8;
+}
+.combat-scene--spell-thunder .combat-scene__arena {
+  background:
+    repeating-linear-gradient(0deg, #3858a0 0 2px, #284888 2px 4px),
+    #284888;
+}
+
+.combat-scene__bolt--holy {
+  background: #f8f8f8;
+  box-shadow:
+    0 0 0 2px #f8d030,
+    4px -4px 0 #f8f8f8,
+    -3px 3px 0 #f8d030;
+}
+.combat-scene--spell-holy .combat-scene__arena {
+  background:
+    repeating-linear-gradient(0deg, #a09048 0 2px, #807030 2px 4px),
+    #807030;
+}
+
+.combat-scene__bolt--dark {
+  background: #a050c8;
+  box-shadow:
+    0 0 0 2px #281848,
+    4px -4px 0 #c870e8,
+    -3px 3px 0 #581868;
+}
+.combat-scene--spell-dark .combat-scene__arena {
+  background:
+    repeating-linear-gradient(0deg, #481868 0 2px, #300848 2px 4px),
+    #300848;
+}
+
+.combat-scene__bolt--arcane {
+  background: #f8f8f8;
+  box-shadow:
+    0 0 0 2px #58a8f8,
+    4px -4px 0 #58a8f8,
+    -3px 3px 0 #f8f8f8;
+}
+
 @keyframes combat-slash {
   0% {
     transform: scale(0.4) rotate(-18deg);

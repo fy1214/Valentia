@@ -699,6 +699,36 @@ mustInclude(
   "gaiden-opening-script-depth",
 );
 mustInclude(
+  "scripts/import-fe2-maps.mjs",
+  ["maxW = 32", "maxH = 30", "Keep NES Gaiden map scale"],
+  "fe2-full-map-scale",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["spellPalette", "combat-scene__bolt--", "nosferatu"],
+  "spell-projectile-palettes",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["鲁道夫", "gradivus"],
+  "rudolf-gradivus",
+);
+// Spot-check a few FE2 maps kept at authentic NES width (no 2× downsample).
+{
+  const maps = readFileSync(join(root, "src/data/maps.ts"), "utf8");
+  const m = maps.match(/"alm-south-zofia-2":\s*\[\s*"([^"]+)"/);
+  if (!m || m[1].length < 30) {
+    console.error("FAIL fe2-map-width: alm-south-zofia-2 expected ≥30 wide NES board");
+    process.exit(1);
+  }
+  const f = maps.match(/"final-duma":\s*\[\s*"([^"]+)"/);
+  if (!f || f[1].length < 30) {
+    console.error("FAIL fe2-map-width: final-duma expected ≥30 wide NES board");
+    process.exit(1);
+  }
+  console.log("OK fe2-map-width", { south2: m[1].length, final: f[1].length });
+}
+mustInclude(
   "src/data/weapons.ts",
   ["phaseRegen: 5", "selfHurt: true", "hpCost", "No durability"],
   "gaiden-weapon-quirks",
