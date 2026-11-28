@@ -1192,6 +1192,16 @@ mustInclude(
   "unit-atlas-three-frame-waited",
 );
 mustInclude(
+  "scripts/build-unit-atlases.py",
+  [
+    "dense_walk_meta",
+    "Dense walk OAM: shadow pip",
+    "walk_bob",
+    "full ROM tables WEAK",
+  ],
+  "unit-atlas-dense-walk-oam",
+);
+mustInclude(
   "src/data/sprites.ts",
   ["ATLAS_FRAMES = 3"],
   "atlas-frames-three",

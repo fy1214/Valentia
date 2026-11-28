@@ -58,12 +58,39 @@ def colorize(sprite: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
     return out
 
 
-def build_frame(bank: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
+def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
+    return im.crop((tx * 8, ty * 8, tx * 8 + 8, ty * 8 + 8))
+
+
+def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Image:
+    """Idle/walk meta with dense foot-bob OAM (hand-placed; full ROM tables WEAK)."""
+    base = meta16(bank, mx, my)
+    out = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
+    out.paste(base, (0, max(0, bob)))
+    # Dense walk OAM: shadow pip + leading foot tip
+    shadow = tile8(bank, mx * 2, my * 2 + 1)
+    out.paste(shadow, (4, max(0, 12 + bob)), shadow)
+    if bob != 0:
+        foot = tile8(bank, mx * 2 + 1, my * 2 + 1)
+        out.paste(foot, (8, max(0, 10 + bob)), foot)
+    return out
+
+
+def build_frame(
+    bank: Image.Image,
+    rgb: tuple[int, int, int],
+    *,
+    walk_bob: int = 0,
+) -> Image.Image:
     row = Image.new("RGBA", (COUNT * CELL, CELL), (0, 0, 0, 0))
     i = 0
     for my in range(4):
         for mx in range(8):
-            row.paste(colorize(meta16(bank, mx, my), rgb), (i * CELL, 0))
+            if walk_bob:
+                spr = dense_walk_meta(bank, mx, my, walk_bob)
+            else:
+                spr = meta16(bank, mx, my)
+            row.paste(colorize(spr, rgb), (i * CELL, 0))
             i += 1
     return row
 
@@ -73,7 +100,8 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
     bank_b = Image.open(BANK_B).convert("RGBA") if BANK_B.exists() else bank_a
     atlas = Image.new("RGBA", (COUNT * CELL, FRAMES * CELL), (0, 0, 0, 0))
     atlas.paste(build_frame(bank_a, rgb), (0, 0))
-    atlas.paste(build_frame(bank_b, rgb), (0, CELL))
+    # Walk row: bank013 + dense foot-bob OAM (1px bob)
+    atlas.paste(build_frame(bank_b, rgb, walk_bob=1), (0, CELL))
     # Waited: same idle metas, Gaiden gray palette (not CSS filter)
     atlas.paste(build_frame(bank_a, WAITED_RGB), (0, CELL * 2))
     return atlas
