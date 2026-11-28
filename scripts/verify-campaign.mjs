@@ -23,7 +23,8 @@ const NEXT = {
   "alm-hub-zofia": ["alm-sluice"],
   "alm-sluice": ["alm-zofia-forest"],
   "alm-zofia-forest": ["alm-forest-cross"],
-  "alm-forest-cross": ["alm-forest-skirmish"],
+  "alm-forest-cross": ["alm-forest-village"],
+  "alm-forest-village": ["alm-forest-skirmish"],
   "alm-forest-skirmish": ["alm-border"],
   "alm-border": ["alm-rigel-forest"],
   "alm-rigel-forest": ["alm-rigel-falls"],
@@ -45,7 +46,8 @@ const NEXT = {
   "celica-pirate": ["celica-pirate-2"],
   "celica-pirate-2": ["celica-pirate-throne"],
   "celica-pirate-throne": ["celica-seabound"],
-  "celica-seabound": ["celica-desert"],
+  "celica-seabound": ["celica-mountain-village"],
+  "celica-mountain-village": ["celica-desert"],
   "celica-desert": ["celica-desert-keep"],
   "celica-desert-keep": ["celica-valley"],
   "celica-valley": ["celica-grieth"],
@@ -109,6 +111,7 @@ const almPath = [
   "alm-sluice",
   "alm-zofia-forest",
   "alm-forest-cross",
+  "alm-forest-village",
   "alm-forest-skirmish",
   "alm-border",
   "alm-rigel-forest",
@@ -125,7 +128,7 @@ const almPath = [
   "alm-swamps",
   "alm-last-bastion",
 ];
-const celPath = ["celica-start", "celica-novis", "celica-coast", "celica-pirate", "celica-pirate-2", "celica-pirate-throne", "celica-seabound", "celica-desert", "celica-desert-keep", "celica-valley", "celica-grieth", "celica-dolth", "celica-mire", "celica-mouth", "celica-mila", "celica-mila-statue", "celica-sylvan", "celica-tower-1", "celica-tower", "celica-tower-3", "celica-dragons-maw", "celica-beast-hunt", "celica-fire-skirmish", "celica-white-door"];
+const celPath = ["celica-start", "celica-novis", "celica-coast", "celica-pirate", "celica-pirate-2", "celica-pirate-throne", "celica-seabound", "celica-mountain-village", "celica-desert", "celica-desert-keep", "celica-valley", "celica-grieth", "celica-dolth", "celica-mire", "celica-mouth", "celica-mila", "celica-mila-statue", "celica-sylvan", "celica-tower-1", "celica-tower", "celica-tower-3", "celica-dragons-maw", "celica-beast-hunt", "celica-fire-skirmish", "celica-white-door"];
 let cleared = [START.alm, START.celica];
 for (const id of [...almPath.slice(1), ...celPath.slice(1)]) {
   const open = available(cleared);

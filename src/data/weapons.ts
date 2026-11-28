@@ -882,6 +882,8 @@ const SHOP_TIER_LATE = [
 const HUB_SHOP_TIER: Record<string, readonly string[]> = {
   "alm-start": SHOP_TIER_BASIC,
   "celica-start": SHOP_TIER_BASIC,
+  "alm-forest-village": SHOP_TIER_BASIC,
+  "celica-mountain-village": SHOP_TIER_BASIC,
   "alm-hub-zofia": SHOP_TIER_MID,
   "merge-ready": SHOP_TIER_LATE,
 };

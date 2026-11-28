@@ -13,10 +13,13 @@ export const HUB_RECRUITS: Record<string, string[]> = {
     "clive",
     "forsyth",
     "mathilda",
-    "luthier",
     "delthea",
   ],
+  /** Gaiden Forest Village — Luthier. */
+  "alm-forest-village": ["luthier"],
   "celica-start": ["saber", "valbar", "kamui", "mae", "boey", "genny"],
+  /** Gaiden Mountain Village — Atlas (also Talk-recruitable at Seabound). */
+  "celica-mountain-village": ["atlas"],
   "merge-ready": [
     "catria",
     "palla",
