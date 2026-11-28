@@ -169,6 +169,15 @@ FRAME_SEPT17 = [
     ("bank008", 7, 9),
     ("bank008", 1, 10),
 ]
+# Octodecary SW tip pip (8×8) — denser spell OAM (full ROM tables still WEAK)
+FRAME_OCT18 = [
+    ("bank008", 3, 10),
+    ("bank008", 4, 10),
+    ("bank008", 5, 10),
+    ("bank008", 6, 10),
+    ("bank008", 3, 10),
+    ("bank008", 5, 10),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -330,6 +339,12 @@ def main() -> None:
         s17p = tile8(banks[nb], nx, ny)
         # Septendecary NE tip pip (full ROM spell OAM still WEAK)
         composed.paste(s17p, (8, 8), s17p)
+        ob18, ox18, oy18 = FRAME_OCT18[i]
+        if ob18 not in banks:
+            banks[ob18] = Image.open(ART / f"{ob18}.png").convert("RGBA")
+        o18p = tile8(banks[ob18], ox18, oy18)
+        # Octodecary SW tip pip (full ROM spell OAM still WEAK)
+        composed.paste(o18p, (0, 8), o18p)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -344,7 +359,7 @@ def main() -> None:
         f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True septenary-sw-mid-pip=True octonary-ne-mid-pip=True "
-        "nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True "
+        "nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True "
         "bank008=impact"
     )
 
