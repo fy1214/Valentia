@@ -25,6 +25,7 @@ import {
   triangleAttackReady,
   key,
   killExpAmount,
+  mapFaceLeftAfterMove,
   planEnemyTurn,
   resetMoved,
   dismissCantorSummons,
@@ -114,6 +115,8 @@ interface Props {
   }) => void;
   /** Boss loot into a character bag. */
   onBossDrop?: (characterId: string, weaponId: string) => void;
+  /** Gold shown on the victory modal (campaign purse is applied in App). */
+  victoryGold?: number;
 }
 
 export function BattleView({
@@ -131,6 +134,7 @@ export function BattleView({
   onEquipChange,
   onInventoryChange,
   onBossDrop,
+  victoryGold,
 }: Props) {
   useEffect(() => {
     startBgm("battle");
@@ -505,7 +509,13 @@ export function BattleView({
 
         next = next.map((u) => {
           if (u.id !== act.unitId || !u.alive) return u;
-          return { ...u, x: act.x, y: act.y, moved: true };
+          return {
+            ...u,
+            x: act.x,
+            y: act.y,
+            moved: true,
+            faceLeft: mapFaceLeftAfterMove(u.faceLeft, u.team, u.x, act.x),
+          };
         });
         setUnits(next.map((u) => ({ ...u })));
         const actor = next.find((u) => u.id === act.unitId);
@@ -729,8 +739,10 @@ export function BattleView({
         setMode({ kind: "idle" });
         return;
       }
+      const allyFromX = ally.x;
       ally.x = x;
       ally.y = y;
+      ally.faceLeft = mapFaceLeftAfterMove(ally.faceLeft, ally.team, allyFromX, x);
       entries.push({
         id: nid++,
         text: `${caster.name} 将 ${ally.name} 传送至 (${x + 1},${y + 1})`,
@@ -765,7 +777,14 @@ export function BattleView({
         const cid = unit.characterId ?? unit.id;
         const next = units.map((u) =>
           u.id === unit.id
-            ? { ...u, x, y, moved: true, accessoryId: undefined }
+            ? {
+                ...u,
+                x,
+                y,
+                moved: true,
+                accessoryId: undefined,
+                faceLeft: mapFaceLeftAfterMove(u.faceLeft, u.team, u.x, x),
+              }
             : u,
         );
         pushLog(`${unit.name} 使用再移动之环，传送至 (${x + 1},${y + 1})`);
@@ -776,7 +795,9 @@ export function BattleView({
       if (mode.moveCells.includes(key(x, y))) {
         playSfx("move");
         const next = units.map((u) =>
-          u.id === unit.id ? { ...u, x, y } : u,
+          u.id === unit.id
+            ? { ...u, x, y, faceLeft: mapFaceLeftAfterMove(u.faceLeft, u.team, u.x, x) }
+            : u,
         );
         setUnits(next);
         const moved = next.find((u) => u.id === unit.id)!;
@@ -1302,6 +1323,7 @@ export function BattleView({
                     hitFlash={combatFx?.defId === u.id}
                     hp={u.hp}
                     maxHp={u.maxHp}
+                    faceLeft={u.faceLeft}
                   />
                 )}
               </button>
@@ -1919,6 +1941,13 @@ export function BattleView({
               )}
             {phase === "defeat" && (
               <p className="battle__fallen">领主倒下，或全军覆没。</p>
+            )}
+            {phase === "victory" && victoryGold != null && victoryGold > 0 && (
+              <p className="battle__loot" aria-label={`获得 ${victoryGold} 金`}>
+                <span className="battle__loot-label">战利品</span>
+                <NesDigits value={victoryGold} scale={2} pad={3} />
+                <span className="battle__loot-label">G</span>
+              </p>
             )}
             {phase === "victory" ? (
               <button

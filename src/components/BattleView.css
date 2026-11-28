@@ -484,6 +484,10 @@
   animation-duration: 0.55s;
 }
 
+.unit--face-left .unit__atlas {
+  transform: scaleX(-1);
+}
+
 @keyframes unit-walk {
   from {
     background-position-y: 0;
@@ -1035,6 +1039,25 @@
   color: #e8b4a0;
   max-width: 28ch;
   line-height: 1.4;
+}
+
+.battle__loot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border: 2px solid #f8d030;
+  background: #000068;
+  color: #f8d030;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.42rem;
+  letter-spacing: 0.08em;
+  image-rendering: pixelated;
+}
+
+.battle__loot-label {
+  color: #f8f8f8;
 }
 
 @keyframes grid-in {

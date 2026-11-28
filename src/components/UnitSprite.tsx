@@ -20,6 +20,7 @@ interface Props {
   hitFlash?: boolean;
   hp: number;
   maxHp: number;
+  faceLeft?: boolean;
 }
 
 export function UnitSprite({
@@ -33,6 +34,7 @@ export function UnitSprite({
   hitFlash,
   hp,
   maxHp,
+  faceLeft,
 }: Props) {
   const arch = classArchetype(classId);
   const hue = classColor(classId);
@@ -54,6 +56,7 @@ export function UnitSprite({
         boss ? "unit--boss" : "",
         striking ? "unit--strike" : "",
         hitFlash ? "unit--hit" : "",
+        faceLeft ? "unit--face-left" : "",
       ].join(" ")}
       style={{ ["--unit-class" as string]: hue }}
       title={`${name}${boss ? " · 首领" : ""}`}

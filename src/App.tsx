@@ -124,6 +124,13 @@ export default function App() {
         <BattleView
           key={`${battle.nodeId}:${battle.dungeonRoomId ?? "field"}`}
           chapter={battle.chapter}
+          victoryGold={
+            battle.nodeId === "celica-arena"
+              ? 120
+              : battle.nodeId.startsWith("marauder:")
+                ? 60
+                : 80
+          }
           onTitle={() => setScreen("title")}
           roster={progress.units}
           army={armyForRoute(

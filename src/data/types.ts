@@ -234,6 +234,8 @@ export interface BattleUnit {
   /** Equipped accessory (Angel Ring, etc.). */
   accessoryId?: string;
   boss?: boolean;
+  /** Map-unit CHR faces west when true (NES Gaiden facing). */
+  faceLeft?: boolean;
 }
 
 export type Phase = "player" | "enemy" | "victory" | "defeat";

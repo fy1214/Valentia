@@ -1616,6 +1616,7 @@ for (const art of [
   "public/art/spell-fx.png",
   "public/art/slash-fx.png",
   "public/art/dungeon-floor.png",
+  "public/art/dungeon-wall.png",
   "public/art/nes-tileset.png",
   "public/art/nes-buildings.png",
   "public/art/nes-worldtiles.png",
@@ -1628,7 +1629,7 @@ for (const art of [
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 16);
+console.log("OK art-atlases", 17);
 mustInclude(
   "scripts/build-slash-fx.py",
   ["bank002", "MELEE", "BOW", "SPARK", "bank007", "ROWS = 3", "FRAMES = 4"],
@@ -1704,7 +1705,13 @@ mustInclude(
 );
 mustInclude(
   "src/components/DungeonView.css",
-  ['url("/art/dungeon-floor.png")', "Press Start 2P", "dung__edge"],
+  [
+    'url("/art/dungeon-floor.png")',
+    'url("/art/dungeon-wall.png")',
+    "dung__wall",
+    "Press Start 2P",
+    "dung__edge",
+  ],
   "nes-dungeon-css",
 );
 mustInclude(
@@ -1743,6 +1750,46 @@ mustInclude(
     "UnitSprite",
   ],
   "nes-status-hire-glyphs",
+);
+mustInclude(
+  "scripts/build-dungeon-art.py",
+  ["bank014", "FLOOR_CHR", "WALL_CHR", "colorize"],
+  "dungeon-art-bank014",
+);
+mustInclude(
+  "src/data/types.ts",
+  ["faceLeft?: boolean"],
+  "map-unit-facing",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["mapFaceLeftAfterMove", 'team === "enemy"', "faceLeft"],
+  "map-unit-facing-engine",
+);
+mustInclude(
+  "src/components/UnitSprite.tsx",
+  ["faceLeft", "unit--face-left"],
+  "map-unit-facing-sprite",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["unit--face-left", "battle__loot"],
+  "victory-gold-facing",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["victoryGold", "battle__loot", "faceLeft"],
+  "victory-gold-facing-view",
+);
+mustInclude(
+  "src/App.tsx",
+  ["victoryGold", "120", "60", "80"],
+  "victory-gold-facing-app",
+);
+mustInclude(
+  "src/components/DungeonView.tsx",
+  ["dung__wall"],
+  "dungeon-wall-view",
 );
 mustInclude(
   "scripts/build-map-cursor.py",
