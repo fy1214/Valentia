@@ -79,7 +79,7 @@ mustInclude(
     "combatFx",
     "combatStyleFor",
     "combat-scene__arrow",
-    "combat-scene__bolt",
+    "SpellFx",
   ],
   "combat-scene",
 );
@@ -593,7 +593,7 @@ mustInclude(
   [
     "combat-scene__arena",
     "steps(4)",
-    "combat-scene__bolt",
+    "spell-fx",
     "#000080",
   ],
   "nes-combat-fx",
@@ -705,7 +705,7 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["spellPalette", "combat-scene__bolt--", "nosferatu"],
+  ["spellPalette", "SpellFx", "nosferatu"],
   "spell-projectile-palettes",
 );
 mustInclude(
@@ -1484,6 +1484,7 @@ for (const art of [
   "public/art/battler-atlas-player.png",
   "public/art/battler-atlas-enemy.png",
   "public/art/combat-ui.png",
+  "public/art/spell-fx.png",
   "public/art/nes-tileset.png",
   "public/art/nes-buildings.png",
   "public/art/nes-worldtiles.png",
@@ -1495,7 +1496,37 @@ for (const art of [
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 12);
+console.log("OK art-atlases", 13);
+mustInclude(
+  "scripts/build-portraits.py",
+  ["bank003", "ALM_SLOT", "CELICA_SLOT"],
+  "portraits-bank003-heroes",
+);
+mustInclude(
+  "scripts/build-spell-fx.py",
+  ["bank001", "fire", "thunder", "holy", "dark"],
+  "spell-fx-chr-build",
+);
+mustInclude(
+  "src/components/SpellFx.tsx",
+  ["spell-fx.png", "PALETTE_ROW", "FRAMES"],
+  "spell-fx-component",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["SpellFx", "combat-scene__spell-fx"],
+  "spell-fx-wired",
+);
+{
+  const buf = readFileSync(join(root, "public/art/spell-fx.png"));
+  const w = buf.readUInt32BE(16);
+  const h = buf.readUInt32BE(20);
+  if (w < 64 || h < 80) {
+    console.error(`FAIL spell-fx atlas: expected ≥64×80, got ${w}×${h}`);
+    process.exit(1);
+  }
+  console.log("OK spell-fx-atlas", { w, h });
+}
 mustInclude(
   "scripts/build-combat-ui.py",
   ["bank000", "HIT", "ATC", "DEF", "ROWS = 3"],

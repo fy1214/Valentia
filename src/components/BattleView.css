@@ -1022,9 +1022,33 @@
 .combat-scene__arena > .battler,
 .combat-scene__arena > .combat-scene__slash,
 .combat-scene__arena > .combat-scene__arrow,
-.combat-scene__arena > .combat-scene__bolt {
+.combat-scene__arena > .combat-scene__bolt,
+.combat-scene__arena > .combat-scene__spell-fx,
+.combat-scene__arena > .spell-fx {
   position: relative;
   z-index: 1;
+}
+
+.spell-fx {
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
+  margin-bottom: 3.5rem;
+  animation: spell-fx-fly 0.5s steps(4) both;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
+}
+
+@keyframes spell-fx-fly {
+  from {
+    background-position-x: 0;
+    transform: translateX(-28px) scale(0.7);
+    opacity: 0.35;
+  }
+  to {
+    background-position-x: calc(var(--spell-fx-size, 48px) * -4);
+    transform: translateX(36px) scale(1.15);
+    opacity: 1;
+  }
 }
 
 /* Indoor / night-ish skies for castle / shrine / warp */
@@ -1589,6 +1613,9 @@
   bottom: 4.5rem;
   transform: scale(1.75);
   transform-origin: center bottom;
+}
+.combat-scene .spell-fx {
+  margin-bottom: 4.25rem;
 }
 
 .combat-scene__hp {

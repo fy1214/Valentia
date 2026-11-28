@@ -61,6 +61,7 @@ import { DeployView } from "./DeployView";
 import { BattlerSprite } from "./BattlerSprite";
 import { CombatHudSide, LevelUpPanel } from "./CombatHud";
 import { Portrait } from "./Portrait";
+import { SpellFx } from "./SpellFx";
 import { UnitSprite } from "./UnitSprite";
 import "./BattleView.css";
 
@@ -1539,15 +1540,17 @@ export function BattleView({
               striking={combatFx.style === "melee"}
               size={96}
             />
-            <span
-              className={
-                combatFx.style === "bow"
-                  ? "combat-scene__arrow"
-                  : combatFx.style === "magic"
-                    ? `combat-scene__bolt combat-scene__bolt--${spellPalette(combatFx.spellId)}`
-                    : "combat-scene__slash"
-              }
-            />
+            {combatFx.style === "magic" ? (
+              <SpellFx
+                palette={spellPalette(combatFx.spellId)}
+                size={56}
+                className="combat-scene__spell-fx"
+              />
+            ) : combatFx.style === "bow" ? (
+              <span className="combat-scene__arrow" />
+            ) : (
+              <span className="combat-scene__slash" />
+            )}
             <BattlerSprite
               classId={combatFx.defClass}
               team={combatFx.defTeam}
