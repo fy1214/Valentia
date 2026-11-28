@@ -95,6 +95,8 @@ def main() -> None:
     fort = tile(sheet, 14, 11)
     # Dense tertiary landmark roof pip — hand-placed; full ROM overworld OAM still WEAK
     roof_pip = tile(sheet, 14, 9)
+    # Quaternary landmark flag/base pip — denser overworld OAM (full ROM still WEAK)
+    flag_pip = tile(sheet, 15, 9)
     for x, y, t in [
         (7, 21, village),   # Ram
         (20, 14, castle),   # Zofia
@@ -108,11 +110,14 @@ def main() -> None:
         if 0 <= x < W and 0 <= y < H:
             composed = t.copy()
             composed.paste(roof_pip, (0, 0), roof_pip)
+            # Quaternary SE flag/base pip
+            flag = flag_pip.crop((TW // 2, TW // 2, TW, TW))
+            composed.paste(flag, (TW // 2, TW // 2), flag)
             out.paste(composed, (x * TW, y * TW))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.save(OUT)
-    print(f"wrote {OUT} {out.size} tertiary-pip=True")
+    print(f"wrote {OUT} {out.size} tertiary-pip=True quaternary-flag-pip=True")
 
 
 if __name__ == "__main__":

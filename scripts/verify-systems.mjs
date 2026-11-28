@@ -2668,6 +2668,9 @@ mustInclude(
     "Dense tertiary landmark roof pip",
     "full ROM overworld OAM still WEAK",
     "roof_pip",
+    "flag_pip",
+    "Quaternary SE flag/base pip",
+    "quaternary-flag-pip=True",
   ],
   "world-map-tertiary-pip",
 );
