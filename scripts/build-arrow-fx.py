@@ -17,6 +17,8 @@ ARROW_QUAT_TILES = [(8, 7), (9, 7), (8, 8)]
 ARROW_QUIN_TILES = [(9, 8), (10, 8), (11, 8)]
 # Senary trail pips — denser flight OAM (full ROM arrow tables still WEAK)
 ARROW_SEN_TILES = [(12, 8), (13, 8), (14, 8)]
+# Septenary wake pips — denser flight OAM (full ROM arrow tables still WEAK)
+ARROW_SEPT_TILES = [(15, 8), (8, 9), (9, 9)]
 OUT_W, OUT_H = 32, 8
 GOLD = ((40, 28, 8), (180, 130, 40), (248, 208, 48))
 
@@ -70,14 +72,20 @@ def main() -> None:
     for i, (tx, ty) in enumerate(ARROW_SEN_TILES):
         sen = tile8(b3, tx, ty)
         strip.paste(sen, (min(i * 8, strip.size[0] - 8), 0), sen)
+    # Septenary wake pips (full ROM arrow tables still WEAK)
+    for i, (tx, ty) in enumerate(ARROW_SEPT_TILES):
+        sept = tile8(b3, tx, ty)
+        strip.paste(sept, (min(i * 8, strip.size[0] - 8), 0), sept)
     arrow = colorize(strip.resize((OUT_W, OUT_H), Image.NEAREST))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     arrow.save(OUT)
     print(
         f"wrote {OUT.name} size={OUT_W}x{OUT_H} tiles={ARROW_TILES} "
         f"tertiary-pip=True quaternary-shaft-pip=True "
-        f"quinary-mid-flight-pip=True senary-trail-pip=True pips={ARROW_PIP_TILES} "
-        f"quats={ARROW_QUAT_TILES} quins={ARROW_QUIN_TILES} sens={ARROW_SEN_TILES}"
+        f"quinary-mid-flight-pip=True senary-trail-pip=True "
+        f"septenary-wake-pip=True pips={ARROW_PIP_TILES} "
+        f"quats={ARROW_QUAT_TILES} quins={ARROW_QUIN_TILES} sens={ARROW_SEN_TILES} "
+        f"septs={ARROW_SEPT_TILES}"
     )
 
 

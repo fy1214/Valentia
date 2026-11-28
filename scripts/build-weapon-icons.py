@@ -64,6 +64,17 @@ ICON_SENS = [
     ("bank011", 12, 5),
     ("bank011", 13, 5),
 ]
+# Septenary SW mid pips (8×8) — denser item OAM (full ROM still WEAK)
+ICON_SEPTS = [
+    ("bank011", 9, 5),
+    ("bank011", 11, 5),
+    ("bank011", 14, 5),
+    ("bank011", 15, 5),
+    ("bank011", 9, 5),
+    ("bank011", 11, 5),
+    ("bank011", 14, 5),
+    ("bank011", 15, 5),
+]
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -128,6 +139,10 @@ def main() -> None:
         if sb not in banks:
             banks[sb] = Image.open(ART / f"{sb}.png").convert("RGBA")
         sen = tile8(banks[sb], sx, sy)
+        zb, zx, zy = ICON_SEPTS[col]
+        if zb not in banks:
+            banks[zb] = Image.open(ART / f"{zb}.png").convert("RGBA")
+        sept = tile8(banks[zb], zx, zy)
         composed = base.copy()
         composed.paste(pip, (0, 0), pip)
         # Quaternary tip pip at SE
@@ -136,13 +151,16 @@ def main() -> None:
         composed.paste(quin, (0, 0), quin)
         # Senary SE mid pip (full ROM item OAM still WEAK)
         composed.paste(sen, (8, 0), sen)
+        # Septenary SW mid pip (full ROM item OAM still WEAK)
+        composed.paste(sept, (0, 8), sept)
         atlas.paste(brighten(composed), (col * CELL, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons "
         f"COUNT={COUNT} tertiary-pip=True quaternary-tip-pip=True "
-        f"quinary-nw-tip-pip=True senary-se-mid-pip=True"
+        f"quinary-nw-tip-pip=True senary-se-mid-pip=True "
+        f"septenary-sw-mid-pip=True"
     )
 
 
