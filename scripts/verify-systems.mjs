@@ -2371,6 +2371,18 @@ mustInclude(
   "plains-dense-fringe",
 );
 mustInclude(
+  "scripts/build-battle-terrain.py",
+  [
+    "PLAINS_QUAT",
+    "FOREST_QUAT",
+    "WATER_QUAT",
+    "MOUNTAIN_QUAT",
+    "Quaternary plains tip pip at SE",
+    "quaternary-tip-pip=True",
+  ],
+  "battle-terrain-quaternary-tip",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".exp-toast",
