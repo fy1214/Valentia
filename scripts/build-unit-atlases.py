@@ -128,6 +128,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
         # Unvigesimal trailing-calf pip OAM under walk bob (full ROM tables still WEAK)
         calf = tile8(bank, mx * 2, my * 2)
         out.paste(calf, (12, max(0, 6 + bob)), calf)
+        # Duovigesimal leading-knee pip OAM under walk bob (full ROM tables still WEAK)
+        knee = tile8(bank, mx * 2 + 1, my * 2)
+        out.paste(knee, (8, max(0, 4 + bob)), knee)
     return out
 
 
@@ -225,6 +228,10 @@ def build_frame(
                 tasset_u = tile8(bank, mx * 2 + 1, my * 2)
                 tasset_u_dim = colorize(tasset_u, (0, 0, 4))
                 shadowed.paste(tasset_u_dim, (0, 6), tasset_u_dim)
+                # Duovigesimal wait-greave pip OAM (full ROM wait OAM still WEAK)
+                greave_d = tile8(bank, mx * 2, my * 2 + 1)
+                greave_d_dim = colorize(greave_d, (0, 0, 2))
+                shadowed.paste(greave_d_dim, (14, 10), greave_d_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
@@ -269,6 +276,7 @@ def main() -> None:
         "novemdecary-instep-pauldron-pip=True",
         "vigesimal-spur-gorget-pip=True",
         "unvigesimal-calf-tasset-pip=True",
+        "duovigesimal-knee-greave-pip=True",
     )
 
 

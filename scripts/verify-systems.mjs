@@ -1246,6 +1246,9 @@ mustInclude(
     "unvigesimal-calf-tasset-pip=True",
     "Unvigesimal trailing-calf pip OAM under walk bob",
     "Unvigesimal wait-tasset pip OAM",
+    "duovigesimal-knee-greave-pip=True",
+    "Duovigesimal leading-knee pip OAM under walk bob",
+    "Duovigesimal wait-greave pip OAM",
   ],
   "unit-atlas-wait-shadow",
 );
