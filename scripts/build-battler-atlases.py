@@ -285,6 +285,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Septendecary secondary pip OAM on flap (full ROM tables still WEAK)
             sec = tile8(bank, 15, wing_row)
             canvas.paste(sec, (14, max(0, 2 + oy)), sec)
+            # Octodecary tertiary pip OAM on flap (full ROM tables still WEAK)
+            ter = tile8(bank, 14, wing_row + 1)
+            canvas.paste(ter, (4, max(0, 6 + oy)), ter)
     return canvas
 
 
@@ -837,6 +840,9 @@ def assemble_hurt_flash(
     # Septendecary slash pip OAM on hurt (full ROM tables still WEAK)
     slash = tile8(flash_bank, 1, 20)
     canvas.paste(slash, (12, 10), slash)
+    # Octodecary gash pip OAM on hurt (full ROM tables still WEAK)
+    gash = tile8(flash_bank, 0, 20)
+    canvas.paste(gash, (2, 12), gash)
     return canvas
 
 
@@ -1023,6 +1029,7 @@ def main() -> None:
         "quindecary-alula-nick-pip=True",
         "sexdecary-primary-cut-pip=True",
         "septendecary-secondary-slash-pip=True",
+        "octodecary-tertiary-gash-pip=True",
         "cell",
         CELL,
         "bank000",
