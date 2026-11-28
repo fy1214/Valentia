@@ -1820,6 +1820,16 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "constantVolume",
+    "$4000 bit 4",
+    "Constant volume — no envelope decay",
+    "volNibble",
+  ],
+  "nes-2a03-pulse-constant-volume",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "NES_FRAME_SEQUENCER_HZ",
     "frameSequencerClocks",
     "resetFrameSequencer",
