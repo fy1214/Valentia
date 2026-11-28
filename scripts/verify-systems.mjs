@@ -1211,6 +1211,16 @@ mustInclude(
   "unit-atlas-dense-walk-oam",
 );
 mustInclude(
+  "scripts/build-unit-atlases.py",
+  [
+    "wait_shadow",
+    "wait-shadow=True",
+    "Dense wait OAM: dim ground shadow",
+    "full ROM wait OAM WEAK",
+  ],
+  "unit-atlas-wait-shadow",
+);
+mustInclude(
   "src/data/sprites.ts",
   ["ATLAS_FRAMES = 3"],
   "atlas-frames-three",

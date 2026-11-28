@@ -36,10 +36,11 @@ def colorize(sprite: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
     mid = tuple((c + dark[i]) // 2 for i, c in enumerate(rgb))
     hi = tuple(min(255, int(c * 1.45 + 35)) for c in rgb)
     px = sprite.load()
-    out = Image.new("RGBA", sprite.size)
+    w, h = sprite.size
+    out = Image.new("RGBA", (w, h))
     op = out.load()
-    for y in range(CELL):
-        for x in range(CELL):
+    for y in range(h):
+        for x in range(w):
             r, g, b, a = px[x, y]
             if a == 0:
                 op[x, y] = (0, 0, 0, 0)
@@ -81,6 +82,7 @@ def build_frame(
     rgb: tuple[int, int, int],
     *,
     walk_bob: int = 0,
+    wait_shadow: bool = False,
 ) -> Image.Image:
     row = Image.new("RGBA", (COUNT * CELL, CELL), (0, 0, 0, 0))
     i = 0
@@ -90,7 +92,15 @@ def build_frame(
                 spr = dense_walk_meta(bank, mx, my, walk_bob)
             else:
                 spr = meta16(bank, mx, my)
-            row.paste(colorize(spr, rgb), (i * CELL, 0))
+            colored = colorize(spr, rgb)
+            if wait_shadow:
+                # Dense wait OAM: dim ground shadow under grayed unit
+                shadow = tile8(bank, mx * 2, my * 2 + 1)
+                shadowed = colored.copy()
+                dim = colorize(shadow, (96, 96, 104))
+                shadowed.paste(dim, (4, 12), dim)
+                colored = shadowed
+            row.paste(colored, (i * CELL, 0))
             i += 1
     return row
 
@@ -102,8 +112,8 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
     atlas.paste(build_frame(bank_a, rgb), (0, 0))
     # Walk row: bank013 + dense foot-bob OAM (1px bob)
     atlas.paste(build_frame(bank_b, rgb, walk_bob=1), (0, CELL))
-    # Waited: same idle metas, Gaiden gray palette (not CSS filter)
-    atlas.paste(build_frame(bank_a, WAITED_RGB), (0, CELL * 2))
+    # Waited: Gaiden gray palette + dense dim shadow pip (full ROM wait OAM WEAK)
+    atlas.paste(build_frame(bank_a, WAITED_RGB, walk_bob=0, wait_shadow=True), (0, CELL * 2))
     return atlas
 
 
@@ -119,6 +129,7 @@ def main() -> None:
         BANK_A.name,
         "+",
         BANK_B.name if BANK_B.exists() else "bank012",
+        "wait-shadow=True",
     )
 
 
