@@ -1235,6 +1235,7 @@ mustInclude(
     "denary-heel-cuisse-pip=True",
     "undenary-knee-greave-pip=True",
     "duodenary-knee-sabaton-pip=True",
+    "tridecary-heel-tasset-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
