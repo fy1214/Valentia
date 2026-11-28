@@ -2432,6 +2432,9 @@ mustInclude(
     "ARROW_QUIN_TILES",
     "Quinary mid-flight pips",
     "quinary-mid-flight-pip=True",
+    "ARROW_SEN_TILES",
+    "Senary trail pips",
+    "senary-trail-pip=True",
   ],
   "arrow-fx-tertiary-pip",
 );
