@@ -2278,6 +2278,15 @@ mustInclude(
   "noise-envelope-length",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "$400C bit 5",
+    "Noise envelope loop under $400C",
+    "sustained dungeon rumble bed",
+  ],
+  "nes-2a03-noise-length-halt",
+);
+mustInclude(
   "scripts/build-world-landmarks.py",
   ["dense-overlay=True", "neighbor row below"],
   "world-landmarks-dense",
