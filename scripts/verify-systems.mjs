@@ -1783,6 +1783,16 @@ mustInclude(
   "nes-2a03-pulse-envelope-sweep",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "NES_LENGTH_COUNTER",
+    "nesLengthSeconds",
+    "lengthIndex",
+    "/ 120",
+  ],
+  "nes-2a03-length-counter",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",

@@ -138,11 +138,29 @@ type PulseOpts = {
   envelope?: "decay" | "sustain";
   /** Hardware-style pitch sweep in semitones over the note (negative = down). */
   sweepSemis?: number;
+  /** Index into NES_LENGTH_COUNTER (0–31); hard-cuts the note when length expires. */
+  lengthIndex?: number;
 };
+
+/**
+ * NES APU length-counter load values (NTSC). Clocked ~120 Hz in mode 0;
+ * channel silences when the counter reaches 0 (unless halt/loop set).
+ */
+export const NES_LENGTH_COUNTER = [
+  10, 254, 20, 2, 40, 4, 80, 6, 160, 8, 60, 10, 14, 12, 26, 14, 12, 16, 24, 18,
+  48, 20, 96, 22, 192, 24, 72, 26, 16, 28, 32, 30,
+] as const;
+
+/** Convert a length-counter table index to seconds (NTSC ~120 Hz clock). */
+export function nesLengthSeconds(index: number): number {
+  const i = Math.max(0, Math.min(31, index | 0));
+  return NES_LENGTH_COUNTER[i]! / 120;
+}
 
 /**
  * 2A03 pulse: duty PeriodicWave + stepped volume envelope (+ optional sweep).
  * Envelope approximates the APU decay unit (not a linear ADSR).
+ * Optional lengthIndex hard-cuts like the hardware length counter.
  */
 function pulse(
   freq: number,
@@ -158,27 +176,31 @@ function pulse(
   const g = ac.createGain();
   osc.setPeriodicWave(periodicDuty(ac, duty));
   osc.frequency.setValueAtTime(freq, t0);
+  // Length counter may truncate the sounding window before `dur` elapses.
+  const lenCut =
+    opts.lengthIndex != null ? nesLengthSeconds(opts.lengthIndex) : dur;
+  const gate = Math.max(0.02, Math.min(dur, lenCut));
   const sweep = opts.sweepSemis ?? 0;
   if (sweep !== 0) {
     const target = freq * Math.pow(2, sweep / 12);
     osc.frequency.exponentialRampToValueAtTime(
       Math.max(1, target),
-      t0 + Math.max(0.02, dur * 0.6),
+      t0 + Math.max(0.02, gate * 0.6),
     );
   }
   const env = opts.envelope ?? "decay";
   if (env === "sustain") {
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(gain, t0 + 0.006);
-    g.gain.setValueAtTime(gain, t0 + Math.max(0.01, dur - 0.02));
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    g.gain.setValueAtTime(gain, t0 + Math.max(0.01, gate - 0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + gate);
   } else {
     // 8 stepped decay levels ≈ NES volume register countdown
     const steps = 8;
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(gain, t0 + 0.004);
     for (let i = 1; i <= steps; i++) {
-      const t = t0 + (dur * i) / steps;
+      const t = t0 + (gate * i) / steps;
       const level = Math.max(0.0001, gain * (1 - i / steps));
       g.gain.setValueAtTime(level, t);
     }
@@ -186,7 +208,7 @@ function pulse(
   osc.connect(g);
   g.connect(ac.destination);
   osc.start(t0);
-  osc.stop(t0 + dur + 0.03);
+  osc.stop(t0 + gate + 0.03);
 }
 
 /** NES 2A03 noise channel — 15-bit long / 7-bit short LFSR (bit0 ⊕ bit1 feedback). */
@@ -455,12 +477,18 @@ function tickBgm() {
             : ([0.125, 0.25, 0.125, 0.25] as const)[bgmStep % 4]!;
   if (freq > 0) {
     // Battle lead: short down-sweep + decay; map/title: decay; ending: sustain
+    // lengthIndex picks NES length-counter table entries for note cutoffs
+    const leadLen = bgmKind === "battle" ? 4 : bgmKind === "map" ? 8 : 16;
     const leadOpts: PulseOpts =
       bgmKind === "battle"
-        ? { envelope: "decay", sweepSemis: bgmStep % 8 === 0 ? -2 : 0 }
+        ? {
+            envelope: "decay",
+            sweepSemis: bgmStep % 8 === 0 ? -2 : 0,
+            lengthIndex: leadLen,
+          }
         : bgmKind === "ending"
-          ? { envelope: "sustain" }
-          : { envelope: "decay" };
+          ? { envelope: "sustain", lengthIndex: 24 }
+          : { envelope: "decay", lengthIndex: leadLen };
     pulse(freq, dur, gain, leadDuty, leadOpts);
   }
   // Second pulse channel — harmony uses the complementary duty.
@@ -469,6 +497,7 @@ function tickBgm() {
   if (bgmStep % 2 === 0 && harmFreq > 0) {
     pulse(harmFreq, dur * 0.85, gain * 0.45, harmDuty, {
       envelope: "decay",
+      lengthIndex: 6,
     });
   }
   if (bgmStep % 2 === 0 && bassFreq > 0) {
