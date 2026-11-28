@@ -1868,6 +1868,17 @@ mustInclude(
   ],
   "nes-2a03-envelope-decay-step",
 );
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesLengthClockStep",
+    "NES_LENGTH_COUNTER[i]!",
+    "lengthHalt",
+    "remaining | 0",
+  ],
+  "nes-2a03-length-clock-step",
+);
+
 
 mustInclude(
   "src/engine/sfx.ts",

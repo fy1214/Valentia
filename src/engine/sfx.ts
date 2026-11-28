@@ -509,6 +509,31 @@ export function nesEnvelopeDecayStep(
  * Hardware loads NES_LENGTH_COUNTER[index] on the write (and sets envelope
  * start on pulse/noise). Still WEAK vs authentic NSF phrase tables.
  */
+
+/**
+ * One length-counter clock (2A03 half-frame). Loads from NES_LENGTH_COUNTER
+ * when `load` is set (after a $4003/$4007/$400B/$400F write); otherwise
+ * decrements by 1 unless lengthHalt is set. Returns remaining count (0 = mute).
+ * Still WEAK vs authentic NSF — no per-channel CPU-side length RAM.
+ */
+export function nesLengthClockStep(
+  remaining: number,
+  opts: {
+    load?: boolean;
+    lengthIndex?: number;
+    lengthHalt?: boolean;
+  } = {},
+): number {
+  if (opts.load && opts.lengthIndex != null) {
+    const i = Math.max(0, Math.min(31, opts.lengthIndex | 0));
+    return NES_LENGTH_COUNTER[i]!;
+  }
+  if (opts.lengthHalt) {
+    return Math.max(0, remaining | 0);
+  }
+  return Math.max(0, (remaining | 0) - 1);
+}
+
 export function nesLengthIndexFromReg(reg: number): number {
   return (reg >> 3) & 0x1f;
 }
