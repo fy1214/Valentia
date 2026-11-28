@@ -2243,6 +2243,9 @@ mustInclude(
     "FRAME_PIP",
     "tertiary-pip=True",
     "Dense tertiary spell core pip",
+    "FRAME_QUAT",
+    "Quaternary tip pip at SE",
+    "quaternary-tip-pip=True",
   ],
   "spell-fx-tertiary-pip",
 );

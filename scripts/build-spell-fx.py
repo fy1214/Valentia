@@ -43,6 +43,15 @@ FRAME_PIP = [
     ("bank008", 7, 5),
     ("bank008", 0, 5),
 ]
+# Quaternary tip pip (8×8) — denser spell OAM (full ROM tables still WEAK)
+FRAME_QUAT = [
+    ("bank001", 6, 13),
+    ("bank001", 7, 13),
+    ("bank008", 6, 2),
+    ("bank008", 7, 2),
+    ("bank008", 1, 5),
+    ("bank008", 2, 5),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -67,6 +76,10 @@ def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
                 (dx * 8, dy * 8),
             )
     return out
+
+
+def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
+    return im.crop((tx * 8, ty * 8, tx * 8 + 8, ty * 8 + 8))
 
 
 def colorize(
@@ -111,10 +124,17 @@ def main() -> None:
         if pb not in banks:
             banks[pb] = Image.open(ART / f"{pb}.png").convert("RGBA")
         pip = meta16(banks[pb], px, py)
+        qb, qx, qy = FRAME_QUAT[i]
+        if qb not in banks:
+            banks[qb] = Image.open(ART / f"{qb}.png").convert("RGBA")
+        # FRAME_QUAT coords are 8×8 tile indices within the bank sheet
+        quat = tile8(banks[qb], qx, qy)
         composed = base.copy()
         composed.paste(overlay, (0, 0), overlay)
         # Dense tertiary spell core pip
         composed.paste(pip, (0, 0), pip)
+        # Quaternary tip pip at SE
+        composed.paste(quat, (8, 8), quat)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -127,7 +147,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
         f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
-        "tertiary-pip=True bank008=impact"
+        "tertiary-pip=True quaternary-tip-pip=True bank008=impact"
     )
 
 
