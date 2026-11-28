@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CHARACTERS } from "../data/characters";
-import { CLASSES, TILE_AVOID, TILE_DEF_BONUS, type TileKind } from "../data/classes";
+import { CLASSES, TILE_AVOID, TILE_DEF_BONUS } from "../data/classes";
 import type {
   BattleLogEntry,
   BattleUnit,
   ChapterDef,
   Phase,
   RosterUnitState,
+  TileKind,
   UiMode,
 } from "../data/types";
 import {

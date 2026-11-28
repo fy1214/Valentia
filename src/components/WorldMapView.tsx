@@ -546,7 +546,7 @@ export function WorldMapView({
                           name={c.name}
                           classId={st.classId}
                           team="player"
-                          hp={st.hp}
+                          hp={st.maxHp}
                           maxHp={st.maxHp}
                         />
                         <Portrait
