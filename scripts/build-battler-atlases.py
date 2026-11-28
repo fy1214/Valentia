@@ -273,6 +273,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Tridecary tip-feather pip OAM on flap (full ROM tables still WEAK)
             tipf = tile8(bank, 15, wing_row)
             canvas.paste(tipf, (10, max(0, 6 + oy)), tipf)
+            # Tetradecary coverts pip OAM on flap (full ROM tables still WEAK)
+            cov = tile8(bank, 14, wing_row + 1)
+            canvas.paste(cov, (2, max(0, 8 + oy)), cov)
     return canvas
 
 
@@ -813,6 +816,9 @@ def assemble_hurt_flash(
     # Tridecary welt pip OAM on hurt (full ROM tables still WEAK)
     welt = tile8(flash_bank, 3, 19)
     canvas.paste(welt, (10, 2), welt)
+    # Tetradecary scrape pip OAM on hurt (full ROM tables still WEAK)
+    scrape = tile8(flash_bank, 0, 19)
+    canvas.paste(scrape, (8, 8), scrape)
     return canvas
 
 
@@ -995,6 +1001,7 @@ def main() -> None:
         "undenary-vane-bruise-pip=True",
         "duodenary-spar-gash-pip=True",
         "tridecary-feather-welt-pip=True",
+        "tetradecary-covert-scrape-pip=True",
         "cell",
         CELL,
         "bank000",
