@@ -1943,6 +1943,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesPulseChannelMute",
+    "nesPulseUltrasonicMute",
+    "nesLengthChannelMute",
+  ],
+  "nes-2a03-pulse-channel-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepChannelMute",
     "nesSweepStep",
     "null",

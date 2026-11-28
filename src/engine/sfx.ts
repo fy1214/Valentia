@@ -736,6 +736,17 @@ export function nesLengthChannelMute(remaining: number): boolean {
   return (remaining | 0) <= 0;
 }
 
+/**
+ * Pulse channel mute gate: silenced when ultrasonic (timer &lt; 8) or the length
+ * counter has expired. Still WEAK vs authentic NSF — no CPU-side channel RAM.
+ */
+export function nesPulseChannelMute(
+  timer: number,
+  lengthRemaining: number,
+): boolean {
+  return nesPulseUltrasonicMute(timer) || nesLengthChannelMute(lengthRemaining);
+}
+
 export function nesLengthIndexFromReg(reg: number): number {
   return (reg >> 3) & 0x1f;
 }
