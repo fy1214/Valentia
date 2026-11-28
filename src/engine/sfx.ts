@@ -117,6 +117,11 @@ export function triangleLinearSeconds(
  * Hardware triangle is gated by BOTH the linear counter and the length counter
  * (whichever expires first silences the channel). Length uses the shared
  * NES_LENGTH_COUNTER table clocked on frame-sequencer half-frames.
+ *
+ * $400B write sets the linear-counter reload flag so the next quarter-frame
+ * copies $4008 bits 0–6 into the counter (then clears the flag). Passing
+ * linearReloadFlag false skips that reload (stale counter path). Still WEAK
+ * vs authentic NSF pitch/linear tables.
  */
 export function triangleGateSeconds(
   dur: number,
@@ -124,8 +129,13 @@ export function triangleGateSeconds(
   lengthIndex?: number,
   /** $4008 bit 7 linear control / halt */
   linearControl = false,
+  /** $400B write — linear counter reload flag (default true = fresh note) */
+  linearReloadFlag = true,
 ): number {
-  const lin = triangleLinearSeconds(linearReload, linearControl);
+  // Without the $400B reload flag the linear counter is not refreshed —
+  // treat as immediately expired (silent) unless control/halt holds it.
+  const effectiveReload = linearReloadFlag ? linearReload : 0;
+  const lin = triangleLinearSeconds(effectiveReload, linearControl);
   const len =
     lengthIndex != null ? nesLengthSeconds(lengthIndex) : Number.POSITIVE_INFINITY;
   const gate = Math.min(dur, lin, len);
@@ -141,6 +151,8 @@ function triangleVibrato(
   lengthIndex = 16,
   /** $4008 bit 7 — hold linear counter (sustained bass pads) */
   linearControl = false,
+  /** $400B write — linear counter reload flag (default true) */
+  linearReloadFlag = true,
 ) {
   const ac = audio();
   if (!ac || freq <= 0) return;
@@ -153,7 +165,14 @@ function triangleVibrato(
   const g = ac.createGain();
   osc.type = "triangle";
   // Linear + length counters jointly gate sounding time (2A03 triangle).
-  const gate = triangleGateSeconds(dur, linearReload, lengthIndex, linearControl);
+  // $400B reload flag refreshes the linear counter from $4008 bits 0–6.
+  const gate = triangleGateSeconds(
+    dur,
+    linearReload,
+    lengthIndex,
+    linearControl,
+    linearReloadFlag,
+  );
   const depth = freq * (Math.pow(2, vibratoCents / 1200) - 1);
   const vibHz = 5.5;
   const step = 0.02;

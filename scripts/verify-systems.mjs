@@ -1913,6 +1913,9 @@ mustInclude(
     "lengthIndex",
     "Linear + length counters jointly gate",
     "Title/map pads hold $4008 bit 7",
+    "$400B write sets the linear-counter reload flag",
+    "linearReloadFlag",
+    "$400B reload flag refreshes the linear counter",
   ],
   "nes-2a03-triangle-length-gate",
 );
