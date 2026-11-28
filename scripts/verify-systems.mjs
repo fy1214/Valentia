@@ -2613,6 +2613,7 @@ mustInclude(
     "Denary scrape pip OAM on hurt",
     "denary-pinion-scrape-pip=True",
     "undenary-vane-bruise-pip=True",
+    "duodenary-spar-gash-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );

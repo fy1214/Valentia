@@ -267,6 +267,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Undenary vane pip OAM on flap (full ROM tables still WEAK)
             vane = tile8(bank, 15, wing_row + 1)
             canvas.paste(vane, (8, max(0, 2 + oy)), vane)
+            # Duodenary spar pip OAM on flap (full ROM tables still WEAK)
+            spar = tile8(bank, 14, wing_row)
+            canvas.paste(spar, (4, max(0, 4 + oy)), spar)
     return canvas
 
 
@@ -801,6 +804,9 @@ def assemble_hurt_flash(
     # Undenary bruise pip OAM on hurt (full ROM tables still WEAK)
     bruise = tile8(flash_bank, 1, 19)
     canvas.paste(bruise, (0, 4), bruise)
+    # Duodenary gash pip OAM on hurt (full ROM tables still WEAK)
+    gash = tile8(flash_bank, 2, 19)
+    canvas.paste(gash, (4, 12), gash)
     return canvas
 
 
@@ -981,6 +987,7 @@ def main() -> None:
         "nonary-keel-welt-pip=True",
         "denary-pinion-scrape-pip=True",
         "undenary-vane-bruise-pip=True",
+        "duodenary-spar-gash-pip=True",
         "cell",
         CELL,
         "bank000",
