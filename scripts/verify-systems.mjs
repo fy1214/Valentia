@@ -2460,6 +2460,9 @@ mustInclude(
     "Octonary string-nock pip OAM on draw",
     "Octonary strap pip OAM under carry",
     "Octonary bruise pip OAM on hurt",
+    "Nonary keel pip OAM on flap",
+    "Nonary welt pip OAM on hurt",
+    "nonary-keel-welt-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
