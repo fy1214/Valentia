@@ -476,6 +476,10 @@ mustInclude(
     'recruitId: "palla"',
     "celica-duma-tower-1",
     'recruitId: "est"',
+    "alm-desaix",
+    'recruitId: "mathilda"',
+    "alm-nuibaba",
+    'recruitId: "tatiana"',
   ],
   "talk-recruit-gaiden",
 );

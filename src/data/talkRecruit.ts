@@ -85,7 +85,21 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "est",
     },
   ],
+  "alm-desaix": [
+    {
+      enemyId: "mathilda",
+      speakers: ["alm", "clive"],
+      lines: ["玛希尔达：「克莱夫……？谢谢你们来救我。」"],
+      recruitId: "mathilda",
+    },
+  ],
   "alm-nuibaba": [
+    {
+      enemyId: "tatiana",
+      speakers: ["alm"],
+      lines: ["塔齐亚娜：「谢谢……奴伊芭芭控制不了我了。」"],
+      recruitId: "tatiana",
+    },
     {
       enemyId: "delthea",
       speakers: ["luthier", "alm"],

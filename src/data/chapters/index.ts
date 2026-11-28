@@ -370,6 +370,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
       ]),
       unitFromCharacter("clive", "player", 6, 8),
       unitFromCharacter("forsyth", "player", 7, 8),
+      // Mathilda imprisoned by Desaix — Talk (Clive/Alm) to recruit (Gaiden).
+      unitFromCharacter("mathilda", "enemy", 8, 1),
       ...foes([
         ["e1", "德塞亲兵", "knight", 7, 2],
         ["e2", "德塞亲兵", "soldier", 6, 3],
@@ -570,7 +572,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("tatiana", "player", 6, 7),
+      // Tatiana captive — Talk (Alm) before Zeke will join for her.
+      unitFromCharacter("tatiana", "enemy", 6, 1),
       unitFromCharacter("delthea", "enemy", 10, 3),
       unitFromCharacter("zeke", "enemy", 0, 7),
       ...foes([
@@ -598,7 +601,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 7],
         [5, 7],
       ]),
-      unitFromCharacter("mathilda", "player", 6, 8),
       ...foes([
         ["e1", "禁卫", "gold_knight", 7, 2],
         ["e2", "禁卫", "sniper", 9, 3],
