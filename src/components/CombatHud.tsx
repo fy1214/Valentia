@@ -79,6 +79,16 @@ interface LevelUpPanelProps {
   onDismiss: () => void;
 }
 
+/** Brief EXP gain pop during combat (bank000 EXP label + digits). */
+export function ExpGainToast({ amount }: { amount: number }) {
+  return (
+    <div className="exp-toast" role="status" aria-live="polite">
+      <NesLabel kind="exp" scale={2} />
+      <NesDigits value={amount} scale={2} pad={3} />
+    </div>
+  );
+}
+
 /** NES Gaiden level-up flash — EXP label, caret gains, bank000 digits. */
 export function LevelUpPanel({ name, level, gains, onDismiss }: LevelUpPanelProps) {
   const rows = GAIN_ORDER.filter((k) => (gains[k] ?? 0) > 0);

@@ -1623,13 +1623,14 @@ for (const art of [
   "public/art/world-landmarks.png",
   "public/art/world-map.png",
   "public/art/map-cursor.png",
+  "public/art/arrow-fx.png",
 ]) {
   if (!existsSync(join(root, art))) {
     console.error("FAIL missing art", art);
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 17);
+console.log("OK art-atlases", 18);
 mustInclude(
   "scripts/build-slash-fx.py",
   ["bank002", "MELEE", "BOW", "SPARK", "bank007", "ROWS = 3", "FRAMES = 4"],
@@ -1723,6 +1724,44 @@ mustInclude(
   "scripts/build-portraits.py",
   ["bank010", "ALM_SLOT", "CELICA_SLOT", "SABER_SLOT"],
   "portraits-bank010-heroes",
+);
+mustInclude(
+  "scripts/build-portraits.py",
+  ["assemble_face", "ALM_BANK003", "CELICA_BANK003", "bank003", "HERO_FACE_WH"],
+  "portraits-bank003-heroes",
+);
+mustInclude(
+  "scripts/build-arrow-fx.py",
+  ["bank003", "ARROW_TILES", "arrow-fx.png"],
+  "arrow-fx-bank003-build",
+);
+mustInclude(
+  "src/components/CombatHud.tsx",
+  ["ExpGainToast", "NesLabel", "NesDigits", 'kind="exp"'],
+  "exp-gain-toast-component",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["expToast", "ExpGainToast", "combat-scene__arrow", "1100"],
+  "combat-arrow-exp-toast",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ['url("/art/arrow-fx.png")', "exp-toast", "exp-toast-pop"],
+  "combat-arrow-exp-toast-css",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "BANK03",
+    "BANK05",
+    '"cavalier": ("bank003"',
+    '"paladin": ("bank003"',
+    '"gold_knight": ("bank003"',
+    '"revenant": ("bank005"',
+    '"bonewalker": ("bank005"',
+  ],
+  "battler-bank003-005-strikes",
 );
 mustInclude(
   "src/data/portraits.ts",

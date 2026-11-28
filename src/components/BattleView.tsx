@@ -60,7 +60,12 @@ import { gainExp, rosterFromCharacter, type StatGainKey } from "../engine/growth
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { DeployView } from "./DeployView";
 import { BattlerSprite } from "./BattlerSprite";
-import { CombatHudSide, ForecastStrip, LevelUpPanel } from "./CombatHud";
+import {
+  CombatHudSide,
+  ExpGainToast,
+  ForecastStrip,
+  LevelUpPanel,
+} from "./CombatHud";
 import { NesDigits } from "./NesHudGlyphs";
 import { SlashFx } from "./SlashFx";
 import { Portrait } from "./Portrait";
@@ -166,6 +171,8 @@ export function BattleView({
     level: number;
     gains: Partial<Record<StatGainKey, number>>;
   } | null>(null);
+  const [expToast, setExpToast] = useState<number | null>(null);
+  const expToastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [phase, setPhase] = useState<Phase>("player");
   const [mode, setMode] = useState<UiMode>({ kind: "idle" });
   const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
@@ -239,6 +246,14 @@ export function BattleView({
       });
       setRosterDelta((d) => ({ ...d, [cid]: state }));
       logFn(`${atk.name} 获得经验 ${amount}${leveled ? ` · 升至 Lv.${state.level}` : ""}`);
+      if (!leveled && amount > 0) {
+        if (expToastTimer.current) window.clearTimeout(expToastTimer.current);
+        setExpToast(amount);
+        expToastTimer.current = window.setTimeout(() => {
+          setExpToast(null);
+          expToastTimer.current = null;
+        }, 1100);
+      }
       if (leveled && gains) {
         playSfx("levelup");
         setLevelFlash({ name: atk.name, level: state.level, gains });
@@ -1738,12 +1753,17 @@ export function BattleView({
                 className="combat-scene__spell-fx"
               />
             ) : (
-              <SlashFx
-                key={`slash-${combatFx.swing ?? 1}`}
-                kind={combatFx.style === "bow" ? "bow" : "melee"}
-                size={56}
-                className="combat-scene__slash-fx"
-              />
+              <>
+                <SlashFx
+                  key={`slash-${combatFx.swing ?? 1}`}
+                  kind={combatFx.style === "bow" ? "bow" : "melee"}
+                  size={56}
+                  className="combat-scene__slash-fx"
+                />
+                {combatFx.style === "bow" ? (
+                  <span className="combat-scene__arrow" aria-hidden />
+                ) : null}
+              </>
             )}
             {combatFx.triangle && combatFx.popup && !combatFx.popup.miss ? (
               <>
@@ -1899,6 +1919,10 @@ export function BattleView({
           </span>
         </div>
       )}
+
+      {expToast != null && !levelFlash && !talk ? (
+        <ExpGainToast amount={expToast} />
+      ) : null}
 
       {levelFlash && !talk && (
         <LevelUpPanel
