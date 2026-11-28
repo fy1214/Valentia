@@ -2165,6 +2165,8 @@ mustInclude(
     "assemble_hurt_flash",
     "Dense OAM hurt: slash spark",
     "bank002 slash/flash OAM pips",
+    "Quaternary impact dust",
+    "Quaternary foot-dust OAM under swing",
   ],
   "dense-oam-hurt-flash",
 );

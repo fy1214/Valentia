@@ -437,6 +437,9 @@ def assemble_infantry_frame(
         # Slash trail spark on strike frames
         spark = tile8(bank, 14, 3)
         canvas.paste(spark, (min(8, blade_x + 4), blade_y), spark)
+        # Quaternary foot-dust OAM under swing (full ROM tables still WEAK)
+        dust = tile8(bank, 15, 4)
+        canvas.paste(dust, (0, 12), dust)
     return canvas
 
 
@@ -585,6 +588,9 @@ def assemble_hurt_flash(
     canvas.paste(pip, (0, 8), pip)
     ring = tile8(flash_bank, 2, 20)
     canvas.paste(ring, (6, 10), ring)
+    # Quaternary impact dust — denser hurt OAM (full ROM tables still WEAK)
+    dust = tile8(flash_bank, 1, 18)
+    canvas.paste(dust, (1, 12), dust)
     return canvas
 
 
