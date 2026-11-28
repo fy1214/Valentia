@@ -1813,6 +1813,18 @@ mustInclude(
   "nes-2a03-triangle-linear-counter",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesSweepStep",
+    "nesPulseTimerFromHz",
+    "nesPulseHzFromTimer",
+    "NesSweep",
+    "NES_CPU_NTSC_HZ",
+    "0x7ff",
+  ],
+  "nes-2a03-hardware-sweep",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",
