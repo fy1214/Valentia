@@ -2002,6 +2002,19 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesSweepWrite4001",
+    "$4001 / $4005 sweep-unit",
+    "enabled: (v & 0x80) !== 0",
+    "period: (v >> 4) & 0x07",
+    "negate: (v & 0x08) !== 0",
+    "shift: v & 0x07",
+  ],
+  "nes-2a03-sweep-control-register",
+);
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesApuStatusWrite",
     "nesApuChannelEnabled",
     "$4015 APU status",

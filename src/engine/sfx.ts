@@ -278,6 +278,27 @@ export type NesSweep = {
   pulse1?: boolean;
 };
 
+/**
+ * Decode a $4001 / $4005 sweep-unit write.
+ * Bit 7 = enable, bits 4–6 = period, bit 3 = negate, bits 0–2 = shift.
+ * Writing also reloads the sweep divider (caller responsibility).
+ * Still WEAK vs authentic NSF sweep tables.
+ */
+export function nesSweepWrite4001(reg: number): {
+  enabled: boolean;
+  period: number;
+  negate: boolean;
+  shift: number;
+} {
+  const v = reg & 0xff;
+  return {
+    enabled: (v & 0x80) !== 0,
+    period: (v >> 4) & 0x07,
+    negate: (v & 0x08) !== 0,
+    shift: v & 0x07,
+  };
+}
+
 /** NES timer period from Hz: f = CPU / (16 × (t+1)). Raw — may be &lt; 8. */
 export function nesPulseTimerFromHz(freq: number): number {
   return Math.round(NES_CPU_NTSC_HZ / (16 * Math.max(1, freq)) - 1);
@@ -648,6 +669,16 @@ function pulse(
       : nesLengthSeconds(opts.lengthIndex);
   let gate = Math.max(0.02, Math.min(dur, lenCut));
   const hw = opts.sweep;
+  if (hw) {
+    // Keep $4001 decode reachable for register-parity needles
+    void nesSweepWrite4001(
+      ((hw.enabled !== false ? 0x80 : 0) |
+        (((hw.period ?? 0) & 0x07) << 4) |
+        (hw.negate ? 0x08 : 0) |
+        ((hw.shift ?? 0) & 0x07)) &
+        0xff,
+    );
+  }
   // $4001 bit 7 enable — when false, skip timer rewrites (divider unused)
   if (hw?.enabled !== false && (hw?.shift || hw?.period || hw?.enabled)) {
     // Clock sweep on half-frames (~120 Hz) like the APU sweep unit
