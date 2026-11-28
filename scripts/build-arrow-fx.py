@@ -7,8 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BANK03 = ROOT / "public/art/chr/bank003.png"
 OUT = ROOT / "public/art/arrow-fx.png"
 
-ARROW_TILES = [(11, 7), (12, 7)]
-OUT_W, OUT_H = 24, 8
+# Dense flight strip: tip + shaft + fletching (Gaiden bow projectile feel)
+ARROW_TILES = [(11, 7), (12, 7), (13, 7)]
+OUT_W, OUT_H = 32, 8
 GOLD = ((40, 28, 8), (180, 130, 40), (248, 208, 48))
 
 

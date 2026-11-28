@@ -2130,6 +2130,16 @@ mustInclude(
   "spell-fx-dense-overlay",
 );
 mustInclude(
+  "scripts/build-slash-fx.py",
+  ["MELEE_OVERLAY", "BOW_OVERLAY", "SPARK_OVERLAY", "dense-overlay=True"],
+  "slash-fx-dense-overlay",
+);
+mustInclude(
+  "scripts/build-arrow-fx.py",
+  ["(13, 7)", "OUT_W, OUT_H = 32, 8"],
+  "arrow-fx-dense-fletching",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",

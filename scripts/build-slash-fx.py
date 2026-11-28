@@ -35,6 +35,26 @@ SPARK = [
     ("bank007", 3, 3),
 ]
 
+# Dense CHR overlays (second meta) — full ROM slash OAM tables unavailable.
+MELEE_OVERLAY = [
+    ("bank002", 3, 8),
+    ("bank002", 4, 8),
+    ("bank002", 5, 8),
+    ("bank002", 1, 12),
+]
+BOW_OVERLAY = [
+    ("bank001", 3, 6),
+    ("bank001", 4, 6),
+    ("bank001", 5, 6),
+    ("bank011", 7, 2),
+]
+SPARK_OVERLAY = [
+    ("bank007", 4, 3),
+    ("bank007", 5, 3),
+    ("bank007", 6, 3),
+    ("bank007", 7, 3),
+]
+
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
     "bow": ((48, 32, 16), (200, 140, 64), (248, 216, 120)),
@@ -84,20 +104,30 @@ def colorize(
 def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
-    for row, (kind, srcs) in enumerate(
-        (("melee", MELEE), ("bow", BOW), ("spark", SPARK))
-    ):
+    rows = (
+        ("melee", MELEE, MELEE_OVERLAY),
+        ("bow", BOW, BOW_OVERLAY),
+        ("spark", SPARK, SPARK_OVERLAY),
+    )
+    for row, (kind, srcs, overlays) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
                 banks[bank] = Image.open(ART / f"{bank}.png").convert("RGBA")
-            fr = colorize(meta16(banks[bank], mx, my), dark, mid, hi)
+            base = meta16(banks[bank], mx, my)
+            ob, ox, oy = overlays[col]
+            if ob not in banks:
+                banks[ob] = Image.open(ART / f"{ob}.png").convert("RGBA")
+            overlay = meta16(banks[ob], ox, oy)
+            composed = base.copy()
+            composed.paste(overlay, (0, 0), overlay)
+            fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
-        "bank002/001/011/007"
+        "dense-overlay=True bank002/001/011/007"
     )
 
 
