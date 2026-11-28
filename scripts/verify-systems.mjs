@@ -1211,6 +1211,7 @@ mustInclude(
     "Quinary leading-toe pip OAM under walk bob",
     "Senary trailing-ankle pip OAM under walk bob",
     "Septenary leading-knee pip OAM under walk bob",
+    "Octonary trailing-shin pip OAM under walk bob",
   ],
   "unit-atlas-dense-walk-oam",
 );
@@ -1225,6 +1226,7 @@ mustInclude(
     "Quinary wait-helm pip OAM",
     "Senary wait-boot pip OAM",
     "Septenary wait-belt pip OAM",
+    "Octonary wait-pauldron pip OAM",
   ],
   "unit-atlas-wait-shadow",
 );
