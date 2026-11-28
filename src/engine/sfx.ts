@@ -1515,6 +1515,40 @@ export function nesApuMixSample(
   return nesApuMixPulse(pulse1, pulse2) + nesApuMixTnd(triangle, noise, dmc);
 }
 
+/** First-order high-pass filter state (NESdev ~90 Hz / ~440 Hz stages). */
+export type NesApuHighpassState = { prevIn: number; prevOut: number };
+
+export function nesApuHighpassInit(): NesApuHighpassState {
+  return { prevIn: 0, prevOut: 0 };
+}
+
+/**
+ * One-pole high-pass step: y[n] = α·(y[n-1] + x[n] − x[n-1]).
+ * α ≈ exp(-2π·fc/fs); use nesApuHighpassAlpha. Still WEAK vs authentic NSF —
+ * no ROM-matched filter chain / cartridge path.
+ */
+export function nesApuHighpassStep(
+  sample: number,
+  state: NesApuHighpassState,
+  alpha: number,
+): number {
+  const x = sample;
+  const y = alpha * (state.prevOut + x - state.prevIn);
+  state.prevIn = x;
+  state.prevOut = y;
+  return y;
+}
+
+/**
+ * High-pass coefficient for cutoff Hz at sampleRate. NTSC APU path uses ~90 Hz
+ * then ~440 Hz stages (Blargg). Still WEAK vs authentic NSF.
+ */
+export function nesApuHighpassAlpha(cutoffHz: number, sampleRate: number): number {
+  const fc = Math.max(1, cutoffHz);
+  const sr = Math.max(1, sampleRate);
+  return Math.exp((-2 * Math.PI * fc) / sr);
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
