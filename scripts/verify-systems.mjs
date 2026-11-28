@@ -670,6 +670,35 @@ mustInclude(
   "duma-nes-hp",
 );
 mustInclude(
+  "src/components/TitleScreen.tsx",
+  [
+    "PROLOGUE_PAGES",
+    "昔日，这片大地上存在着「神」。",
+    "PRESS START",
+    "title--prologue",
+  ],
+  "nes-opening-demo",
+);
+mustInclude(
+  "src/data/weapons.ts",
+  ["arcanist: \"medusa\"", "Medusa"],
+  "nuibaba-medusa",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["triangleAttackReady", "三角形攻击"],
+  "triangle-attack-hud",
+);
+mustInclude(
+  "src/data/dialogue.ts",
+  [
+    "恶名昭彰的宰相德塞发动了政变",
+    "去吧，メデューサ",
+    "三角形攻击",
+  ],
+  "gaiden-opening-script-depth",
+);
+mustInclude(
   "src/data/weapons.ts",
   ["phaseRegen: 5", "selfHurt: true", "hpCost", "No durability"],
   "gaiden-weapon-quirks",

@@ -107,3 +107,49 @@
   border-color: #a0a0e0;
   color: #c8c8f8;
 }
+
+/* NES Gaiden opening-demo crawl */
+.title--prologue {
+  background: #000;
+  place-items: center;
+}
+
+.title__crawl {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 26rem);
+  min-height: 12rem;
+  padding: 1.4rem 1.2rem 1.1rem;
+  text-align: center;
+  color: #f8f8f8;
+  font-family: "Press Start 2P", monospace;
+}
+
+.title__crawl-line {
+  margin: 0.55rem 0 0;
+  font-size: clamp(0.48rem, 1.8vw, 0.58rem);
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  animation: crawl-in 0.45s steps(4) both;
+}
+
+.title__crawl-line:first-child {
+  margin-top: 0;
+}
+
+@keyframes crawl-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title__crawl-next {
+  margin-top: 1.4rem;
+  width: 100%;
+  text-align: center;
+}
+
+.title__crawl-skip {
+  margin-top: 0.45rem;
+  width: 100%;
+  opacity: 0.75;
+}

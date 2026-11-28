@@ -22,6 +22,7 @@ import {
   combatExpAmount,
   applyRingPassives,
   forecastDamage,
+  triangleAttackReady,
   key,
   killExpAmount,
   planEnemyTurn,
@@ -343,8 +344,15 @@ export function BattleView({
     if (selectedUnit.team === hoverUnit.team) return null;
     if (mode.kind !== "moved" && mode.kind !== "selected") return null;
     if (!mode.attackCells.includes(key(hoverUnit.x, hoverUnit.y))) return null;
-    return forecastDamage(selectedUnit, hoverUnit, map, playerTurn);
-  }, [selectedUnit, hoverUnit, mode, map, playerTurn]);
+    const base = forecastDamage(selectedUnit, hoverUnit, map, playerTurn);
+    const triangle = triangleAttackReady(units, selectedUnit, hoverUnit);
+    return {
+      ...base,
+      // Gaiden Whitewing Triangle Attack: guaranteed crit.
+      crit: triangle ? 100 : base.crit,
+      triangle,
+    };
+  }, [selectedUnit, hoverUnit, mode, map, playerTurn, units]);
 
   const endPlayerTurn = useCallback(() => {
     setMode({ kind: "idle" });
@@ -1245,6 +1253,7 @@ export function BattleView({
                   : forecast.dmg}
               {forecast.double ? "×2" : ""} · 命中 {forecast.hit}% · 必杀{" "}
               {forecast.crit}%
+              {forecast.triangle ? " · 三角形攻击！" : ""}
             </p>
           )}
         </footer>
@@ -1278,6 +1287,7 @@ export function BattleView({
                 </p>
                 <p>
                   命中 {forecast.hit}% · 必杀 {forecast.crit}%
+                  {forecast.triangle ? " · 白骑士三角形！" : ""}
                 </p>
               </div>
             )}

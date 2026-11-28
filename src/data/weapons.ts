@@ -807,6 +807,8 @@ export const CLASS_DEFAULT_WEAPON: Record<string, string> = {
   princess: "ragnarok",
   witch: "miasma",
   cantor: "death",
+  // NES Gaiden Nuibaba: Arcanist with Medusa (set HP to 1).
+  arcanist: "medusa",
   brigand: "axe",
   revenant: "claw",
   bonewalker: "sword",
