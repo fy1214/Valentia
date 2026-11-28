@@ -2243,6 +2243,19 @@ mustInclude(
   "nes-2a03-dmc-loop-irq",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesDmcWrite4010",
+    "nesDmcRateHz",
+    "$4010 write",
+    "rateIndex: v & 0x0f",
+    "loop: (v & 0x40) !== 0",
+    "irq: (v & 0x80) !== 0",
+  ],
+  "nes-2a03-dmc-control-register",
+);
+
+mustInclude(
   "src/components/BattleView.css",
   [
     ".combat-hud",

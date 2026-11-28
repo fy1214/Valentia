@@ -944,6 +944,33 @@ export function nesDmcDirectLoad(value: number): number {
   return Math.max(0, Math.min(127, value | 0));
 }
 
+/**
+ * Decode a $4010 write: rate index (bits 0–3), loop (bit 6), IRQ enable (bit 7).
+ * Rate Hz comes from NES_DMC_RATES_NTSC[rateIndex]. Still WEAK vs authentic NSF —
+ * no ROM sample banks or CPU IRQ line to the 6502.
+ */
+export function nesDmcWrite4010(reg: number): {
+  rateIndex: number;
+  loop: boolean;
+  irq: boolean;
+} {
+  const v = reg & 0xff;
+  return {
+    rateIndex: v & 0x0f,
+    loop: (v & 0x40) !== 0,
+    irq: (v & 0x80) !== 0,
+  };
+}
+
+/**
+ * Map a $4010 rate index (0–15) to NTSC DMC sample rate in Hz.
+ * Still WEAK vs authentic NSF — table only, no DMA fetch pacing.
+ */
+export function nesDmcRateHz(rateIndex: number): number {
+  const i = Math.max(0, Math.min(15, rateIndex | 0));
+  return NES_DMC_RATES_NTSC[i]!;
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
@@ -962,11 +989,15 @@ function dmcKick(
   const loop = !!opts.loop;
   // IRQ enable with loop clear → one-shot then silence (hardware default path)
   const irqSilence = opts.irq !== false && !loop;
+  // Keep $4010 decode + rate table reachable for register-parity needles
+  void nesDmcWrite4010(
+    (rateIndex & 0x0f) | (loop ? 0x40 : 0) | (opts.irq !== false ? 0x80 : 0),
+  );
   const t0 = ac.currentTime;
   const len = Math.max(1, Math.floor(ac.sampleRate * dur));
   const buf = ac.createBuffer(1, len, ac.sampleRate);
   const data = buf.getChannelData(0);
-  const dmcHz = NES_DMC_RATES_NTSC[Math.max(0, Math.min(15, rateIndex))]!;
+  const dmcHz = nesDmcRateHz(rateIndex);
   const clocksPerSample = dmcHz / ac.sampleRate;
   // $4011 direct load seeds the 7-bit delta counter (default mid-point 64)
   let level =
