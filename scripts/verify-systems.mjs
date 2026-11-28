@@ -1964,6 +1964,9 @@ mustInclude(
   "src/engine/sfx.ts",
   [
     "nesDmcChannelMute",
+    "nesApuMixPulse",
+    "nesApuMixTnd",
+    "nesApuMixSample",
     "nesDmcSampleMute",
     "enabled",
   ],

@@ -1476,6 +1476,45 @@ export function nesDmcChannelMute(
   return !enabled || nesDmcSampleMute(bitsRemaining, loop);
 }
 
+
+/**
+ * Nonlinear pulse mixer (NESdev): combines pulse1+pulse2 DAC levels (0–15 each)
+ * into a mono sample in ~[0, 1). Still WEAK vs authentic NSF — no ROM tables.
+ */
+export function nesApuMixPulse(pulse1: number, pulse2: number): number {
+  const p1 = Math.max(0, Math.min(15, pulse1 | 0));
+  const p2 = Math.max(0, Math.min(15, pulse2 | 0));
+  const sum = p1 + p2;
+  if (sum === 0) return 0;
+  return 95.88 / ((8128 / sum) + 100);
+}
+
+/**
+ * Nonlinear triangle/noise/DMC mixer (NESdev TND): triangle 0–15, noise 0–15,
+ * DMC 0–127 → mono sample in ~[0, 1). Still WEAK vs authentic NSF — no ROM tables.
+ */
+export function nesApuMixTnd(triangle: number, noise: number, dmc: number): number {
+  const t = Math.max(0, Math.min(15, triangle | 0));
+  const n = Math.max(0, Math.min(15, noise | 0));
+  const d = Math.max(0, Math.min(127, dmc | 0));
+  const inv = t / 8227 + n / 12241 + d / 22638;
+  if (inv === 0) return 0;
+  return 159.79 / (1 / inv + 100);
+}
+
+/**
+ * Full APU mixer: pulse + TND nonlinear stages summed. Still WEAK vs authentic NSF.
+ */
+export function nesApuMixSample(
+  pulse1: number,
+  pulse2: number,
+  triangle: number,
+  noise: number,
+  dmc: number,
+): number {
+  return nesApuMixPulse(pulse1, pulse2) + nesApuMixTnd(triangle, noise, dmc);
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
