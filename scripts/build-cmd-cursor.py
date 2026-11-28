@@ -21,6 +21,8 @@ CARET_PIP = (5, 12)
 CARET_QUAT = (6, 12)
 # Quinary caret mid-shaft pip — denser blink OAM (full ROM UI tables still WEAK)
 CARET_QUIN = (7, 12)
+# Senary caret base pip — denser blink OAM (full ROM UI tables still WEAK)
+CARET_SEN = (5, 13)
 
 
 def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
@@ -82,6 +84,7 @@ def main() -> None:
     pip = colorize_caret(tile8(bank000, *CARET_PIP), dark, mid, hi)
     quat = colorize_caret(tile8(bank000, *CARET_QUAT), dark, mid, hi)
     quin = colorize_caret(tile8(bank000, *CARET_QUIN), dark, mid, hi)
+    sen = colorize_caret(tile8(bank000, *CARET_SEN), dark, mid, hi)
     composed = caret_on.copy()
     composed.paste(tip, (0, 0), tip)
     # Dense tertiary caret edge pip (brightens ▶ blink)
@@ -90,6 +93,8 @@ def main() -> None:
     composed.paste(quat, (0, 2), quat)
     # Quinary caret mid-shaft pip (full ROM UI tables still WEAK)
     composed.paste(quin, (2, 1), quin)
+    # Senary caret base pip (full ROM UI tables still WEAK)
+    composed.paste(sen, (0, 4), sen)
     caret_off = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
     # 2-frame vertical atlas for cmd-caret-blink (on / off)
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
@@ -108,6 +113,7 @@ def main() -> None:
         "tertiary-pip=True",
         "quaternary-tip-pip=True",
         "quinary-mid-shaft-pip=True",
+        "senary-caret-base-pip=True",
         "frames=2",
     )
 

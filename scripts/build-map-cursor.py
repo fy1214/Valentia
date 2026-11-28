@@ -24,6 +24,9 @@ FRAME_OFF_QUAT = (0, 12)
 # Quinary NW tip pip — denser blink OAM (full ROM cursor tables still WEAK)
 FRAME_ON_QUIN = (4, 13)
 FRAME_OFF_QUIN = (1, 13)
+# Senary SE mid pip — denser blink OAM (full ROM cursor tables still WEAK)
+FRAME_ON_SEN = (5, 13)
+FRAME_OFF_SEN = (2, 13)
 
 
 def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -48,6 +51,7 @@ def compose_frame(
     pip_xy: tuple[int, int],
     quat_xy: tuple[int, int],
     quin_xy: tuple[int, int],
+    sen_xy: tuple[int, int],
 ) -> Image.Image:
     base = meta16_chr(bank, *base_xy)
     overlay = meta16_chr(bank, *over_xy)
@@ -62,6 +66,9 @@ def compose_frame(
     # Quinary NW tip pip — denser blink OAM (full ROM cursor tables still WEAK)
     nw = tile8(bank, quin_xy[0] * 2, quin_xy[1] * 2)
     out.paste(nw, (0, 0), nw)
+    # Senary SE mid pip — denser blink OAM (full ROM cursor tables still WEAK)
+    se = tile8(bank, sen_xy[0] * 2 + 1, sen_xy[1] * 2 + 1)
+    out.paste(se, (8, 8), se)
     return out
 
 
@@ -70,10 +77,10 @@ def main() -> None:
         raise SystemExit(f"missing {BANK}")
     bank = Image.open(BANK).convert("RGBA")
     on = compose_frame(
-        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN
+        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN
     )
     off = compose_frame(
-        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN
+        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN
     )
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
     atlas.paste(on, (0, 0))
@@ -83,7 +90,8 @@ def main() -> None:
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
         "frames=2 dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
-        "quinary-nw-tip-pip=True"
+        "quinary-nw-tip-pip=True "
+        "senary-se-mid-pip=True"
     )
 
 
