@@ -627,8 +627,17 @@ mustInclude(
 );
 mustInclude(
   "src/engine/sfx.ts",
-  ["PeriodicWave", "0.125", "0.25", "0.5", "setPeriodicWave", "leadDuty"],
+  ["PeriodicWave", "0.125", "0.25", "0.5", "0.75", "setPeriodicWave", "leadDuty"],
   "nes-2a03-duty-pulse",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "$4000 bits 6–7",
+    "12.5% → 25% → 50% → 75%",
+    "0.75",
+  ],
+  "nes-2a03-duty-75",
 );
 mustInclude(
   "scripts/build-world-landmarks.py",
