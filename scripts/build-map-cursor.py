@@ -66,6 +66,9 @@ FRAME_OFF_OCT18_TILE = (15, 25)
 # Novemdecary SE tip pip — denser blink OAM (full ROM cursor tables still WEAK)
 FRAME_ON_NOV19_TILE = (1, 25)
 FRAME_OFF_NOV19_TILE = (9, 25)
+# Vigesimal NW tip pip — denser blink OAM (full ROM cursor tables still WEAK)
+FRAME_ON_VIG20_TILE = (2, 25)
+FRAME_OFF_VIG20_TILE = (10, 25)
 
 
 def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -410,15 +413,45 @@ def compose_frame_nov19(
     return out
 
 
+def compose_frame_vig20(
+    bank: Image.Image,
+    base_xy: tuple[int, int],
+    over_xy: tuple[int, int],
+    pip_xy: tuple[int, int],
+    quat_xy: tuple[int, int],
+    quin_xy: tuple[int, int],
+    sen_xy: tuple[int, int],
+    sept_tile: tuple[int, int],
+    oct_tile: tuple[int, int],
+    non_tile: tuple[int, int],
+    den_tile: tuple[int, int],
+    und_tile: tuple[int, int],
+    duo_tile: tuple[int, int],
+    tri_tile: tuple[int, int],
+    tet_tile: tuple[int, int],
+    quin15_tile: tuple[int, int],
+    sex_tile: tuple[int, int],
+    sept17_tile: tuple[int, int],
+    oct18_tile: tuple[int, int],
+    nov19_tile: tuple[int, int],
+    vig20_tile: tuple[int, int],
+) -> Image.Image:
+    out = compose_frame_nov19(bank, base_xy, over_xy, pip_xy, quat_xy, quin_xy, sen_xy, sept_tile, oct_tile, non_tile, den_tile, und_tile, duo_tile, tri_tile, tet_tile, quin15_tile, sex_tile, sept17_tile, oct18_tile, nov19_tile)
+    # Vigesimal NW tip pip — denser blink OAM (full ROM cursor tables still WEAK)
+    nw = tile8(bank, *vig20_tile)
+    out.paste(nw, (0, 0), nw)
+    return out
+
+
 def main() -> None:
     if not BANK.exists():
         raise SystemExit(f"missing {BANK}")
     bank = Image.open(BANK).convert("RGBA")
-    on = compose_frame_nov19(
-        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE, FRAME_ON_OCT_TILE, FRAME_ON_NON_TILE, FRAME_ON_DEN_TILE, FRAME_ON_UND_TILE, FRAME_ON_DUO_TILE, FRAME_ON_TRI_TILE, FRAME_ON_TET_TILE, FRAME_ON_QUIN15_TILE, FRAME_ON_SEX_TILE, FRAME_ON_SEPT17_TILE, FRAME_ON_OCT18_TILE, FRAME_ON_NOV19_TILE
+    on = compose_frame_vig20(
+        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE, FRAME_ON_OCT_TILE, FRAME_ON_NON_TILE, FRAME_ON_DEN_TILE, FRAME_ON_UND_TILE, FRAME_ON_DUO_TILE, FRAME_ON_TRI_TILE, FRAME_ON_TET_TILE, FRAME_ON_QUIN15_TILE, FRAME_ON_SEX_TILE, FRAME_ON_SEPT17_TILE, FRAME_ON_OCT18_TILE, FRAME_ON_NOV19_TILE, FRAME_ON_VIG20_TILE
     )
-    off = compose_frame_nov19(
-        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE, FRAME_OFF_OCT_TILE, FRAME_OFF_NON_TILE, FRAME_OFF_DEN_TILE, FRAME_OFF_UND_TILE, FRAME_OFF_DUO_TILE, FRAME_OFF_TRI_TILE, FRAME_OFF_TET_TILE, FRAME_OFF_QUIN15_TILE, FRAME_OFF_SEX_TILE, FRAME_OFF_SEPT17_TILE, FRAME_OFF_OCT18_TILE, FRAME_OFF_NOV19_TILE
+    off = compose_frame_vig20(
+        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE, FRAME_OFF_OCT_TILE, FRAME_OFF_NON_TILE, FRAME_OFF_DEN_TILE, FRAME_OFF_UND_TILE, FRAME_OFF_DUO_TILE, FRAME_OFF_TRI_TILE, FRAME_OFF_TET_TILE, FRAME_OFF_QUIN15_TILE, FRAME_OFF_SEX_TILE, FRAME_OFF_SEPT17_TILE, FRAME_OFF_OCT18_TILE, FRAME_OFF_NOV19_TILE, FRAME_OFF_VIG20_TILE
     )
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
     atlas.paste(on, (0, 0))
@@ -442,7 +475,8 @@ def main() -> None:
         "sexdecary-se-tip-pip=True "
         "septendecary-ne-tip-pip=True "
         "octodecary-sw-tip-pip=True "
-        "novemdecary-se-tip-pip=True"
+        "novemdecary-se-tip-pip=True "
+        "vigesimal-nw-tip-pip=True"
     )
 
 
