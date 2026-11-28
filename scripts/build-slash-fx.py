@@ -130,6 +130,25 @@ SPARK_SEN = [
     ("bank007", 14, 9),
     ("bank007", 15, 9),
 ]
+# Septenary SW mid pips (8×8) — denser slash OAM (full ROM still WEAK)
+MELEE_SEPT = [
+    ("bank002", 12, 18),
+    ("bank002", 13, 18),
+    ("bank002", 12, 26),
+    ("bank002", 13, 26),
+]
+BOW_SEPT = [
+    ("bank001", 12, 14),
+    ("bank001", 13, 14),
+    ("bank001", 3, 15),
+    ("bank011", 15, 5),
+]
+SPARK_SEPT = [
+    ("bank007", 8, 9),
+    ("bank007", 9, 9),
+    ("bank007", 10, 9),
+    ("bank007", 11, 9),
+]
 
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
@@ -185,11 +204,11 @@ def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
     rows = (
-        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN),
-        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN),
-        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN),
+        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN, MELEE_SEPT),
+        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN, BOW_SEPT),
+        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN, SPARK_SEPT),
     )
-    for row, (kind, srcs, overlays, pips, quats, quins, sens) in enumerate(rows):
+    for row, (kind, srcs, overlays, pips, quats, quins, sens, septs) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
@@ -225,6 +244,12 @@ def main() -> None:
             composed.paste(quin, (0, 0), quin)
             # Senary SE mid pip (full ROM slash OAM still WEAK)
             composed.paste(sen, (8, 0), sen)
+            zb, zx, zy = septs[col]
+            if zb not in banks:
+                banks[zb] = Image.open(ART / f"{zb}.png").convert("RGBA")
+            sept = tile8(banks[zb], zx, zy)
+            # Septenary SW mid pip (full ROM slash OAM still WEAK)
+            composed.paste(sept, (0, 8), sept)
             fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -232,7 +257,8 @@ def main() -> None:
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
         "dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
-        "quinary-nw-tip-pip=True senary-se-mid-pip=True bank002/001/011/007"
+        "quinary-nw-tip-pip=True senary-se-mid-pip=True "
+        "septenary-sw-mid-pip=True bank002/001/011/007"
     )
 
 
