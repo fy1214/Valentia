@@ -44,10 +44,11 @@
 
 .battle__title {
   margin: 0;
-  font-family: "Schibsted Grotesk", system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
+  font-size: 0.55rem;
+  font-weight: 400;
   letter-spacing: 0.04em;
+  line-height: 1.45;
 }
 
 .battle__title span {
@@ -169,17 +170,27 @@
 
 .battle__cmd-strip {
   position: absolute;
-  left: 0.35rem;
-  bottom: 0.35rem;
+  left: 50%;
+  bottom: 0.45rem;
+  transform: translateX(-50%);
   z-index: 9;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  max-width: min(70%, 320px);
-  padding: 0.35rem;
+  justify-content: center;
+  gap: 0.3rem;
+  max-width: min(92%, 360px);
+  padding: 0.4rem 0.5rem;
   background: var(--nes-blue);
-  border: 2px solid var(--nes-ink);
-  box-shadow: 2px 2px 0 #000;
+  border: 3px solid var(--nes-ink);
+  box-shadow: 3px 3px 0 #000;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
+}
+
+.battle__cmd-strip .battle__btn {
+  font-family: inherit;
+  font-size: 0.48rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.45rem;
 }
 
 .battle__cmd-strip .battle__btn:disabled {

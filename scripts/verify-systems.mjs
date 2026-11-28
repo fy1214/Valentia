@@ -571,8 +571,23 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["battle__cmd-strip", "commandWait", "对话"],
+  ["battle__cmd-strip", "commandWait", "对话", "sideOpen", "状况"],
   "battle-command-strip",
+);
+mustInclude(
+  "src/data/maps.ts",
+  ['"overworld-skirmish"'],
+  "overworld-skirmish-map",
+);
+mustInclude(
+  "scripts/import-fe2-maps.mjs",
+  ['"overworld-skirmish": "forest-skirmish"'],
+  "overworld-skirmish-import",
+);
+mustInclude(
+  "src/data/chapters/index.ts",
+  ['"奴伊芭芭"', "witch"],
+  "nuibaba-boss",
 );
 mustInclude(
   "src/components/BattleView.tsx",

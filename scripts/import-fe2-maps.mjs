@@ -55,6 +55,8 @@ const LINKS = {
   "alm-border": "forest-skirmish", // closest FE2 stand-in until border TMX exists
   "celica-beast-hunt": "beast-hunt",
   "celica-fire-skirmish": "fire-skirmish",
+  /** Gaiden overworld marauding bands — reuse forest skirmish layout. */
+  "overworld-skirmish": "forest-skirmish",
   "alm-zofia-castle": "zofia-castle",
   "alm-lost-treescape": "lost-treescape-battleground",
   "duma-temple-1": "duma-temple-1",

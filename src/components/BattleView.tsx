@@ -128,6 +128,7 @@ export function BattleView({
   }, []);
   const map = chapter.map;
   const [deployed, setDeployed] = useState<string[] | null>(null);
+  const [sideOpen, setSideOpen] = useState(false);
   const [units, setUnits] = useState<BattleUnit[]>([]);
   const enemyTurnRef = useRef(0);
   const firedWaves = useRef<Set<number>>(new Set());
@@ -976,6 +977,15 @@ export function BattleView({
               取消
             </button>
           )}
+          <button
+            type="button"
+            className={
+              sideOpen ? "battle__btn" : "battle__btn battle__btn--ghost"
+            }
+            onClick={() => setSideOpen((v) => !v)}
+          >
+            状况
+          </button>
           <button type="button" className="battle__btn battle__btn--ghost" onClick={onRetreat}>
             撤退
           </button>
@@ -1118,6 +1128,7 @@ export function BattleView({
           </div>
         )}
 
+        {sideOpen && (
         <aside className="battle__side">
           <section className="panel">
             <h2>检视</h2>
@@ -1288,6 +1299,7 @@ export function BattleView({
             </ul>
           </section>
         </aside>
+        )}
       </div>
       </div>
 

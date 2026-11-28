@@ -582,7 +582,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         ["e2", "魔女", "witch", 12, 3],
         ["e3", "魔物", "knight", 9, 2],
         ["e4", "巫师", "cantor", 12, 4],
-        ["boss", "奴伊芭芭亲卫", "cantor", 7, 1],
+        // Gaiden: Nuibaba herself is the map boss (witch).
+        ["boss", "奴伊芭芭", "witch", 7, 1],
       ]),
     ],
   ),
