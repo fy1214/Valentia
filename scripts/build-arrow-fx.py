@@ -43,6 +43,8 @@ ARROW_SEPT17_TILES = [(13, 12), (14, 12), (15, 12)]
 ARROW_OCT18_TILES = [(8, 13), (9, 13), (10, 13)]
 # Novemdecary tip-flare pips — denser flight OAM (full ROM arrow tables still WEAK)
 ARROW_NOV19_TILES = [(11, 13), (12, 13), (13, 13)]
+# Vigesimal shaft-wake pips — denser flight OAM (full ROM arrow tables still WEAK)
+ARROW_VIG20_TILES = [(14, 13), (15, 13), (8, 14)]
 OUT_W, OUT_H = 32, 8
 GOLD = ((40, 28, 8), (180, 130, 40), (248, 208, 48))
 
@@ -148,6 +150,10 @@ def main() -> None:
     for i, (tx, ty) in enumerate(ARROW_NOV19_TILES):
         n19p = tile8(b3, tx, ty)
         strip.paste(n19p, (min(i * 8, strip.size[0] - 8), 0), n19p)
+    # Vigesimal shaft-wake pips (full ROM arrow tables still WEAK)
+    for i, (tx, ty) in enumerate(ARROW_VIG20_TILES):
+        v20p = tile8(b3, tx, ty)
+        strip.paste(v20p, (min(i * 8, strip.size[0] - 8), 0), v20p)
     arrow = colorize(strip.resize((OUT_W, OUT_H), Image.NEAREST))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     arrow.save(OUT)
@@ -155,10 +161,10 @@ def main() -> None:
         f"wrote {OUT.name} size={OUT_W}x{OUT_H} tiles={ARROW_TILES} "
         f"tertiary-pip=True quaternary-shaft-pip=True "
         f"quinary-mid-flight-pip=True senary-trail-pip=True "
-        f"septenary-wake-pip=True octonary-tip-wake-pip=True nonary-tip-flare-pip=True denary-shaft-flare-pip=True undenary-tip-wake-pip=True duodenary-tip-flare-pip=True tridecary-shaft-wake-pip=True tetradecary-tip-flare-pip=True quindecary-shaft-flare-pip=True sexdecary-tip-wake-pip=True septendecary-tip-flare-pip=True octodecary-shaft-wake-pip=True novemdecary-tip-flare-pip=True "
+        f"septenary-wake-pip=True octonary-tip-wake-pip=True nonary-tip-flare-pip=True denary-shaft-flare-pip=True undenary-tip-wake-pip=True duodenary-tip-flare-pip=True tridecary-shaft-wake-pip=True tetradecary-tip-flare-pip=True quindecary-shaft-flare-pip=True sexdecary-tip-wake-pip=True septendecary-tip-flare-pip=True octodecary-shaft-wake-pip=True novemdecary-tip-flare-pip=True vigesimal-shaft-wake-pip=True "
         f"pips={ARROW_PIP_TILES} "
         f"quats={ARROW_QUAT_TILES} quins={ARROW_QUIN_TILES} sens={ARROW_SEN_TILES} "
-        f"septs={ARROW_SEPT_TILES} octs={ARROW_OCT_TILES} nons={ARROW_NON_TILES} dens={ARROW_DEN_TILES} unds={ARROW_UND_TILES} duos={ARROW_DUO_TILES} tris={ARROW_TRI_TILES} tets={ARROW_TET_TILES} q15s={ARROW_Q15_TILES} sexs={ARROW_SEX_TILES} s17s={ARROW_SEPT17_TILES} o18s={ARROW_OCT18_TILES} n19s={ARROW_NOV19_TILES}"
+        f"septs={ARROW_SEPT_TILES} octs={ARROW_OCT_TILES} nons={ARROW_NON_TILES} dens={ARROW_DEN_TILES} unds={ARROW_UND_TILES} duos={ARROW_DUO_TILES} tris={ARROW_TRI_TILES} tets={ARROW_TET_TILES} q15s={ARROW_Q15_TILES} sexs={ARROW_SEX_TILES} s17s={ARROW_SEPT17_TILES} o18s={ARROW_OCT18_TILES} n19s={ARROW_NOV19_TILES} v20s={ARROW_VIG20_TILES}"
     )
 
 
