@@ -3247,6 +3247,7 @@ mustInclude(
     "duodenary-cheek-glint-pip=True",
     "tridecary-brow-glint-pip=True",
     "tetradecary-nose-glint-pip=True",
+    "quindecary-lip-glint-pip=True",
     "Nonary lip-edge pip",
     "Nonary temple-flare pip",
     "Octonary nose-bridge pip",
