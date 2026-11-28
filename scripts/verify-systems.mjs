@@ -79,8 +79,9 @@ mustInclude(
     "combat-scene",
     "combatFx",
     "combatStyleFor",
-    "combat-scene__arrow",
+    "SlashFx",
     "SpellFx",
+    "combat-dmg",
   ],
   "combat-scene",
 );
@@ -1097,8 +1098,13 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
-  ["FRAMES = 5", "idle/windup/mid/strike/recover", "bank002", "bank000"],
-  "battler-five-frame-build",
+  [
+    "FRAMES = 6",
+    "idle/windup/mid/strike/recover/hurt",
+    "bank002",
+    "bank000",
+  ],
+  "battler-six-frame-build",
 );
 mustInclude(
   "src/components/CombatHud.tsx",
@@ -1117,8 +1123,8 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattlerSprite.tsx",
-  ["BATTLER_FRAMES = 5", "battler-atlas"],
-  "battler-five-frame-component",
+  ["BATTLER_FRAMES = 6", "battler-atlas", "hurt"],
+  "battler-six-frame-component",
 );
 mustInclude(
   "src/components/BattleView.css",
@@ -1129,8 +1135,8 @@ mustInclude(
   const buf = readFileSync(join(root, "public/art/battler-atlas-player.png"));
   const w = buf.readUInt32BE(16);
   const h = buf.readUInt32BE(20);
-  if (w < 1536 || h < 240) {
-    console.error(`FAIL battler-atlas-frames: expected ≥1536×240, got ${w}×${h}`);
+  if (w < 1536 || h < 288) {
+    console.error(`FAIL battler-atlas-frames: expected ≥1536×288, got ${w}×${h}`);
     process.exit(1);
   }
   console.log("OK battler-atlas-frames", { w, h });
@@ -1521,6 +1527,7 @@ for (const art of [
   "public/art/battler-atlas-enemy.png",
   "public/art/combat-ui.png",
   "public/art/spell-fx.png",
+  "public/art/slash-fx.png",
   "public/art/nes-tileset.png",
   "public/art/nes-buildings.png",
   "public/art/nes-worldtiles.png",
@@ -1532,7 +1539,22 @@ for (const art of [
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 13);
+console.log("OK art-atlases", 14);
+mustInclude(
+  "scripts/build-slash-fx.py",
+  ["bank002", "MELEE", "BOW", "FRAMES = 4"],
+  "slash-fx-chr-build",
+);
+mustInclude(
+  "src/components/SlashFx.tsx",
+  ["slash-fx.png", "melee", "bow"],
+  "slash-fx-component",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["SlashFx", "combat-dmg", "NesDigits"],
+  "combat-slash-dmg",
+);
 mustInclude(
   "scripts/build-portraits.py",
   ["bank010", "ALM_SLOT", "CELICA_SLOT", "SABER_SLOT"],

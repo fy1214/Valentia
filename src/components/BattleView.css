@@ -1166,9 +1166,59 @@
 .combat-scene__arena > .combat-scene__arrow,
 .combat-scene__arena > .combat-scene__bolt,
 .combat-scene__arena > .combat-scene__spell-fx,
-.combat-scene__arena > .spell-fx {
+.combat-scene__arena > .combat-scene__slash-fx,
+.combat-scene__arena > .spell-fx,
+.combat-scene__arena > .slash-fx,
+.combat-scene__arena > .combat-dmg {
   position: relative;
   z-index: 1;
+}
+
+.slash-fx {
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
+  margin-bottom: 3.5rem;
+  animation: slash-fx-fly 0.42s steps(4) both;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
+}
+
+@keyframes slash-fx-fly {
+  from {
+    background-position-x: 0;
+    transform: translateX(-18px) scale(0.85);
+    opacity: 0.4;
+  }
+  to {
+    background-position-x: calc(var(--slash-fx-size, 56px) * -4);
+    transform: translateX(22px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.combat-dmg {
+  position: absolute !important;
+  right: 18%;
+  top: 28%;
+  z-index: 3 !important;
+  animation: combat-dmg-pop 0.55s steps(4) both;
+  filter: drop-shadow(0 2px 0 #000);
+  pointer-events: none;
+}
+
+@keyframes combat-dmg-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-18px) scale(1);
+  }
 }
 
 .spell-fx {
@@ -1402,6 +1452,7 @@
   animation: battler-recoil-left 0.38s ease-out;
 }
 
+/* Rows 0–4 strike cycle; row 5 is hurt (set via inline Y when hitFlash). */
 @keyframes battler-strike-frames {
   from { background-position-y: 0; }
   to { background-position-y: calc(var(--battler-cell, 48px) * -5); }

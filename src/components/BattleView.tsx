@@ -60,6 +60,8 @@ import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { DeployView } from "./DeployView";
 import { BattlerSprite } from "./BattlerSprite";
 import { CombatHudSide, ForecastStrip, LevelUpPanel } from "./CombatHud";
+import { NesDigits } from "./NesHudGlyphs";
+import { SlashFx } from "./SlashFx";
 import { Portrait } from "./Portrait";
 import { SpellFx } from "./SpellFx";
 import { UnitSprite } from "./UnitSprite";
@@ -1550,7 +1552,7 @@ export function BattleView({
             <BattlerSprite
               classId={combatFx.atkClass}
               team={combatFx.atkTeam}
-              striking={combatFx.style === "melee"}
+              striking={combatFx.style === "melee" || combatFx.style === "bow"}
               size={96}
             />
             {combatFx.style === "magic" ? (
@@ -1559,10 +1561,12 @@ export function BattleView({
                 size={56}
                 className="combat-scene__spell-fx"
               />
-            ) : combatFx.style === "bow" ? (
-              <span className="combat-scene__arrow" />
             ) : (
-              <span className="combat-scene__slash" />
+              <SlashFx
+                kind={combatFx.style === "bow" ? "bow" : "melee"}
+                size={56}
+                className="combat-scene__slash-fx"
+              />
             )}
             <BattlerSprite
               classId={combatFx.defClass}
@@ -1571,6 +1575,9 @@ export function BattleView({
               hitFlash
               size={96}
             />
+            <span className="combat-dmg" aria-hidden>
+              <NesDigits value={combatFx.atc} scale={3} pad={2} />
+            </span>
           </div>
           <div className="combat-scene__strip">
             <div className={`combat-scene__side combat-scene__side--${combatFx.atkTeam}`}>

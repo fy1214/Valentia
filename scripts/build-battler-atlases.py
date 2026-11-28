@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build public/art/battler-atlas-{player,enemy}.png — 5-frame NES strike cycles.
+"""Build public/art/battler-atlas-{player,enemy}.png — 6-frame NES strike cycles.
 
 Atlas slot N matches ATLAS_INDEX / bank012 meta N (same as unit atlases).
 Rows (top→bottom):
@@ -8,6 +8,7 @@ Rows (top→bottom):
   2 mid     — bank001 mid-swing
   3 strike  — bank001 impact
   4 recover — bank001 follow-through (else mid)
+  5 hurt    — recoil / flash pose (bank002 slash or offset idle)
 """
 from pathlib import Path
 from PIL import Image
@@ -19,7 +20,7 @@ BANK02 = ROOT / "public/art/chr/bank002.png"
 BANK00 = ROOT / "public/art/chr/bank000.png"
 CELL = 48
 COUNT = 32
-FRAMES = 5  # idle / windup / mid / strike / recover
+FRAMES = 6  # idle / windup / mid / strike / recover / hurt
 
 # Representative class for each bank012 atlas slot (matches src/data/sprites.ts).
 SLOT_CLASS: dict[int, str] = {
@@ -181,6 +182,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
         mid = strike_pose(idle, 2, -1)
         strike = strike_pose(idle, 3, -1)
         recover = strike_pose(idle, 1, 0)
+        hurt = strike_pose(idle, -2, 1)
         if name in STRIKE_FRAMES:
             bank, w_xy, m_xy, s_xy, r_xy = STRIKE_FRAMES[name]
             for dest, xy in (
@@ -201,7 +203,15 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
                         strike = cand
                     else:
                         recover = cand
-        for row, frame in enumerate((idle, windup, mid, strike, recover)):
+            # Prefer bank002 recoil / slash meta for hurt flash when available
+            hurt_cand = bank_frame(banks, "bank002", (0, 10)) or bank_frame(
+                banks, "bank002", r_xy if bank == "bank002" else (1, 8)
+            )
+            if hurt_cand is not None:
+                hurt = hurt_cand
+            else:
+                hurt = strike_pose(strike, -3, 2)
+        for row, frame in enumerate((idle, windup, mid, strike, recover, hurt)):
             colored = colorize(frame, rgb).resize((CELL, CELL), Image.NEAREST)
             atlas.paste(colored, (slot * CELL, row * CELL))
     return atlas
@@ -216,7 +226,7 @@ def main() -> None:
     player.save(out / "battler-atlas-player.png")
     enemy.save(out / "battler-atlas-enemy.png")
     print(
-        "wrote battler atlases 5-frame (idle/windup/mid/strike/recover)",
+        "wrote battler atlases 6-frame (idle/windup/mid/strike/recover/hurt)",
         "cell",
         CELL,
         "bank000",

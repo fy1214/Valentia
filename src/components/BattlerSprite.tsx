@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 import { ATLAS_COUNT, atlasIndexForClass } from "../data/sprites";
 
 export const BATTLER_CELL = 48;
-/** Idle + windup + mid + strike + recover rows in battler-atlas-*.png */
-export const BATTLER_FRAMES = 5;
+/** Idle + windup + mid + strike + recover + hurt rows in battler-atlas-*.png */
+export const BATTLER_FRAMES = 6;
 
 interface Props {
   classId: string;
@@ -16,7 +16,7 @@ interface Props {
   size?: number;
 }
 
-/** Large NES class battler for the combat VS strip (idle + mid + strike). */
+/** Large NES class battler for the combat VS strip. */
 export function BattlerSprite({
   classId,
   team,
@@ -47,9 +47,8 @@ export function BattlerSprite({
           height: cell,
           backgroundImage: `url(${sheet})`,
           backgroundPositionX: `-${idx * cell}px`,
-          backgroundPositionY: 0,
+          backgroundPositionY: hitFlash && !striking ? `-${5 * cell}px` : 0,
           backgroundSize: `${ATLAS_COUNT * cell}px ${BATTLER_FRAMES * cell}px`,
-          // Used by CSS strike frame animation (3 rows).
           ["--battler-cell" as string]: `${cell}px`,
         } as CSSProperties
       }
