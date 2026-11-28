@@ -19,7 +19,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "silque",
       speakers: ["alm"],
-      lines: ["丝尔珂：「谢谢你们……米拉与你同在。」"],
+      lines: [
+        "丝尔珂：「我是侍奉米拉女神的僧侣丝尔珂。」",
+        "「被山贼抓进这座神殿……请带我离开这里。」",
+      ],
       recruitId: "silque",
     },
   ],
@@ -127,7 +130,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "clair",
       speakers: ["alm"],
-      lines: ["克莱尔：「解放军的骑士克莱尔——请让我同行。」"],
+      lines: [
+        "克莱尔：「谢谢——你们救了我。我是索菲亚骑士克莱尔。」",
+        "「哥哥克莱夫是解放军的首领。我也要回据点，一起走吧。」",
+      ],
       recruitId: "clair",
     },
   ],
@@ -135,13 +141,19 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "clive",
       speakers: ["alm"],
-      lines: ["克莱夫：「为了索菲亚。解放军欢迎你们。」"],
+      lines: [
+        "克莱夫：「你就是阿尔姆？谢谢你照顾我妹妹。」",
+        "「索菲亚王室已灭……请你指挥解放军，拯救索菲亚。」",
+      ],
       recruitId: "clive",
     },
     {
       enemyId: "forsyth",
       speakers: ["alm", "clive"],
-      lines: ["福赛斯：「克莱夫大人！……我也加入。」"],
+      lines: [
+        "福赛斯：「德塞向北方利格尔求援了。」",
+        "「若利格尔骑士出动，我们毫无胜算……但米拉大人不会允许开战——对吗？」",
+      ],
       recruitId: "forsyth",
     },
   ],
@@ -149,7 +161,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "mathilda",
       speakers: ["alm", "clive"],
-      lines: ["玛希尔达：「克莱夫……？谢谢你们来救我。」"],
+      lines: [
+        "玛希尔达：「克莱夫……？谢谢你们来救我。」",
+        "「能和你并肩作战……我别无所求。」",
+      ],
       recruitId: "mathilda",
     },
   ],
@@ -157,7 +172,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "python",
       speakers: ["alm", "clive", "forsyth"],
-      lines: ["派森：「别指望我冲在最前面。」"],
+      lines: [
+        "派森：「咦，大家要去哪？攻打索菲亚城？那我也去。」",
+        "「不过德塞军不好惹——尤其要小心卫队长斯雷德。」",
+      ],
       recruitId: "python",
     },
   ],
@@ -165,7 +183,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "luthier",
       speakers: ["alm"],
-      lines: ["琉希尔：「……我在找妹妹。路上就麻烦你们了。」"],
+      lines: [
+        "琉希尔：「……我在找被掳走的妹妹戴尔西娅。」",
+        "「魔法我已尽力。这一路，就麻烦你们了。」",
+      ],
       recruitId: "luthier",
     },
   ],
@@ -173,7 +194,10 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "mycen",
       speakers: ["alm"],
-      lines: ["迈森：「阿尔姆……你已经能独当一面了。这把剑，借你一用。」"],
+      lines: [
+        "迈森：「阿尔姆……命运残酷。无论怎样挣扎，都逃不过。」",
+        "「既然如此，就走你自己的路吧。这把剑，借你一用。」",
+      ],
       recruitId: "mycen",
     },
   ],
@@ -181,20 +205,29 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     {
       enemyId: "tatiana",
       speakers: ["alm"],
-      lines: ["塔齐亚娜：「谢谢……奴伊芭芭控制不了我了。」"],
+      lines: [
+        "塔齐亚娜：「谢谢……奴伊芭芭控制不了我了。」",
+        "「杰刚……他一定还在等我。」",
+      ],
       recruitId: "tatiana",
     },
     {
       enemyId: "delthea",
       speakers: ["luthier", "alm"],
-      lines: ["戴尔西娅：「哥哥……？我、我回来了！」"],
+      lines: [
+        "戴尔西娅：「哥哥……？我、我回来了！」",
+        "「哼——看好了，我可不会再被抓走！」",
+      ],
       recruitId: "delthea",
     },
     {
       enemyId: "zeke",
       // Gaiden: Zeke only joins after Tatiana is freed into the army.
       speakers: ["tatiana"],
-      lines: ["杰刚：「……为了塔齐亚娜，我的枪会为你们挥。」"],
+      lines: [
+        "杰刚：「阿尔姆……你右臂上的印记……」",
+        "「为了塔齐亚娜，我的枪会为你们挥。」",
+      ],
       recruitId: "zeke",
     },
   ],

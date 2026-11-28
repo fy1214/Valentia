@@ -74,23 +74,24 @@
   height: 16px;
   margin: 0;
   image-rendering: pixelated;
-  background-image: url("/art/nes-buildings.png");
+  /* FE2 overworld landmark strip: hub, battle, dungeon, ending, … */
+  background-image: url("/art/world-landmarks.png");
   background-repeat: no-repeat;
-  background-size: 256px 256px;
+  background-size: 128px 16px;
   box-shadow: none;
 }
 
-.wmap__node--battle .wmap__node-glyph {
-  background-position: -128px -128px;
-}
 .wmap__node--hub .wmap__node-glyph {
-  background-position: -64px -64px;
+  background-position: 0 0;
 }
-.wmap__node--ending .wmap__node-glyph {
-  background-position: -144px -128px;
+.wmap__node--battle .wmap__node-glyph {
+  background-position: -16px 0;
 }
 .wmap__node--dungeon .wmap__node-glyph {
-  background-position: -144px -128px;
+  background-position: -32px 0;
+}
+.wmap__node--ending .wmap__node-glyph {
+  background-position: -48px 0;
 }
 .wmap__node--locked .wmap__node-glyph {
   width: 6px;
@@ -220,11 +221,12 @@
   background: #000080;
   border-top: 4px solid #f8f8f8;
   color: #f8f8f8;
-  font-family: "Schibsted Grotesk", system-ui, sans-serif;
-  font-size: 0.85rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.48rem;
+  line-height: 1.7;
   padding: 0.45rem 0.65rem 0.55rem;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .wmap__hud-row {
@@ -237,16 +239,18 @@
 
 .wmap__hud-title {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.52rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
   color: #f8f8d0;
+  line-height: 1.6;
 }
 
 .wmap__hud-meta {
   margin: 0;
   color: #c0c0f8;
-  font-size: 0.78rem;
+  font-size: 0.42rem;
+  line-height: 1.7;
 }
 
 .wmap__hud-cmds {
@@ -259,9 +263,10 @@
   border: 2px solid #f8f8f8;
   background: #000080;
   color: #f8f8f8;
-  padding: 0.2rem 0.55rem;
-  font: inherit;
-  font-size: 0.78rem;
+  padding: 0.35rem 0.5rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.42rem;
+  line-height: 1.5;
   cursor: pointer;
   letter-spacing: 0.04em;
 }

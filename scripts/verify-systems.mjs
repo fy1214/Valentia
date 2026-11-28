@@ -567,6 +567,20 @@ mustInclude(
   "gaiden-script-fidelity",
 );
 mustInclude(
+  "src/data/talkRecruit.ts",
+  [
+    "被山贼抓进这座神殿",
+    "请你指挥解放军，拯救索菲亚",
+    "右臂上的印记",
+  ],
+  "talk-recruit-script",
+);
+mustInclude(
+  "src/components/WorldMapView.css",
+  ["world-landmarks.png", "background-position: -32px 0", '"Press Start 2P"'],
+  "wmap-landmarks-hud",
+);
+mustInclude(
   "src/data/villages.ts",
   [
     '"celica-coast"',
@@ -1190,6 +1204,7 @@ for (const art of [
   "public/art/nes-tileset.png",
   "public/art/nes-buildings.png",
   "public/art/nes-worldtiles.png",
+  "public/art/world-landmarks.png",
   "public/art/world-map.png",
 ]) {
   if (!existsSync(join(root, art))) {
@@ -1197,7 +1212,7 @@ for (const art of [
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 10);
+console.log("OK art-atlases", 11);
 
 console.log("OK systems", {
   chapters: chapterIds.length,
