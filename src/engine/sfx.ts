@@ -456,6 +456,30 @@ export function nesSweepStep(
   return next;
 }
 
+/**
+ * One sweep divider clock (2A03 half-frame). Counts `divider` down from
+ * `period` (0–7 → period+1); when it underflows, reloads and returns
+ * `clockSweep: true` so `nesSweepStep` may rewrite the timer. A $4001/$4005
+ * write sets `reload` to force the next clock to reload. Still WEAK vs NSF.
+ */
+export function nesSweepDividerClockStep(
+  divider: number,
+  opts: {
+    period?: number;
+    reload?: boolean;
+  } = {},
+): { divider: number; clockSweep: boolean } {
+  const period = Math.max(0, Math.min(7, (opts.period ?? 0) | 0));
+  if (opts.reload) {
+    return { divider: period, clockSweep: false };
+  }
+  let d = Math.max(0, divider | 0);
+  if (d > 0) {
+    return { divider: d - 1, clockSweep: false };
+  }
+  return { divider: period, clockSweep: true };
+}
+
 type PulseOpts = {
   /** NES envelope unit: stepped decay (default) or hold-then-cut. */
   envelope?: "decay" | "sustain";

@@ -1897,6 +1897,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesSweepDividerClockStep",
+    "clockSweep",
+    "reload",
+  ],
+  "nes-2a03-sweep-divider-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",
