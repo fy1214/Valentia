@@ -2720,6 +2720,9 @@ mustInclude(
     "Quinary temple pip",
     "Quinary jawline pip",
     "quinary-temple-jaw-pip=True",
+    "Senary chin pip",
+    "Senary ear pip",
+    "senary-chin-ear-pip=True",
   ],
   "portraits-tertiary-pip",
 );

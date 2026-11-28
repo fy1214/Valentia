@@ -53,6 +53,9 @@ def assemble_face(im: Image.Image, mx: int, my: int, tw: int, th: int) -> Image.
     # Quinary temple pip — denser talk-face OAM (full ROM tables still WEAK)
     temple = meta16(im, mx + 2, my).crop((0, 0, 8, 8))
     out.paste(temple, (tw * 16 - 8, 8), temple)
+    # Senary chin pip — denser talk-face OAM (full ROM tables still WEAK)
+    chin = meta16(im, mx + 1, my + 2).crop((0, 8, 8, 16))
+    out.paste(chin, (tw * 8 - 4, th * 16 - 8), chin)
     return out
 
 
@@ -70,6 +73,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     # Quinary jawline pip — denser face OAM (full ROM tables still WEAK)
     jaw = meta16(im, mx + 1, my + 1).crop((8, 8, 16, 16))
     out.paste(jaw, (24, 24), jaw)
+    # Senary ear pip — denser face OAM (full ROM tables still WEAK)
+    ear = meta16(im, mx, my + 1).crop((0, 0, 8, 8))
+    out.paste(ear, (0, 16), ear)
     return out
 
 
@@ -173,7 +179,7 @@ def main() -> None:
         f"wrote {out.name} slots=32 unique "
         f"celica@{CELICA_SLOT} saber@{SABER_SLOT} alm@{ALM_SLOT} lukas@{LUKAS_SLOT} "
         f"bank003+009+010 tertiary-pip=True quaternary-cheek-pip=True "
-        f"quinary-temple-jaw-pip=True"
+        f"quinary-temple-jaw-pip=True senary-chin-ear-pip=True"
     )
 
 
