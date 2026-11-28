@@ -2133,6 +2133,9 @@ mustInclude(
     "$4012 sample address",
     "$C000 + N×64",
     "sampleAddress: 0x00",
+    "nesDmcDirectLoad",
+    "$4011 direct load",
+    "directLoad: 48",
   ],
   "nes-2a03-dmc-loop-irq",
 );

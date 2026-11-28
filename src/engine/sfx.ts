@@ -680,6 +680,12 @@ type DmcOpts = {
    * synthetic delta shapes — ROM/NSF sample banks remain WEAK.
    */
   sampleAddress?: number;
+  /**
+   * $4011 direct load — 7-bit value written into the DMC delta counter
+   * (bits 0–6). Seeds the DAC level before the sample stream clocks.
+   * Still WEAK vs authentic NSF/ROM sample banks.
+   */
+  directLoad?: number;
 };
 
 /**
@@ -698,6 +704,14 @@ export function nesDmcSampleBytes(lengthReg: number): number {
 export function nesDmcSampleAddress(addressReg: number): number {
   const n = Math.max(0, Math.min(255, addressReg | 0));
   return 0xc000 + n * 64;
+}
+
+/**
+ * Clamp a $4011 direct-load write to the 7-bit DMC DAC (0–127).
+ * Still WEAK vs authentic NSF — no side-channel DAC PCM streaming.
+ */
+export function nesDmcDirectLoad(value: number): number {
+  return Math.max(0, Math.min(127, value | 0));
 }
 
 function dmcKick(
@@ -724,7 +738,9 @@ function dmcKick(
   const data = buf.getChannelData(0);
   const dmcHz = NES_DMC_RATES_NTSC[Math.max(0, Math.min(15, rateIndex))]!;
   const clocksPerSample = dmcHz / ac.sampleRate;
-  let level = 64; // mid 7-bit counter
+  // $4011 direct load seeds the 7-bit delta counter (default mid-point 64)
+  let level =
+    opts.directLoad != null ? nesDmcDirectLoad(opts.directLoad) : 64;
   let clockAcc = 0;
   // $4012 sample address — register parity only (no ROM bank fetch yet)
   if (opts.sampleAddress != null) {
@@ -1058,11 +1074,12 @@ function tickBgm() {
     });
   }
   if (bgmKind === "map" && bgmStep % 8 === 0) {
-    // Soft DMC footfall — $4012/$4013 one-shot IRQ silence
+    // Soft DMC footfall — $4011/$4012/$4013 one-shot IRQ silence
     dmcKick(0.06, 0.012, {
       rateIndex: 10,
       loop: false,
       irq: true,
+      directLoad: 48,
       sampleAddress: 0x00,
       sampleLength: 1,
     });
@@ -1072,6 +1089,7 @@ function tickBgm() {
       rateIndex: 11,
       loop: false,
       irq: true,
+      directLoad: 72,
       sampleAddress: 0x10,
       sampleLength: 2,
     });
