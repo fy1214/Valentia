@@ -1552,8 +1552,18 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["SlashFx", "combat-dmg", "NesDigits"],
+  ["SlashFx", "combat-dmg", "NesDigits", "combat-dmg--miss", "MISS"],
   "combat-slash-dmg",
+);
+mustInclude(
+  "src/engine/battle.ts",
+  ["StrikeResult", "miss:", "crit:", "return primary"],
+  "strike-result-popup",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["map-cursor-blink", "combat-dmg__miss", "combat-dmg__crt"],
+  "nes-miss-cursor-css",
 );
 mustInclude(
   "scripts/build-portraits.py",

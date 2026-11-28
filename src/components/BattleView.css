@@ -1201,9 +1201,36 @@
   right: 18%;
   top: 28%;
   z-index: 3 !important;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   animation: combat-dmg-pop 0.55s steps(4) both;
   filter: drop-shadow(0 2px 0 #000);
   pointer-events: none;
+}
+
+.combat-dmg__miss {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  color: #f8f8f8;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000;
+}
+
+.combat-dmg__crt {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  color: #f8d030;
+  letter-spacing: 0.1em;
+}
+
+.combat-dmg--miss {
+  right: 22%;
+}
+
+.combat-dmg--crit .nes-digits {
+  filter: brightness(1.35) saturate(1.4);
 }
 
 @keyframes combat-dmg-pop {
@@ -1218,6 +1245,29 @@
   100% {
     opacity: 1;
     transform: translateY(-18px) scale(1);
+  }
+}
+
+/* NES map cursor — blinking corner brackets on hovered cell */
+.cell--hover::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow:
+    inset 2px 2px 0 #f8f8f8,
+    inset -2px -2px 0 #f8f8f8;
+  animation: map-cursor-blink 0.45s steps(2) infinite;
+}
+
+@keyframes map-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
   }
 }
 

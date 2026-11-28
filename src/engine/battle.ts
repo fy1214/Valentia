@@ -713,6 +713,14 @@ export function triangleAttackReady(
   });
 }
 
+/** Outcome of the attacker's first strike (for NES damage / MISS / CRT popups). */
+export type StrikeResult = {
+  miss: boolean;
+  crit: boolean;
+  dmg: number;
+  sealed?: boolean;
+};
+
 export function resolveAttack(
   attacker: BattleUnit,
   defender: BattleUnit,
@@ -721,15 +729,20 @@ export function resolveAttack(
   nextId: () => number,
   allUnits?: BattleUnit[],
   playerTurn = 0,
-): void {
+): StrikeResult {
   const paid = new Set<string>();
   const roster = allUnits ?? [attacker, defender];
   const triangle = triangleAttackReady(roster, attacker, defender);
   if (triangle) {
     log.push({ id: nextId(), text: "白骑士的三角形攻击！" });
   }
+  let primary: StrikeResult | null = null;
+  const recordPrimary = (r: StrikeResult) => {
+    if (!primary) primary = r;
+  };
   const strike = (a: BattleUnit, d: BattleUnit, forceCrit = false) => {
     if (!a.alive || !d.alive) return;
+    const isPrimary = a.id === attacker.id && d.id === defender.id && !primary;
     const wpn = equippedWeapon(a);
     if ((wpn.hpCost ?? 0) > 0 && !paid.has(a.id)) {
       if (!payMagicCost(a, log, nextId)) return;
@@ -745,11 +758,13 @@ export function resolveAttack(
     if (wpn.expelTerrors) {
       if (!TERROR_CLASSES.has(d.classId)) {
         log.push({ id: nextId(), text: `${wpn.name} 对 ${d.name} 无效` });
+        if (isPrimary) recordPrimary({ miss: true, crit: false, dmg: 0 });
         return;
       }
       d.hp = 0;
       d.alive = false;
       log.push({ id: nextId(), text: `${a.name} 以${wpn.name}驱散了 ${d.name}` });
+      if (isPrimary) recordPrimary({ miss: false, crit: false, dmg: 99 });
       return;
     }
     if (jedahBarrierUp(d, playerTurn)) {
@@ -757,17 +772,21 @@ export function resolveAttack(
         id: nextId(),
         text: `${d.name} 的结界挡下了攻击！（每第4回合才可伤害）`,
       });
+      if (isPrimary) recordPrimary({ miss: true, crit: false, dmg: 0 });
       return;
     }
     const { dmg, hit, crit } = forecastDamage(a, d, map, playerTurn);
     const roll = Math.random() * 100;
     if (!forceCrit && roll > hit) {
       log.push({ id: nextId(), text: `${a.name} 未命中 ${d.name}` });
+      if (isPrimary) recordPrimary({ miss: true, crit: false, dmg: 0 });
       return;
     }
     let final = dmg;
+    let didCrit = false;
     if (!wpn.setHpToOne && (forceCrit || Math.random() * 100 < crit)) {
       final *= 2;
+      didCrit = true;
       log.push({
         id: nextId(),
         text: forceCrit
@@ -785,6 +804,7 @@ export function resolveAttack(
     } else {
       log.push({ id: nextId(), text: `${a.name} 攻击 ${d.name}，造成 ${final}` });
     }
+    if (isPrimary) recordPrimary({ miss: false, crit: didCrit, dmg: final });
     d.hp = Math.max(0, d.hp - final);
     if (wpn.drain && final > 0 && a.alive) {
       const before = a.hp;
@@ -831,7 +851,7 @@ export function resolveAttack(
       const [minR, maxR] = defender.attackRange;
       if (dist >= minR && dist <= maxR) strike(defender, attacker);
     }
-    return;
+    return { miss: true, crit: false, dmg: 0, sealed: true };
   }
 
   const { double } = forecastDamage(attacker, defender, map, playerTurn);
@@ -842,6 +862,7 @@ export function resolveAttack(
     if (dist >= minR && dist <= maxR) strike(defender, attacker);
   }
   if (attacker.alive && defender.alive && double) strike(attacker, defender, triangle);
+  return primary ?? { miss: false, crit: false, dmg: 0 };
 }
 
 export function checkPhaseEnd(

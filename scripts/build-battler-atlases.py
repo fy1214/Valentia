@@ -62,7 +62,8 @@ SLOT_CLASS: dict[int, str] = {
 StrikeSeq = tuple[str, tuple[int, int], tuple[int, int], tuple[int, int], tuple[int, int]]
 
 STRIKE_FRAMES: dict[str, StrikeSeq] = {
-    "soldier": ("bank001", (0, 0), (1, 0), (2, 0), (1, 0)),
+    # bank002 shield-soldier metas (rows 4–5)
+    "soldier": ("bank002", (0, 4), (1, 4), (5, 4), (1, 4)),
     # bank000 lower armor metas — denser knight/baron strike poses
     "knight": ("bank000", (0, 8), (1, 8), (0, 13), (1, 8)),
     "baron": ("bank000", (0, 8), (0, 13), (1, 13), (1, 8)),

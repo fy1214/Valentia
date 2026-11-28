@@ -189,6 +189,8 @@ export function BattleView({
     hit: number;
     atc: number;
     def: number;
+    /** Resolved first-strike popup (set after resolveAttack). */
+    popup?: { miss: boolean; crit: boolean; dmg: number };
   } | null>(null);
   const [log, setLog] = useState<BattleLogEntry[]>([
     { id: 0, text: `${chapter.title} · ${chapter.subtitle}——${map.objective}` },
@@ -483,6 +485,7 @@ export function BattleView({
           playSfx("combat");
           const enemyBossQuote = bossBattleQuoteFor(atk);
           if (enemyBossQuote) pushLog(`「${atk.name}」${enemyBossQuote}`);
+          const hud = combatHudStats(atk, def, map, playerTurn);
           setCombatFx({
             atkId: atk.id,
             defId: def.id,
@@ -499,11 +502,9 @@ export function BattleView({
             defHp: def.hp,
             defMaxHp: def.maxHp,
             terrain: tileAt(map, def.x, def.y) ?? "plains",
-            ...combatHudStats(atk, def, map, playerTurn),
+            ...hud,
           });
           await wait(180);
-          playSfx("hit");
-          await wait(combatStyleFor(atk) === "melee" ? 480 : 560);
           if (cancelled) {
             setCombatFx(null);
             return;
@@ -513,7 +514,31 @@ export function BattleView({
           let nid = logId.current;
           const defWasAlive = def.alive;
           const atkWasAlive = atk.alive;
-          resolveAttack(atk, def, map, entries, () => nid++, next, playerTurn);
+          const strike = resolveAttack(
+            atk,
+            def,
+            map,
+            entries,
+            () => nid++,
+            next,
+            playerTurn,
+          );
+          playSfx(strike.miss ? "miss" : strike.crit ? "crit" : "hit");
+          setCombatFx((fx) =>
+            fx
+              ? {
+                  ...fx,
+                  defHp: def.hp,
+                  atkHp: atk.hp,
+                  popup: {
+                    miss: strike.miss,
+                    crit: strike.crit,
+                    dmg: strike.dmg,
+                  },
+                }
+              : fx,
+          );
+          await wait(combatStyleFor(atk) === "melee" ? 520 : 600);
           if (defWasAlive && !def.alive && def.classId === "cantor") {
             dismissCantorSummons(next, def.id, entries, () => nid++);
           }
@@ -863,8 +888,6 @@ export function BattleView({
             });
           }
           await wait(180);
-          playSfx("hit");
-          await wait(previewAtk && combatStyleFor(previewAtk) !== "melee" ? 560 : 480);
           const next = unitsRef.current.map((u) => ({ ...u }));
           const atk = next.find((u) => u.id === atkId);
           const def = next.find((u) => u.id === defId);
@@ -874,12 +897,38 @@ export function BattleView({
             return;
           }
           const before = [atk, def].map((u) => ({ ...u }));
-          const defHpBefore = def.hp;
           const atkHpBefore = atk.hp;
+          const defHpBefore = def.hp;
           const entries: BattleLogEntry[] = [];
           let nid = logId.current;
           const wasAlive = def.alive;
-          resolveAttack(atk, def, map, entries, () => nid++, next, playerTurn);
+          const strike = resolveAttack(
+            atk,
+            def,
+            map,
+            entries,
+            () => nid++,
+            next,
+            playerTurn,
+          );
+          playSfx(strike.miss ? "miss" : strike.crit ? "crit" : "hit");
+          setCombatFx((fx) =>
+            fx
+              ? {
+                  ...fx,
+                  defHp: def.hp,
+                  atkHp: atk.hp,
+                  popup: {
+                    miss: strike.miss,
+                    crit: strike.crit,
+                    dmg: strike.dmg,
+                  },
+                }
+              : fx,
+          );
+          await wait(
+            previewAtk && combatStyleFor(previewAtk) !== "melee" ? 600 : 520,
+          );
           if (wasAlive && !def.alive && def.classId === "cantor") {
             dismissCantorSummons(next, def.id, entries, () => nid++);
           }
@@ -892,6 +941,7 @@ export function BattleView({
           // Brief counterstrike FX when the defender struck back
           if (def.alive && atk.hp < atkHpBefore) {
             playSfx("combat");
+            const counterDmg = Math.max(0, atkHpBefore - atk.hp);
             setCombatFx({
               atkId: def.id,
               defId: atk.id,
@@ -909,6 +959,7 @@ export function BattleView({
               defMaxHp: atk.maxHp,
               terrain: tileAt(map, atk.x, atk.y) ?? "plains",
               ...combatHudStats(def, atk, map, playerTurn),
+              popup: { miss: false, crit: false, dmg: counterDmg },
             });
             await wait(160);
             playSfx("hit");
@@ -1575,8 +1626,30 @@ export function BattleView({
               hitFlash
               size={96}
             />
-            <span className="combat-dmg" aria-hidden>
-              <NesDigits value={combatFx.atc} scale={3} pad={2} />
+            <span
+              className={`combat-dmg${
+                combatFx.popup?.miss
+                  ? " combat-dmg--miss"
+                  : combatFx.popup?.crit
+                    ? " combat-dmg--crit"
+                    : ""
+              }`}
+              aria-hidden
+            >
+              {combatFx.popup?.miss ? (
+                <span className="combat-dmg__miss">MISS</span>
+              ) : (
+                <>
+                  {combatFx.popup?.crit ? (
+                    <span className="combat-dmg__crt">CRT</span>
+                  ) : null}
+                  <NesDigits
+                    value={combatFx.popup?.dmg ?? combatFx.atc}
+                    scale={3}
+                    pad={2}
+                  />
+                </>
+              )}
             </span>
           </div>
           <div className="combat-scene__strip">
