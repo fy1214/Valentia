@@ -514,10 +514,29 @@ mustInclude(
     "SHOP_TIER_BASIC",
     "SHOP_TIER_MID",
     "SHOP_TIER_LATE",
+    "SHOP_BY_HUB",
     "shopStockForHub",
+    '"alm-hub-zofia"',
+    '"celica-mila"',
     'hubId.includes("zofia")',
   ],
   "hub-shop-tiers",
+);
+mustInclude(
+  "src/data/villages.ts",
+  [
+    '"celica-coast"',
+    '"alm-border"',
+    '"alm-secret-shrine"',
+    '"alm-rigel-plains"',
+    '"overworld-skirmish"',
+  ],
+  "village-event-backfill",
+);
+mustInclude(
+  "src/data/mapFactory.ts",
+  ["mapWantsFog", "return false"],
+  "nes-no-battle-fog",
 );
 mustInclude(
   "scripts/verify-dual-clear.mjs",

@@ -57,15 +57,12 @@ export function autoPairWarps(map: MapDef): MapDef {
   return { ...map, warps };
 }
 
-/** Gaiden dungeon / temple interiors use fog of war. */
-export function mapWantsFog(chapterId: string): boolean {
-  return (
-    chapterId.includes("duma-temple") ||
-    chapterId.includes("duma-tower") ||
-    chapterId.includes("mouth") ||
-    chapterId.includes("white-door") ||
-    chapterId.includes("dragons-maw")
-  );
+/**
+ * NES Fire Emblem Gaiden has no battle fog of war.
+ * Kept as a hook for optional remake-style fog; currently always off for parity.
+ */
+export function mapWantsFog(_chapterId: string): boolean {
+  return false;
 }
 
 /**

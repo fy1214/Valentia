@@ -255,9 +255,11 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "port-girl",
       title: "港镇少女",
-      lines: ["海盗抢走了粮食……请救救大家！"],
+      lines: [
+        "海盗抢走了粮食……请救救大家！",
+        "（对话招募：与巴尔博／卡缪交谈）",
+      ],
       gold: 20,
-      recruit: "valbar",
     },
   ],
   "celica-desert": [
@@ -424,7 +426,7 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       fullHeal: true,
     },
   ],
-    "alm-forest-cross": [
+  "alm-forest-cross": [
     {
       id: "cross-guide",
       title: "伐木工",
@@ -533,6 +535,66 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       lines: ["白之门后是神殿的禁地。", "愿米拉与你同在。"],
       fullHeal: true,
       gold: 90,
+    },
+  ],
+  "celica-coast": [
+    {
+      id: "coast-fisher",
+      title: "渔民",
+      lines: ["海盗封锁了航路。", "诺维斯港的赛巴或许能帮忙。"],
+      gold: 40,
+    },
+  ],
+  "alm-rigel-plains": [
+    {
+      id: "plains-scout",
+      title: "平原斥候",
+      lines: ["利格尔军在平原布阵。", "小心重装骑士的冲锋。"],
+      gold: 55,
+    },
+  ],
+  "alm-dragons-maw": [
+    {
+      id: "maw-hunter",
+      title: "猎龙人",
+      lines: ["龙之口有死灵龙出没。", "带上圣属性武器。"],
+      gold: 70,
+      item: "blessed_sword",
+    },
+  ],
+  "alm-border": [
+    {
+      id: "border-guard",
+      title: "国境卫兵",
+      lines: ["索菲亚与利格尔的国境线。", "过了这里就回不去了。"],
+      gold: 60,
+      fullHeal: true,
+    },
+  ],
+  "alm-secret-shrine": [
+    {
+      id: "secret-oracle",
+      title: "隐士",
+      lines: ["秘密神殿回应勇者的祈祷。", "愿力量与你同在。"],
+      gold: 80,
+      fullHeal: true,
+    },
+  ],
+  "celica-arena": [
+    {
+      id: "arena-bookie",
+      title: "竞技场管事",
+      lines: ["赢了就有赏金。", "输了也不扣命——这次是演习。"],
+      gold: 30,
+    },
+  ],
+  "overworld-skirmish": [
+    {
+      id: "skirmish-farmer",
+      title: "逃难农民",
+      lines: ["游荡敌军烧了田地……", "拜托消灭他们！"],
+      gold: 25,
+      fullHeal: true,
     },
   ],
 };

@@ -879,6 +879,214 @@ const SHOP_TIER_LATE = [
   "expel",
 ] as const;
 
+/**
+ * Per-location Gaiden shop tables (node id → stock).
+ * Exact ROM lists vary by translation dump; these mirror act progression:
+ * early villages = iron + leather; Zofia/ports = steel/javelin/thunder;
+ * Rigel/merge/Duma = silver + rings + white magic.
+ */
+export const SHOP_BY_HUB: Record<string, readonly string[]> = {
+  // Act 1 — Ram / early Alm
+  "alm-start": [
+    "sword",
+    "lance",
+    "axe",
+    "bow",
+    "leather_shield",
+    "recover",
+    "heal_ring",
+  ],
+  "alm-thieves-shrine": ["sword", "lance", "bow", "recover", "leather_shield"],
+  "alm-deliverance": [
+    "sword",
+    "steel_sword",
+    "lance",
+    "javelin",
+    "bow",
+    "steel_bow",
+    "leather_shield",
+    "recover",
+  ],
+  // Act 2 — Zofia
+  "alm-hub-zofia": [
+    "sword",
+    "steel_sword",
+    "lance",
+    "steel_lance",
+    "javelin",
+    "axe",
+    "bow",
+    "steel_bow",
+    "fire",
+    "thunder",
+    "seraphim",
+    "recover",
+    "leather_shield",
+    "steel_shield",
+    "heal_ring",
+    "blessed_ring",
+  ],
+  "alm-zofia-castle": [
+    "steel_sword",
+    "steel_lance",
+    "javelin",
+    "steel_bow",
+    "thunder",
+    "seraphim",
+    "recover",
+    "steel_shield",
+    "blessed_ring",
+  ],
+  "alm-forest-village": [
+    "sword",
+    "lance",
+    "bow",
+    "fire",
+    "recover",
+    "leather_shield",
+    "heal_ring",
+  ],
+  // Act 3 — Rigel approach
+  "alm-fear-shrine": [
+    "steel_sword",
+    "steel_lance",
+    "javelin",
+    "steel_bow",
+    "thunder",
+    "nosferatu",
+    "recover",
+    "steel_shield",
+    "blessed_shield",
+  ],
+  "alm-secret-shrine": [
+    "steel_sword",
+    "ridersbane",
+    "steel_bow",
+    "thunder",
+    "seraphim",
+    "recover",
+    "steel_shield",
+  ],
+  "alm-rigel-castle": [...SHOP_TIER_LATE],
+  "alm-last-bastion": [
+    "silver_sword",
+    "silver_lance",
+    "silver_bow",
+    "excalibur",
+    "seraphim",
+    "physic",
+    "angel_ring",
+    "silver_shield",
+    "rewarp",
+  ],
+  // Celica — Novis / sea / desert
+  "celica-start": [
+    "sword",
+    "lance",
+    "bow",
+    "fire",
+    "recover",
+    "leather_shield",
+    "heal_ring",
+  ],
+  "celica-pirate-throne": [
+    "sword",
+    "steel_sword",
+    "lance",
+    "javelin",
+    "axe",
+    "bow",
+    "steel_bow",
+    "fire",
+    "recover",
+    "leather_shield",
+    "steel_shield",
+  ],
+  "celica-mountain-village": [
+    "sword",
+    "lance",
+    "axe",
+    "bow",
+    "fire",
+    "recover",
+    "leather_shield",
+  ],
+  "celica-desert-keep": [
+    "steel_sword",
+    "steel_lance",
+    "javelin",
+    "steel_bow",
+    "thunder",
+    "seraphim",
+    "recover",
+    "steel_shield",
+    "blessed_ring",
+  ],
+  "celica-grieth": [
+    "steel_sword",
+    "steel_lance",
+    "javelin",
+    "ridersbane",
+    "steel_bow",
+    "thunder",
+    "seraphim",
+    "recover",
+    "steel_shield",
+  ],
+  "celica-mila": [
+    "steel_sword",
+    "blessed_sword",
+    "steel_lance",
+    "blessed_lance",
+    "steel_bow",
+    "blessed_bow",
+    "seraphim",
+    "angel",
+    "recover",
+    "physic",
+    "blessed_ring",
+    "angel_ring",
+    "blessed_shield",
+  ],
+  "celica-mila-statue": [
+    "seraphim",
+    "angel",
+    "recover",
+    "physic",
+    "angel_ring",
+    "prayer_ring",
+    "blessed_shield",
+  ],
+  "celica-seabound": [
+    "sword",
+    "lance",
+    "bow",
+    "fire",
+    "recover",
+    "leather_shield",
+  ],
+  // Act 4–5 shared
+  "merge-ready": [...SHOP_TIER_LATE],
+  "duma-temple-1": [...SHOP_TIER_LATE],
+  "duma-temple-3": [
+    "silver_sword",
+    "silver_lance",
+    "silver_bow",
+    "excalibur",
+    "aura",
+    "nosferatu",
+    "physic",
+    "warp",
+    "expel",
+    "angel_ring",
+    "mage_ring",
+    "speed_ring",
+    "silver_shield",
+    "dracoshield",
+  ],
+};
+
+/** Fallback tiers when a cleared site has no explicit SHOP_BY_HUB row. */
 const HUB_SHOP_TIER: Record<string, readonly string[]> = {
   "alm-start": SHOP_TIER_BASIC,
   "celica-start": SHOP_TIER_BASIC,
@@ -888,13 +1096,21 @@ const HUB_SHOP_TIER: Record<string, readonly string[]> = {
   "merge-ready": SHOP_TIER_LATE,
 };
 
-/** Gaiden hubs: early villages sell basics; Zofia mid stock; post-merge late stock. */
+/** Gaiden shops: prefer explicit per-hub stock, else act-tier heuristics. */
 export function shopStockForHub(hubId: string): readonly string[] {
+  if (SHOP_BY_HUB[hubId]) return SHOP_BY_HUB[hubId]!;
   if (HUB_SHOP_TIER[hubId]) return HUB_SHOP_TIER[hubId]!;
   if (hubId.includes("merge") || hubId.includes("duma") || hubId.includes("rigel")) {
     return SHOP_TIER_LATE;
   }
-  if (hubId.includes("zofia") || hubId.includes("hub") || hubId.includes("port")) {
+  if (
+    hubId.includes("zofia") ||
+    hubId.includes("hub") ||
+    hubId.includes("port") ||
+    hubId.includes("castle") ||
+    hubId.includes("throne") ||
+    hubId.includes("keep")
+  ) {
     return SHOP_TIER_MID;
   }
   return SHOP_TIER_BASIC;

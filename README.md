@@ -46,7 +46,7 @@ npm run build
 - Class terrain move groups; swamp −5 HP; forest avoid 40
 - Mid-battle adjacent free trade; Duma warp pads
 - Bow/magic combat projectiles; weapon weight → attack speed
-- Witch warp AI, cantor summons; fog of war on dungeon maps
+- Witch warp AI, cantor summons (NES Gaiden has no battle fog — FOW hook disabled)
 - Shops / bags, villager multi-path promote; Alm story weapons
 - NES CHR unit + portrait + battler + terrain atlases
 - Procedural map / battle / dungeon BGM + UI SFX
