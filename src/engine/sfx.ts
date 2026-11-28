@@ -449,6 +449,13 @@ type NoiseOpts = {
    * When set, length does not cut and the envelope reloads instead of dying.
    */
   lengthHalt?: boolean;
+  /**
+   * $400C bit 4 — constant volume mode. When set, `volume` (bits 0–3, 0–15)
+   * is a fixed noise amp instead of an envelope period; still WEAK vs NSF.
+   */
+  constantVolume?: boolean;
+  /** $400C bits 0–3 — volume / envelope period (0–15). */
+  volume?: number;
 };
 
 function noiseBurst(
@@ -499,28 +506,38 @@ function noiseBurst(
   filter.frequency.value = cutoff;
   const g = ac.createGain();
   const env = opts.envelope ?? "decay";
-  if (env === "sustain") {
+  // $400C bit 4 constant volume: scale gain by bits 0–3 (0–15 → 0–1)
+  const volNibble =
+    opts.volume != null ? Math.max(0, Math.min(15, opts.volume | 0)) / 15 : 1;
+  const amp = gain * (opts.constantVolume ? volNibble : 1);
+  if (opts.constantVolume) {
+    // Noise constant volume — no envelope decay
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.004);
-    g.gain.setValueAtTime(gain, t0 + Math.max(0.01, gate - 0.015));
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, amp), t0 + 0.003);
+    g.gain.setValueAtTime(amp, t0 + Math.max(0.01, gate - 0.015));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + gate);
+  } else if (env === "sustain") {
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(amp, t0 + 0.004);
+    g.gain.setValueAtTime(amp, t0 + Math.max(0.01, gate - 0.015));
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + gate);
   } else {
     // Decay stepped on frame-sequencer envelope clocks (~240 Hz) like pulse
     const qf = 1 / NES_FRAME_SEQUENCER_HZ;
     const maxSteps = Math.max(1, Math.floor(gate / qf));
-    let level = gain;
+    let level = amp;
     let t = t0;
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.003);
+    g.gain.exponentialRampToValueAtTime(amp, t0 + 0.003);
     for (let i = 0; i < maxSteps && level > 0.0001; i++) {
       const clocks = frameSequencerClocks();
       t += qf;
       if (clocks.envelope) {
         if (opts.lengthHalt) {
           // Noise envelope loop under $400C bit 5 halt
-          level = gain;
+          level = amp;
         } else {
-          level = Math.max(0.0001, level - gain / 8);
+          level = Math.max(0.0001, level - amp / 8);
         }
         g.gain.setValueAtTime(level, t);
       }
@@ -893,9 +910,11 @@ function tickBgm() {
   }
   if (bgmKind === "battle" && bgmStep % 4 === 3) {
     // NTSC noise period $0C — metallic short-mode hat + length cut
+    // $400C bit 4 constant volume for a fixed hat tick
     noiseBurst(0.035, 0.011, 2400, "short", {
       timerPeriod: { nesPeriod: 12 },
-      envelope: "decay",
+      constantVolume: true,
+      volume: 8,
       lengthIndex: 2,
     });
   }

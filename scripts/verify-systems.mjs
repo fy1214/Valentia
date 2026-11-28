@@ -2326,6 +2326,16 @@ mustInclude(
   "nes-2a03-noise-length-halt",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "Noise constant volume — no envelope decay",
+    "$400C bit 4",
+    "constantVolume: true",
+    "metallic short-mode hat",
+  ],
+  "nes-2a03-noise-constant-volume",
+);
+mustInclude(
   "scripts/build-world-landmarks.py",
   ["dense-overlay=True", "neighbor row below"],
   "world-landmarks-dense",
