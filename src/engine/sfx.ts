@@ -531,6 +531,31 @@ export function nesEnvelopeDecayStep(
 }
 
 /**
+ * One envelope divider clock (2A03 quarter-frame). The period divider counts
+ * from `period` (volume nibble, 0–15 → period+1) down to 0; when it underflows
+ * it reloads and returns `clockDecay: true` so the decay unit steps.
+ * Writing the envelope control with startFlag set reloads the divider to
+ * `period`. Still WEAK vs authentic NSF — no per-channel CPU divider RAM.
+ */
+export function nesEnvelopeDividerClockStep(
+  divider: number,
+  opts: {
+    period?: number;
+    startFlag?: boolean;
+  } = {},
+): { divider: number; clockDecay: boolean } {
+  const period = Math.max(0, Math.min(15, (opts.period ?? 0) | 0));
+  if (opts.startFlag) {
+    return { divider: period, clockDecay: false };
+  }
+  let d = Math.max(0, divider | 0);
+  if (d > 0) {
+    return { divider: d - 1, clockDecay: false };
+  }
+  return { divider: period, clockDecay: true };
+}
+
+/**
  * Map $4003 / $4007 / $400B / $400F bits 3–7 to a length-counter table index.
  * Hardware loads NES_LENGTH_COUNTER[index] on the write (and sets envelope
  * start on pulse/noise). Still WEAK vs authentic NSF phrase tables.

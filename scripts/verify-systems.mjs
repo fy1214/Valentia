@@ -1878,6 +1878,16 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesEnvelopeDividerClockStep",
+    "clockDecay",
+    "period",
+    "divider",
+  ],
+  "nes-2a03-envelope-divider-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",
