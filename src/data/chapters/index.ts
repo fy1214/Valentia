@@ -827,7 +827,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("catria", "player", 6, 7),
+      // Catria appears seeking Celica — Talk to recruit (Gaiden Whitewing).
+      unitFromCharacter("catria", "enemy", 6, 3),
       ...foes([
         ["e1", "魔物", "revenant", 10, 2],
         ["e2", "魔物", "mage_f", 11, 3],
@@ -878,7 +879,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("palla", "player", 6, 7),
+      // Palla searches for Est — Talk (Celica) to recruit.
+      unitFromCharacter("palla", "enemy", 6, 3),
       ...foes([
         ["e1", "教团", "soldier", 10, 2],
         ["e2", "魔女", "witch", 11, 3],
@@ -903,7 +905,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [2, 7],
         [5, 8],
       ]),
-      unitFromCharacter("est", "player", 6, 8),
+      // Est held in Duma Tower — Talk (Palla/Catria/Celica) to recruit.
+      unitFromCharacter("est", "enemy", 7, 1),
       ...foes([
         ["e1", "教团", "knight", 7, 2],
         ["e2", "教团", "mage_m", 8, 3],

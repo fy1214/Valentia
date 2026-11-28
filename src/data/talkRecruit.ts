@@ -53,6 +53,30 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "deen",
     },
   ],
+  "celica-dolth": [
+    {
+      enemyId: "catria",
+      speakers: ["celica"],
+      lines: ["卡秋娅：「我在找妹妹艾丝特……能让我同行吗？」"],
+      recruitId: "catria",
+    },
+  ],
+  "celica-mila-statue": [
+    {
+      enemyId: "palla",
+      speakers: ["celica", "catria"],
+      lines: ["帕奥拉：「艾丝特还在杜马之塔。请助我一臂之力。」"],
+      recruitId: "palla",
+    },
+  ],
+  "celica-duma-tower-1": [
+    {
+      enemyId: "est",
+      speakers: ["celica", "palla", "catria"],
+      lines: ["艾丝特：「姐姐！……谢谢你们来救我。」"],
+      recruitId: "est",
+    },
+  ],
   "alm-nuibaba": [
     {
       enemyId: "delthea",
