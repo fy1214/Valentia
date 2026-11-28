@@ -611,6 +611,56 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     ],
   ),
 
+  "alm-dragons-maw": ch(
+    "alm-dragons-maw",
+    "第四章",
+    "龙之口",
+    "alm",
+    "mountain",
+    "龙之口",
+    [
+      ...almParty([
+        [2, 9],
+        [3, 9],
+        [4, 9],
+        [1, 8],
+        [5, 8],
+      ]),
+      ...foes([
+        ["e1", "死灵龙", "necrodragon", 10, 2],
+        ["e2", "石像鬼", "gargoyle", 12, 3],
+        ["e3", "魔女", "witch", 9, 2],
+        ["e4", "巫师", "cantor", 11, 4],
+        ["boss", "古龙", "necrodragon", 7, 1],
+      ]),
+    ],
+  ),
+
+  "alm-border": ch(
+    "alm-border",
+    "第四章",
+    "国境之战",
+    "alm",
+    "forest",
+    "索菲亚—利格尔国境",
+    [
+      ...almParty([
+        [2, 12],
+        [3, 12],
+        [4, 12],
+        [1, 11],
+        [5, 11],
+      ]),
+      ...foes([
+        ["e1", "国境守军", "soldier", 10, 2],
+        ["e2", "国境弓兵", "archer", 12, 3],
+        ["e3", "国境骑士", "cavalier", 9, 2],
+        ["e4", "国境法师", "mage_m", 11, 4],
+        ["boss", "国境队长", "paladin", 7, 1],
+      ]),
+    ],
+  ),
+
   "alm-secret-shrine": ch(
     "alm-secret-shrine",
     "第四章",

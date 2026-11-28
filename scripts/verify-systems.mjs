@@ -759,6 +759,8 @@ const chapterIds = [
   "alm-fear-shrine",
   "alm-nuibaba",
   "alm-rigel-plains",
+  "alm-dragons-maw",
+  "alm-border",
   "alm-rigel-castle",
   "alm-duma-gate",
   "alm-swamps",

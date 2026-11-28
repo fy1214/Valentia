@@ -149,6 +149,18 @@ export const REINFORCEMENTS: Record<string, ReinforcementWave[]> = {
       ["r2", "平原弓兵", "archer", 12, 1],
     ]),
   ],
+  "alm-dragons-maw": [
+    wave(2, [
+      ["r1", "龙穴石像鬼", "gargoyle", 1, 1],
+      ["r2", "龙穴魔女", "witch", 12, 1],
+    ]),
+  ],
+  "alm-border": [
+    wave(2, [
+      ["r1", "国境援军", "soldier", 1, 1],
+      ["r2", "国境援军", "archer", 12, 1],
+    ]),
+  ],
   "alm-secret-shrine": [
     wave(2, [
       ["r1", "神殿魔物", "bonewalker", 1, 2],

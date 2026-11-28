@@ -120,6 +120,36 @@ export const MAPS = {
     "mmS...FF...Smm",
     "mmmSSSSSSSSmmm"
   ],
+  "alm-rigel-plains": [
+    "ffffffffffffffff",
+    "fff..ff..ff..fff",
+    "ff............ff",
+    "f......FF......f",
+    "f..............f",
+    "ff....ffff....ff",
+    "fff..........fff",
+    "ff......f.....ff",
+    "f..............f",
+    "f......FF......f",
+    "ff............ff",
+    "fff..ff..ff..fff",
+    "ffffffffffffffff",
+    "ffffffffffffffff"
+  ],
+  "alm-secret-shrine": [
+    "cccccccccccccccc",
+    "c..............c",
+    "c....cccccc....c",
+    "c....cSSSSc....c",
+    "c..ccc....ccc..c",
+    "c....c.FF.c....c",
+    "c....c....c....c",
+    "c..ccc....ccc..c",
+    "c..............c",
+    "c......vv......c",
+    "c..............c",
+    "cccccccccccccccc"
+  ],
   "ch1": [
     "ffffffffffffffff",
     "...fffffffffffff",
@@ -316,38 +346,6 @@ export const MAPS = {
     "fffffcccFcffccFc",
     "ffffffffffffffff",
     "ffffffffffffffff"
-  ],
-  /** Gaiden Act4: Rigel Plains — open field north of Nuibaba. */
-  "alm-rigel-plains": [
-    "ffffffffffffffff",
-    "fff..ff..ff..fff",
-    "ff............ff",
-    "f......FF......f",
-    "f..............f",
-    "ff....ffff....ff",
-    "fff..........fff",
-    "ff......f.....ff",
-    "f..............f",
-    "f......FF......f",
-    "ff............ff",
-    "fff..ff..ff..fff",
-    "ffffffffffffffff",
-    "ffffffffffffffff"
-  ],
-  /** Gaiden Act4: Secret Shrine — hidden shrine beyond the falls. */
-  "alm-secret-shrine": [
-    "cccccccccccccccc",
-    "c..............c",
-    "c....cccccc....c",
-    "c....cSSSSc....c",
-    "c..ccc....ccc..c",
-    "c....c.FF.c....c",
-    "c....c....c....c",
-    "c..ccc....ccc..c",
-    "c..............c",
-    "c......vv......c",
-    "c..............c",
-    "cccccccccccccccc"
   ],
   "alm-rigel-castle": [
     "cccccccccccccccccccccccc",
@@ -680,6 +678,36 @@ export const MAPS = {
     "fffffffffffccccc",
     "ffffffffffcccccc",
     "fffffffccccccccc"
+  ],
+  "alm-dragons-maw": [
+    "cccffffcccccfccc",
+    "ccmffffcFcffcccc",
+    "ccmfffffffcFcccc",
+    "cccffffffcccfccc",
+    "ccccfffffccfcccc",
+    "cccccfffcccfcccc",
+    "cccccccccccccccc",
+    "cccccccccccccccc",
+    "fffffffffffccccc",
+    "ffffffffffcccccc",
+    "fffffffccccccccc"
+  ],
+  "alm-border": [
+    "....f...................",
+    "....................f...",
+    "....f...................",
+    "f.................f.f...",
+    "........................",
+    "......f......f........f.",
+    "........................",
+    "...f....................",
+    "........................",
+    ".....f....f...f...f.....",
+    ".f.....ff..ffff.......f.",
+    "............f......f....",
+    "....f....f..............",
+    "..............f.....f...",
+    "........................"
   ],
   "celica-beast-hunt": [
     ".ww.............",

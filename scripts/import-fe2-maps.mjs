@@ -50,6 +50,8 @@ const LINKS = {
   "celica-duma-tower": "duma-tower-2",
   "celica-duma-tower-3": "duma-tower-3",
   "celica-dragons-maw": "dragons-maw",
+  "alm-dragons-maw": "dragons-maw",
+  "alm-border": "forest-skirmish", // closest FE2 stand-in until border TMX exists
   "celica-beast-hunt": "beast-hunt",
   "celica-fire-skirmish": "fire-skirmish",
   "alm-zofia-castle": "zofia-castle",
