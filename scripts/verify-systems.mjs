@@ -1240,6 +1240,7 @@ mustInclude(
     "quindecary-ankle-cuirass-pip=True",
     "sexdecary-boot-vambrace-pip=True",
     "septendecary-sole-gauntlet-pip=True",
+    "octodecary-toe-sabaton-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
