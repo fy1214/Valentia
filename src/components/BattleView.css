@@ -792,6 +792,73 @@
   margin: 0.2rem 0;
 }
 
+.forecast__crit {
+  margin: 0.35rem 0 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  color: #f8d030;
+}
+
+.forecast-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.forecast-strip__stats {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border: 2px solid #f8f8f8;
+  background: #000068;
+}
+
+.forecast-strip__stats li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.forecast-strip__x2 {
+  margin-left: 0.2rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  color: #58f858;
+}
+
+.forecast-strip__tri {
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  color: #f8d030;
+  letter-spacing: 0.06em;
+}
+
+.forecast-strip--compact .forecast-strip__stats {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+  padding: 0.2rem 0.35rem;
+  border-width: 1px;
+}
+
+.battle__hud-forecast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.battle__hud-crit {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  color: #f8d030;
+}
+
 .battle__equip {
   margin-top: 0.75rem;
   padding-top: 0.55rem;
@@ -1550,6 +1617,60 @@
     filter: brightness(1.45);
     transform: translateY(-1px);
   }
+}
+
+/* Mila shrine class-change ceremony */
+.battle__overlay--promote {
+  z-index: 40;
+}
+
+.promote-ceremony {
+  min-width: min(24rem, 94vw);
+  animation: combat-scene-in 0.22s steps(3) both;
+}
+
+.promote-ceremony__title {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+  color: #f8d030;
+  letter-spacing: 0.12em;
+}
+
+.promote-ceremony__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.promote-ceremony__copy {
+  flex: 1;
+  text-align: center;
+}
+
+.promote-ceremony__name {
+  margin: 0 0 0.45rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem !important;
+  color: #f8f8f8 !important;
+}
+
+.promote-ceremony__path {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  color: #c8c8f8;
+}
+
+.promote-ceremony__to {
+  color: #58f858;
 }
 
 .title__cta {

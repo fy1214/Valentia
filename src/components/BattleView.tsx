@@ -59,7 +59,7 @@ import { gainExp, rosterFromCharacter, type StatGainKey } from "../engine/growth
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { DeployView } from "./DeployView";
 import { BattlerSprite } from "./BattlerSprite";
-import { CombatHudSide, LevelUpPanel } from "./CombatHud";
+import { CombatHudSide, ForecastStrip, LevelUpPanel } from "./CombatHud";
 import { Portrait } from "./Portrait";
 import { SpellFx } from "./SpellFx";
 import { UnitSprite } from "./UnitSprite";
@@ -1286,19 +1286,30 @@ export function BattleView({
             </p>
           )}
           {forecast && (
-            <p className="battle__hud-stats">
-              预估 {forecast.dmg === 0 && hoverUnit?.boss && hoverUnit.name === "杰达"
-                ? "0（杰达结界）"
-                : forecast.dmg === 0 &&
-                    hoverUnit?.boss &&
-                    hoverUnit.name === "杜马" &&
-                    hoverUnit.hp < 52
-                  ? "0（攻击被封印）"
-                  : forecast.dmg}
-              {forecast.double ? "×2" : ""} · 命中 {forecast.hit}% · 必杀{" "}
-              {forecast.crit}%
-              {forecast.triangle ? " · 三角形攻击！" : ""}
-            </p>
+            <div className="battle__hud-forecast">
+              <ForecastStrip
+                compact
+                hit={forecast.hit}
+                atc={
+                  forecast.dmg === 0 &&
+                  hoverUnit?.boss &&
+                  hoverUnit.name === "杰达"
+                    ? 0
+                    : forecast.dmg === 0 &&
+                        hoverUnit?.boss &&
+                        hoverUnit.name === "杜马" &&
+                        hoverUnit.hp < 52
+                      ? 0
+                      : forecast.dmg
+                }
+                def={hoverUnit?.def ?? 0}
+                double={forecast.double}
+                triangle={forecast.triangle}
+              />
+              <span className="battle__hud-crit">
+                CRT <strong>{forecast.crit}</strong>
+              </span>
+            </div>
           )}
         </footer>
 
@@ -1325,13 +1336,16 @@ export function BattleView({
             )}
             {forecast && (
               <div className="forecast">
-                <p>
-                  预估伤害 <strong>{forecast.dmg}</strong>
-                  {forecast.double ? " ×2" : ""}
-                </p>
-                <p>
-                  命中 {forecast.hit}% · 必杀 {forecast.crit}%
-                  {forecast.triangle ? " · 白骑士三角形！" : ""}
+                <ForecastStrip
+                  hit={forecast.hit}
+                  atc={forecast.dmg}
+                  def={hoverUnit?.def ?? 0}
+                  double={forecast.double}
+                  triangle={forecast.triangle}
+                />
+                <p className="forecast__crit">
+                  CRT {forecast.crit}%
+                  {forecast.triangle ? " · 三角形攻击！" : ""}
                 </p>
               </div>
             )}

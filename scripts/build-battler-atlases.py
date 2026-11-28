@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BANK12 = ROOT / "public/art/chr/bank012.png"
 BANK01 = ROOT / "public/art/chr/bank001.png"
 BANK02 = ROOT / "public/art/chr/bank002.png"
+BANK00 = ROOT / "public/art/chr/bank000.png"
 CELL = 48
 COUNT = 32
 FRAMES = 5  # idle / windup / mid / strike / recover
@@ -61,8 +62,9 @@ StrikeSeq = tuple[str, tuple[int, int], tuple[int, int], tuple[int, int], tuple[
 
 STRIKE_FRAMES: dict[str, StrikeSeq] = {
     "soldier": ("bank001", (0, 0), (1, 0), (2, 0), (1, 0)),
-    "knight": ("bank002", (0, 0), (1, 0), (0, 0), (7, 0)),
-    "baron": ("bank002", (0, 0), (1, 0), (0, 0), (7, 0)),
+    # bank000 lower armor metas — denser knight/baron strike poses
+    "knight": ("bank000", (0, 8), (1, 8), (0, 13), (1, 8)),
+    "baron": ("bank000", (0, 8), (0, 13), (1, 13), (1, 8)),
     "mercenary": ("bank001", (4, 0), (5, 0), (6, 0), (5, 0)),
     "fighter": ("bank001", (4, 0), (5, 0), (6, 0), (5, 0)),
     "lord": ("bank001", (4, 0), (5, 0), (6, 0), (5, 0)),
@@ -165,6 +167,7 @@ def bank_frame(banks: dict[str, Image.Image | None], bank: str, xy: tuple[int, i
 
 def build(rgb: tuple[int, int, int]) -> Image.Image:
     banks: dict[str, Image.Image | None] = {
+        "bank000": Image.open(BANK00).convert("RGBA") if BANK00.exists() else None,
         "bank001": Image.open(BANK01).convert("RGBA") if BANK01.exists() else None,
         "bank002": Image.open(BANK02).convert("RGBA") if BANK02.exists() else None,
     }
@@ -216,6 +219,8 @@ def main() -> None:
         "wrote battler atlases 5-frame (idle/windup/mid/strike/recover)",
         "cell",
         CELL,
+        "bank000",
+        BANK00.exists(),
         "bank001",
         BANK01.exists(),
         "bank002",

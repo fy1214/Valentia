@@ -40,6 +40,7 @@ mustInclude(
     "startBgm",
     "stopBgm",
     "levelup",
+    "promote",
     "hit",
     "select",
     "dungeon",
@@ -1096,8 +1097,23 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
-  ["FRAMES = 5", "idle/windup/mid/strike/recover", "bank002"],
+  ["FRAMES = 5", "idle/windup/mid/strike/recover", "bank002", "bank000"],
   "battler-five-frame-build",
+);
+mustInclude(
+  "src/components/CombatHud.tsx",
+  ["ForecastStrip", "PromoteCeremony", "クラスチェンジ"],
+  "nes-forecast-promote",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["ForecastStrip", "battle__hud-forecast"],
+  "battle-nes-forecast",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["PromoteCeremony", 'playSfx("promote")', "promoteFx"],
+  "promote-ceremony-ux",
 );
 mustInclude(
   "src/components/BattlerSprite.tsx",

@@ -12,6 +12,7 @@ type SfxKind =
   | "miss"
   | "combat"
   | "levelup"
+  | "promote"
   | "ok"
   | "cancel"
   | "fanfare";
@@ -122,6 +123,16 @@ const PLAY: Record<SfxKind, () => void> = {
       setTimeout(() => pulse(f, 0.1, 0.04 + i * 0.002), i * 75);
     });
     setTimeout(() => noiseBurst(0.06, 0.015, 1800), 480);
+  },
+  /** Shrine class-change — brighter rising fifths than level-up. */
+  promote: () => {
+    [330, 392, 494, 659, 784, 988].forEach((f, i) => {
+      setTimeout(() => pulse(f, 0.11, 0.045), i * 85);
+    });
+    setTimeout(() => {
+      pulse(1175, 0.18, 0.05);
+      noiseBurst(0.08, 0.02, 2000);
+    }, 540);
   },
   ok: () => pulse(600, 0.07, 0.038),
   cancel: () => tone(220, 0.06, "triangle", 0.035, 140),

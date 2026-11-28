@@ -20,6 +20,7 @@ import {
   shrineRoleLabel,
 } from "../engine/growth";
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
+import { PromoteCeremony } from "./CombatHud";
 import { Portrait } from "./Portrait";
 import { UnitSprite } from "./UnitSprite";
 import {
@@ -86,6 +87,14 @@ export function WorldMapView({
   const [menuOpen, setMenuOpen] = useState(false);
   const [hubOpen, setHubOpen] = useState(false);
   const [statusOpen, setStatusOpen] = useState(false);
+  const [promoteFx, setPromoteFx] = useState<{
+    characterId: string;
+    name: string;
+    fromClass: string;
+    toClass: string;
+    fromClassId: string;
+    toClassId: string;
+  } | null>(null);
   const progressRef = useRef(progress);
   progressRef.current = progress;
   const onProgressRef = useRef(onProgress);
@@ -765,8 +774,19 @@ export function WorldMapView({
                                 type="button"
                                 className="battle__btn"
                                 onClick={() => {
+                                  const fromClassId = st.classId;
                                   const p = promote(st, tid);
                                   if (!p) return;
+                                  playSfx("promote");
+                                  setPromoteFx({
+                                    characterId: id,
+                                    name: CHARACTERS[id]?.name ?? id,
+                                    fromClass:
+                                      CLASSES[fromClassId]?.name ?? fromClassId,
+                                    toClass: CLASSES[tid]?.name ?? tid,
+                                    fromClassId,
+                                    toClassId: tid,
+                                  });
                                   onProgress({
                                     ...progress,
                                     units: { ...progress.units, [id]: p },
@@ -782,8 +802,21 @@ export function WorldMapView({
                             type="button"
                             className="battle__btn"
                             onClick={() => {
+                              const fromClassId = st.classId;
                               const p = promote(st);
                               if (!p) return;
+                              const toClassId = p.classId;
+                              playSfx("promote");
+                              setPromoteFx({
+                                characterId: id,
+                                name: CHARACTERS[id]?.name ?? id,
+                                fromClass:
+                                  CLASSES[fromClassId]?.name ?? fromClassId,
+                                toClass:
+                                  CLASSES[toClassId]?.name ?? toClassId,
+                                fromClassId,
+                                toClassId,
+                              });
                               onProgress({
                                 ...progress,
                                 units: { ...progress.units, [id]: p },
@@ -801,6 +834,16 @@ export function WorldMapView({
             </div>
           )}
         </div>
+
+        {promoteFx && (
+          <PromoteCeremony
+            {...promoteFx}
+            onDone={() => {
+              setPromoteFx(null);
+              playSfx("ok");
+            }}
+          />
+        )}
 
         <footer className="wmap__hud">
           <div className="wmap__hud-row">

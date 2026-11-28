@@ -7,6 +7,7 @@ import {
   NesLabel,
   glyphStyle,
 } from "./NesHudGlyphs";
+import { Portrait } from "./Portrait";
 
 export { NesDigits, NesHeart, NesHpPips, NesLabel } from "./NesHudGlyphs";
 
@@ -131,4 +132,105 @@ function NesStatKanji({ kind }: { kind: "def" | "spd" | "skl" }) {
   // Row 2 of combat-ui: col1=守 col2=速 col3=技
   const col = kind === "def" ? 1 : kind === "spd" ? 2 : 3;
   return <i className="nes-kanji" style={glyphStyle(col, 2, 2)} aria-hidden />;
+}
+
+interface ForecastStripProps {
+  hit: number;
+  atc: number;
+  def: number;
+  double?: boolean;
+  triangle?: boolean;
+  /** Compact strip for the battle footer. */
+  compact?: boolean;
+}
+
+/** NES Gaiden pre-strike forecast — bank000 HIT/ATC/DEF digits. */
+export function ForecastStrip({
+  hit,
+  atc,
+  def,
+  double = false,
+  triangle = false,
+  compact = false,
+}: ForecastStripProps) {
+  return (
+    <div
+      className={`forecast-strip${compact ? " forecast-strip--compact" : ""}`}
+      role="status"
+      aria-label={`命中 ${hit} 攻击 ${atc} 防御 ${def}`}
+    >
+      <ul className="forecast-strip__stats">
+        <li>
+          <NesLabel kind="hit" scale={compact ? 2 : 2} />
+          <NesDigits value={hit} scale={2} pad={3} />
+        </li>
+        <li>
+          <NesLabel kind="atc" scale={2} />
+          <NesDigits value={atc} scale={2} pad={3} />
+          {double ? <span className="forecast-strip__x2">×2</span> : null}
+        </li>
+        <li>
+          <NesLabel kind="def" scale={2} />
+          <NesDigits value={def} scale={2} pad={3} />
+        </li>
+      </ul>
+      {triangle ? (
+        <p className="forecast-strip__tri">三角形攻击</p>
+      ) : null}
+    </div>
+  );
+}
+
+interface PromoteCeremonyProps {
+  characterId: string;
+  name: string;
+  fromClass: string;
+  toClass: string;
+  fromClassId: string;
+  toClassId: string;
+  onDone: () => void;
+}
+
+/** Mila shrine promotion flash — portrait + class change + fanfare. */
+export function PromoteCeremony({
+  characterId,
+  name,
+  fromClass,
+  toClass,
+  fromClassId,
+  toClassId,
+  onDone,
+}: PromoteCeremonyProps) {
+  return (
+    <div className="battle__overlay battle__overlay--promote">
+      <div className="battle__modal battle__modal--promote promote-ceremony">
+        <p className="promote-ceremony__title">クラスチェンジ</p>
+        <div className="promote-ceremony__row">
+          <Portrait
+            characterId={characterId}
+            classId={fromClassId}
+            name={name}
+            size={72}
+          />
+          <div className="promote-ceremony__copy">
+            <h2 className="promote-ceremony__name">{name}</h2>
+            <p className="promote-ceremony__path">
+              <span>{fromClass}</span>
+              <NesCaret scale={2} />
+              <span className="promote-ceremony__to">{toClass}</span>
+            </p>
+          </div>
+          <Portrait
+            characterId={characterId}
+            classId={toClassId}
+            name={name}
+            size={72}
+          />
+        </div>
+        <button type="button" className="title__cta" onClick={onDone}>
+          继续
+        </button>
+      </div>
+    </div>
+  );
 }
