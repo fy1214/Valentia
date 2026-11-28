@@ -9,6 +9,8 @@ OUT = ROOT / "public/art/arrow-fx.png"
 
 # Dense flight strip: tip + shaft + fletching (Gaiden bow projectile feel)
 ARROW_TILES = [(11, 7), (12, 7), (13, 7)]
+# Tertiary tip/fletch pips — hand-placed; full ROM arrow OAM still WEAK
+ARROW_PIP_TILES = [(10, 7), (14, 7), (15, 7)]
 OUT_W, OUT_H = 32, 8
 GOLD = ((40, 28, 8), (180, 130, 40), (248, 208, 48))
 
@@ -46,10 +48,17 @@ def main() -> None:
     strip = Image.new("RGBA", (len(ARROW_TILES) * 8, 8), (0, 0, 0, 0))
     for i, (tx, ty) in enumerate(ARROW_TILES):
         strip.paste(tile8(b3, tx, ty), (i * 8, 0))
+    # Dense tertiary tip/fletch pips along the flight strip
+    for i, (tx, ty) in enumerate(ARROW_PIP_TILES):
+        pip = tile8(b3, tx, ty)
+        strip.paste(pip, (min(i * 8, strip.size[0] - 8), 0), pip)
     arrow = colorize(strip.resize((OUT_W, OUT_H), Image.NEAREST))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     arrow.save(OUT)
-    print(f"wrote {OUT.name} size={OUT_W}x{OUT_H} tiles={ARROW_TILES}")
+    print(
+        f"wrote {OUT.name} size={OUT_W}x{OUT_H} tiles={ARROW_TILES} "
+        f"tertiary-pip=True pips={ARROW_PIP_TILES}"
+    )
 
 
 if __name__ == "__main__":

@@ -2209,6 +2209,15 @@ mustInclude(
   "arrow-fx-dense-fletching",
 );
 mustInclude(
+  "scripts/build-arrow-fx.py",
+  [
+    "ARROW_PIP_TILES",
+    "tertiary-pip=True",
+    "Dense tertiary tip/fletch pips",
+  ],
+  "arrow-fx-tertiary-pip",
+);
+mustInclude(
   "scripts/build-map-cursor.py",
   ["FRAME_ON_OVERLAY", "dense-overlay=True"],
   "map-cursor-dense-overlay",
