@@ -2090,6 +2090,15 @@ mustInclude(
   "dense-oam-cleric-villager",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "assemble_hurt_flash",
+    "Dense OAM hurt: slash spark",
+    "bank002 slash/flash OAM pips",
+  ],
+  "dense-oam-hurt-flash",
+);
+mustInclude(
   "src/components/TitleScreen.css",
   [
     ".title__content",

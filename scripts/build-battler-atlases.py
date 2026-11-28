@@ -567,6 +567,27 @@ def strike_pose(idle: Image.Image, dx: int = 2, dy: int = -1) -> Image.Image:
     return out
 
 
+def assemble_hurt_flash(
+    base: Image.Image,
+    flash_bank: Image.Image | None,
+) -> Image.Image:
+    """Dense hurt frame: recoil offset + bank002 slash/flash OAM pips.
+
+    Full ROM hurt OAM tables unavailable; hand-place impact spark tiles.
+    """
+    canvas = strike_pose(base, -2, 2)
+    if flash_bank is None:
+        return canvas
+    # Dense OAM hurt: slash spark + recoil pip (bank002 combat FX strip)
+    spark = tile8(flash_bank, 0, 20)
+    canvas.paste(spark, (10, 0), spark)
+    pip = tile8(flash_bank, 1, 20)
+    canvas.paste(pip, (0, 8), pip)
+    ring = tile8(flash_bank, 2, 20)
+    canvas.paste(ring, (6, 10), ring)
+    return canvas
+
+
 def nonempty(im: Image.Image) -> bool:
     px = im.load()
     for y in range(im.size[1]):
@@ -613,7 +634,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_flier_frame(b4, 2, gargoyle=is_garg)
             strike = assemble_flier_frame(b4, 2, gargoyle=is_garg)
             recover = assemble_flier_frame(b4, 3, gargoyle=is_garg)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in CASTER_32 and b4 is not None:
             is_witch = name == "witch"
             idle = assemble_caster_frame(b4, 0, witch=is_witch)
@@ -621,7 +642,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_caster_frame(b4, 2, witch=is_witch)
             strike = assemble_caster_frame(b4, 2, witch=is_witch)
             recover = assemble_caster_frame(b4, 3, witch=is_witch)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in CAVALRY_32 and banks.get("bank003") is not None:
             b3 = banks["bank003"]
             idle = assemble_cavalry_frame(b3, 0, name)
@@ -629,7 +650,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_cavalry_frame(b3, 2, name)
             strike = assemble_cavalry_frame(b3, 2, name)
             recover = assemble_cavalry_frame(b3, 3, name)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in ARMOR_32 and banks.get("bank000") is not None:
             b0 = banks["bank000"]
             is_baron = name == "baron"
@@ -638,7 +659,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_armor_frame(b0, 2, baron=is_baron)
             strike = assemble_armor_frame(b0, 2, baron=is_baron)
             recover = assemble_armor_frame(b0, 3, baron=is_baron)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in MONSTER_32 and banks.get("bank005") is not None:
             b5 = banks["bank005"]
             idle = assemble_monster_frame(b5, 0, name)
@@ -646,7 +667,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_monster_frame(b5, 2, name)
             strike = assemble_monster_frame(b5, 2, name)
             recover = assemble_monster_frame(b5, 3, name)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in INFANTRY_32 and banks.get("bank001") is not None:
             b1 = banks["bank001"]
             idle = assemble_infantry_frame(b1, 0, name)
@@ -654,7 +675,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_infantry_frame(b1, 2, name)
             strike = assemble_infantry_frame(b1, 2, name)
             recover = assemble_infantry_frame(b1, 3, name)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in CLERIC_32 and banks.get("bank002") is not None:
             b2 = banks["bank002"]
             idle = assemble_cleric_frame(b2, 0, name)
@@ -662,7 +683,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_cleric_frame(b2, 2, name)
             strike = assemble_cleric_frame(b2, 2, name)
             recover = assemble_cleric_frame(b2, 3, name)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, b2)
         elif name in ARCHER_32 and banks.get("bank006") is not None:
             b6 = banks["bank006"]
             is_sniper = name == "sniper"
@@ -671,7 +692,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_archer_frame(b6, 2, sniper=is_sniper)
             strike = assemble_archer_frame(b6, 2, sniper=is_sniper)
             recover = assemble_archer_frame(b6, 3, sniper=is_sniper)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         elif name in VILLAGER_32 and banks.get("bank001") is not None:
             b1 = banks["bank001"]
             idle = assemble_villager_frame(b1, 0)
@@ -679,7 +700,7 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             mid = assemble_villager_frame(b1, 2)
             strike = assemble_villager_frame(b1, 2)
             recover = assemble_villager_frame(b1, 3)
-            hurt = strike_pose(idle, -2, 2)
+            hurt = assemble_hurt_flash(idle, banks.get("bank002"))
         else:
             windup = strike_pose(idle, 1, 0)
             mid = strike_pose(idle, 2, -1)
