@@ -2172,6 +2172,9 @@ mustInclude(
     "Dense OAM: sleeve fold under robe",
     "Quaternary hoof spark OAM under gallop",
     "Quaternary crest flash OAM on thrust",
+    "Quaternary wing-edge spark OAM on flap",
+    "Quaternary staff-flare OAM on cast",
+    "Quaternary fang-glint OAM on lurch",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
