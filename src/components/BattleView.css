@@ -723,12 +723,13 @@
   margin: 0;
 }
 
-/* NES Gaiden bottom dialogue strip */
+/* NES Gaiden bottom dialogue strip (overlay is display:grid) */
 .battle__overlay--talk {
-  align-items: flex-end;
-  justify-content: center;
+  place-items: end center;
+  align-content: end;
   background: rgba(0, 0, 24, 0.35);
   padding: 0 0.75rem 1rem;
+  backdrop-filter: none;
 }
 
 .talk-box {
