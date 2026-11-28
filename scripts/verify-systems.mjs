@@ -1188,8 +1188,13 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-unit-atlases.py",
-  ["bank013", "2 frames", "Row 1"],
-  "unit-atlas-two-frame-build",
+  ["bank013", "FRAMES = 3", "WAITED_RGB", "Row 2"],
+  "unit-atlas-three-frame-waited",
+);
+mustInclude(
+  "src/data/sprites.ts",
+  ["ATLAS_FRAMES = 3"],
+  "atlas-frames-three",
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
@@ -1298,8 +1303,8 @@ mustInclude(
   const buf = readFileSync(join(root, "public/art/unit-atlas-player.png"));
   const w = buf.readUInt32BE(16);
   const h = buf.readUInt32BE(20);
-  if (w < 512 || h < 32) {
-    console.error(`FAIL unit-atlas-frames: expected 512×32, got ${w}×${h}`);
+  if (w < 512 || h < 48) {
+    console.error(`FAIL unit-atlas-frames: expected 512×48, got ${w}×${h}`);
     process.exit(1);
   }
   console.log("OK unit-atlas-frames", { w, h });

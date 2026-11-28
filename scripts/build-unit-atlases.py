@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Rebuild public/art/unit-atlas-{player,enemy}.png from bank012/013 CHR.
 
-Layout: 32×16 cells wide, 2 frames tall.
+Layout: 32×16 cells wide, 3 frames tall.
   Row 0 = bank012 idle/frame A (ATLAS_INDEX slots)
   Row 1 = bank013 walk/frame B (same slot layout)
-CSS steps between rows for NES map-unit bobbing.
+  Row 2 = waited gray palette (Gaiden post-action recolor)
+CSS steps rows 0–1 for NES map-unit bobbing; row 2 for moved units.
 """
 from pathlib import Path
 from PIL import Image
@@ -14,6 +15,9 @@ BANK_A = ROOT / "public/art/chr/bank012.png"
 BANK_B = ROOT / "public/art/chr/bank013.png"
 COUNT = 32
 CELL = 16
+FRAMES = 3
+# NES-like gray wait palette (desaturated midtones)
+WAITED_RGB = (152, 152, 160)
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -67,9 +71,11 @@ def build_frame(bank: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
 def build(rgb: tuple[int, int, int]) -> Image.Image:
     bank_a = Image.open(BANK_A).convert("RGBA")
     bank_b = Image.open(BANK_B).convert("RGBA") if BANK_B.exists() else bank_a
-    atlas = Image.new("RGBA", (COUNT * CELL, 2 * CELL), (0, 0, 0, 0))
+    atlas = Image.new("RGBA", (COUNT * CELL, FRAMES * CELL), (0, 0, 0, 0))
     atlas.paste(build_frame(bank_a, rgb), (0, 0))
     atlas.paste(build_frame(bank_b, rgb), (0, CELL))
+    # Waited: same idle metas, Gaiden gray palette (not CSS filter)
+    atlas.paste(build_frame(bank_a, WAITED_RGB), (0, CELL * 2))
     return atlas
 
 
@@ -81,7 +87,7 @@ def main() -> None:
     player.save(ROOT / "public/art/unit-atlas-player.png")
     enemy.save(ROOT / "public/art/unit-atlas-enemy.png")
     print(
-        "wrote unit atlases 32x2 frames from",
+        "wrote unit atlases 32x3 frames (idle/walk/waited) from",
         BANK_A.name,
         "+",
         BANK_B.name if BANK_B.exists() else "bank012",

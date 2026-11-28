@@ -66,7 +66,8 @@ export function UnitSprite({
         style={{
           backgroundImage: `url(${sheet})`,
           backgroundPositionX: `-${atlasIdx * ATLAS_CELL}px`,
-          backgroundPositionY: 0,
+          // Waited units lock to gray palette row (frame 2)
+          backgroundPositionY: moved ? `-${ATLAS_CELL * 2}px` : 0,
           backgroundSize: `${ATLAS_COUNT * ATLAS_CELL}px ${ATLAS_FRAMES * ATLAS_CELL}px`,
         }}
         aria-hidden

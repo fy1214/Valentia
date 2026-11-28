@@ -635,7 +635,8 @@
 }
 
 .unit--moved {
-  filter: saturate(0.55) brightness(0.85);
+  /* Gray waited look comes from atlas row 2 — no CSS desaturate */
+  filter: none;
 }
 
 .unit--moved .unit__atlas {

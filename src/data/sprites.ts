@@ -63,7 +63,8 @@ export const ATLAS_INDEX: Record<string, number> = {
 export const ATLAS_CELL = 16;
 export const ATLAS_COUNT = 32;
 /** Vertical walk/idle frames in unit-atlas (bank012 + bank013). */
-export const ATLAS_FRAMES = 2;
+/** idle / walk / waited-gray (Gaiden post-action palette). */
+export const ATLAS_FRAMES = 3;
 
 export const CLASS_HUE: Record<string, string> = {
   villager: "#8b7355",
