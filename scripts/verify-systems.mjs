@@ -1981,6 +1981,18 @@ mustInclude(
   ],
   "nes-2a03-noise-period-register",
 );
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesNoiseModeFromReg",
+    "nesNoiseWrite400E",
+    "$400E bit 7",
+    "long mode (bit0 ⊕ bit1)",
+    "short mode (bit0 ⊕ bit6)",
+  ],
+  "nes-2a03-noise-mode-register",
+);
+
 
 mustInclude(
   "scripts/build-battler-atlases.py",

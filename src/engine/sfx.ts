@@ -216,6 +216,33 @@ export function nesNoisePeriodFromReg(bits03: number): number {
   return NES_NOISE_NTSC_PERIODS[i]!;
 }
 
+/**
+ * Map $400E bit 7 (noise mode) to LFSR tap select.
+ * Hardware: clear → long mode (bit0 ⊕ bit1); set → short mode (bit0 ⊕ bit6).
+ * Still WEAK vs authentic NSF — no ROM noise-instrument phrase tables.
+ */
+export function nesNoiseModeFromReg(bit7: number): "long" | "short" {
+  return (bit7 | 0) & 0x80 ? "short" : "long";
+}
+
+/**
+ * Decode a full $400E write: bits 0–3 period index + bit 7 mode.
+ * Bits 4–6 are unused on hardware. Still WEAK vs NSF sample streams.
+ */
+export function nesNoiseWrite400E(reg: number): {
+  periodIndex: number;
+  periodCycles: number;
+  mode: "long" | "short";
+} {
+  const v = reg & 0xff;
+  const periodIndex = v & 0x0f;
+  return {
+    periodIndex,
+    periodCycles: nesNoisePeriodFromReg(periodIndex),
+    mode: nesNoiseModeFromReg(v),
+  };
+}
+
 /** Map a 2A03 noise period index (0–15) → WebAudio sample hold count. */
 export function nesNoiseHoldSamples(
   periodIndex: number,
