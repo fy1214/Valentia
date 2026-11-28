@@ -1994,6 +1994,29 @@ mustInclude(
   "levelup-forecast-talk-window",
 );
 mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".battle__modal--promote",
+    'url("/art/talk-window.png")',
+    "Mila shrine promote chrome",
+  ],
+  "promote-talk-window",
+);
+mustInclude(
+  "src/components/DungeonView.css",
+  [
+    ".dung__panel",
+    'url("/art/talk-window.png")',
+    "dungeon room status chrome",
+  ],
+  "dungeon-panel-talk-window",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  ["NES_DMC_RATES_NTSC", "dmcKick", "function dmcKick"],
+  "dmc-kick-channel",
+);
+mustInclude(
   "src/components/WorldMapView.css",
   [
     ".wmap__shop",

@@ -234,23 +234,30 @@
 }
 
 .dung__panel {
-  padding: 1rem clamp(1rem, 3vw, 2rem) 1.4rem;
-  border-top: 1px solid rgba(240, 230, 212, 0.12);
-  background: rgba(12, 10, 8, 0.75);
+  margin: 0 clamp(0.75rem, 3vw, 2rem) 1rem;
+  padding: 0.75rem 0.85rem 0.95rem;
+  background: #000068;
+  /* bank000 talk-window — Gaiden dungeon room status chrome */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
 }
 
 .dung__panel h2 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: inherit;
   font-weight: 400;
-  font-size: 1.25rem;
-  color: #e8c97a;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  color: #f8d030;
 }
 
 .dung__panel p {
   margin: 0.4rem 0 0;
-  color: rgba(240, 230, 212, 0.75);
+  color: #c8c8f8;
   max-width: 40rem;
+  font-size: 0.4rem;
+  line-height: 1.7;
 }
 
 .dung__flash {

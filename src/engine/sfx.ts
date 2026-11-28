@@ -1,7 +1,8 @@
 /**
  * NES-like UI/combat blips + looping BGM via Web Audio (no asset files).
  * Pulse lead + duty-swept harmony + vibrato triangle bass + NTSC-period LFSR
- * noise ≈ Gaiden's 2A03 feel. Motifs are original approximations — not ROM dumps.
+ * noise + crude DMC delta-counter kick ≈ Gaiden's 2A03 feel. Motifs are
+ * original approximations — not ROM dumps / NSF samples.
  * Failures are silent — browsers may block until a user gesture.
  */
 
@@ -410,11 +411,59 @@ function noiseBurst(
   src.stop(t0 + dur);
 }
 
+/**
+ * Crude 2A03 DMC ($4010) approximation — 7-bit delta counter chasing a kick
+ * envelope at an NTSC DMC rate. Original shapes only (not ROM samples).
+ * Rate index 15 ≈ 33143.9 Hz on NTSC.
+ */
+const NES_DMC_RATES_NTSC = [
+  4181.71, 4709.93, 5264.04, 5593.04, 6257.95, 7046.35, 7919.35, 8363.42,
+  9419.86, 11186.1, 12604.0, 13982.6, 16884.6, 21306.8, 24858.0, 33143.9,
+];
+
+function dmcKick(
+  dur = 0.09,
+  gain = 0.028,
+  /** NTSC DMC rate index 0–15 */
+  rateIndex = 13,
+) {
+  const ac = audio();
+  if (!ac) return;
+  const t0 = ac.currentTime;
+  const len = Math.max(1, Math.floor(ac.sampleRate * dur));
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const data = buf.getChannelData(0);
+  const dmcHz = NES_DMC_RATES_NTSC[Math.max(0, Math.min(15, rateIndex))]!;
+  const clocksPerSample = dmcHz / ac.sampleRate;
+  let level = 64; // mid 7-bit counter
+  let clockAcc = 0;
+  for (let i = 0; i < len; i++) {
+    const env = Math.exp((-i / ac.sampleRate) * 28); // kick decay target 0–1
+    const target = Math.floor(env * 120);
+    clockAcc += clocksPerSample;
+    while (clockAcc >= 1) {
+      clockAcc -= 1;
+      if (level < target) level = Math.min(127, level + 2);
+      else if (level > target) level = Math.max(0, level - 2);
+    }
+    data[i] = (level / 127) * 2 - 1;
+  }
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(gain, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(g);
+  g.connect(ac.destination);
+  src.start(t0);
+  src.stop(t0 + dur + 0.02);
+}
+
 const PLAY: Record<SfxKind, () => void> = {
   select: () => pulse(520, 0.05, 0.038, 0.125, { envelope: "sustain" }),
   move: () => tone(280, 0.04, "triangle", 0.035),
   hit: () => {
-    tone(160, 0.08, "sawtooth", 0.05, 80);
+    dmcKick(0.07, 0.032, 12);
     noiseBurst(0.06, 0.035, 900, "long", { nesPeriod: 9 });
   },
   crit: () => {
@@ -646,6 +695,10 @@ function tickBgm() {
     // Linear reload: shorter on battle for punchy bass cuts
     const linReload = bgmKind === "battle" ? 48 : bgmKind === "dungeon" ? 112 : 80;
     triangleVibrato(bassFreq, dur + 0.04, gain * 0.65, 28, linReload);
+  }
+  if (bgmKind === "battle" && bgmStep % 4 === 0) {
+    // DMC-ish kick on downbeat (rate $D ≈ 21 kHz)
+    dmcKick(0.085, 0.022, 13);
   }
   if (bgmKind === "battle" && bgmStep % 4 === 3) {
     // NTSC noise period $0C — metallic short-mode hat
