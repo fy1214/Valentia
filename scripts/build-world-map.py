@@ -115,6 +115,8 @@ def main() -> None:
     duo_pip = tile(sheet, 6, 9)
     # Tridecary landmark SW tip pip — denser overworld OAM (full ROM still WEAK)
     tri_pip = tile(sheet, 5, 9)
+    # Tetradecary landmark SE tip pip — denser overworld OAM (full ROM still WEAK)
+    tet_pip = tile(sheet, 4, 9)
     for x, y, t in [
         (7, 21, village),   # Ram
         (20, 14, castle),   # Zofia
@@ -158,6 +160,9 @@ def main() -> None:
             # Tridecary SW tip pip (full ROM overworld OAM still WEAK)
             tri = tri_pip.crop((0, TW // 2, TW // 2, TW))
             composed.paste(tri, (0, TW // 2), tri)
+            # Tetradecary SE tip pip (full ROM overworld OAM still WEAK)
+            tet = tet_pip.crop((TW // 2, TW // 2, TW, TW))
+            composed.paste(tet, (TW // 2, TW // 2), tet)
             out.paste(composed, (x * TW, y * TW))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -165,7 +170,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {out.size} tertiary-pip=True quaternary-flag-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True"
     )
 
 
