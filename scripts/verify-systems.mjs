@@ -177,7 +177,7 @@ mustInclude(
 );
 mustInclude(
   "src/data/recruits.ts",
-  ["HUB_RECRUITS", "alm-hub-zofia", "merge-ready"],
+  ["HUB_RECRUITS", "alm-hub-zofia", "alm-forest-village", "celica-mountain-village", "merge-ready"],
   "recruits",
 );
 mustInclude(
