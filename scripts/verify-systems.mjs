@@ -1888,6 +1888,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesNoiseLfsrClockStep",
+    "bit0 ^ tap",
+    "0x7fff",
+  ],
+  "nes-2a03-noise-lfsr-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",

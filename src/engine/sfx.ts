@@ -930,14 +930,27 @@ let noiseLfsr = 1;
 /** Alias kept for verify / callers that expect the long-register name. */
 export let noiseLfsrLong = noiseLfsr;
 
+/**
+ * One 15-bit noise LFSR clock (2A03). Mode "long" taps bit0⊕bit1; "short"
+ * taps bit0⊕bit6 ($400E bit 7). Returns next register + bipolar sample from
+ * the shifted-out bit0. Still WEAK vs authentic NSF — no ROM noise banks.
+ */
+export function nesNoiseLfsrClockStep(
+  lfsr: number,
+  mode: "long" | "short" = "long",
+): { lfsr: number; sample: number } {
+  let reg = Math.max(1, lfsr | 0) & 0x7fff;
+  const bit0 = reg & 1;
+  const tap = mode === "short" ? (reg >> 6) & 1 : (reg >> 1) & 1;
+  reg = ((reg >> 1) | ((bit0 ^ tap) << 14)) & 0x7fff;
+  return { lfsr: reg, sample: bit0 ? 1 : -1 };
+}
+
 export function lfsrNoise(mode: "long" | "short" = "long"): number {
-  const bit0 = noiseLfsr & 1;
-  // $400E bit 7 selects short-mode tap (bit6) vs long-mode tap (bit1)
-  const tap =
-    mode === "short" ? (noiseLfsr >> 6) & 1 : (noiseLfsr >> 1) & 1;
-  noiseLfsr = ((noiseLfsr >> 1) | ((bit0 ^ tap) << 14)) & 0x7fff;
+  const stepped = nesNoiseLfsrClockStep(noiseLfsr, mode);
+  noiseLfsr = stepped.lfsr;
   noiseLfsrLong = noiseLfsr;
-  return bit0 ? 1 : -1;
+  return stepped.sample;
 }
 
 type NoiseOpts = {
