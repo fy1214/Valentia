@@ -17,6 +17,9 @@ FOREST_OVERLAY_CHR = (0, 8)
 # Dense mountain ridge + castle parapet overlays
 MOUNTAIN_OVERLAY_CHR = (3, 10)
 CASTLE_OVERLAY_CHR = (2, 10)
+# Dense water ripple + swamp reed overlays
+WATER_OVERLAY_CHR = (1, 6)
+SWAMP_REED_CHR = (0, 6)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -138,7 +141,10 @@ def main() -> None:
     landmarks = Image.open(LANDMARKS).convert("RGBA")
     buildings = Image.open(BUILDINGS).convert("RGBA")
     plains = tile(nes, 0, 3)
-    water = tile(nes, 1, 6)
+    water = tile(nes, 1, 6).copy()
+    # Dense water: nes water + bank015 ripple overlay
+    ripple = meta16_chr(bank15, *WATER_OVERLAY_CHR)
+    water.paste(ripple, (0, 0), ripple)
     shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
     # Dense forest: nes forest base + bank015 canopy overlay
     forest = tile(nes, 1, 3).copy()
@@ -152,6 +158,10 @@ def main() -> None:
     castle = meta16_chr(bank15, *CASTLE_CHR)
     parapet = meta16_chr(bank15, *CASTLE_OVERLAY_CHR)
     castle.paste(parapet, (0, 0), parapet)
+    # Dense swamp: muddy base + reed overlay
+    swamp = compose_swamp(water, plains)
+    reeds = meta16_chr(bank15, *SWAMP_REED_CHR)
+    swamp.paste(reeds, (0, 0), reeds)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
         plains,  # 0 plains
@@ -159,11 +169,11 @@ def main() -> None:
         mountain,  # 2 mountain — dense ridge overlay
         compose_fort(plains, landmarks),  # 3 fort — landmark fort icon
         compose_village(plains, landmarks, buildings),  # 4 village — landmark + nes-buildings
-        water,  # 5 water
+        water,  # 5 water — dense ripple overlay
         tile(nes, 2, 15),  # 6 sand
         castle,  # 7 castle — dense parapet overlay
         shrine_tile,  # 8 shrine
-        compose_swamp(water, plains),  # 9 swamp
+        swamp,  # 9 swamp — dense reed overlay
         compose_warp(shrine_tile.copy()),  # 10 warp
     ]
     kinds = [

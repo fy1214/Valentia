@@ -2165,6 +2165,16 @@ mustInclude(
   "mountain-castle-dense",
 );
 mustInclude(
+  "scripts/build-battle-terrain.py",
+  [
+    "WATER_OVERLAY_CHR",
+    "SWAMP_REED_CHR",
+    "dense ripple overlay",
+    "dense reed overlay",
+  ],
+  "water-swamp-dense",
+);
+mustInclude(
   "src/engine/sfx.ts",
   [
     "type NoiseOpts",
