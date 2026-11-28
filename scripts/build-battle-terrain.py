@@ -106,6 +106,11 @@ PLAINS_NOV19 = (3, 14)
 FOREST_NOV19 = (4, 18)
 WATER_NOV19 = (0, 15)
 MOUNTAIN_NOV19 = (6, 22)
+# Vigesimal NW tip pips (8×8) — denser map OAM (full ROM still WEAK)
+PLAINS_VIG20 = (2, 14)
+FOREST_VIG20 = (5, 18)
+WATER_VIG20 = (1, 15)
+MOUNTAIN_VIG20 = (7, 22)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -264,6 +269,8 @@ def main() -> None:
     plains.paste(tile8(bank15, *PLAINS_OCT18), (0, 8), tile8(bank15, *PLAINS_OCT18))
     # Novemdecary plains SE tip pip (full ROM map OAM still WEAK)
     plains.paste(tile8(bank15, *PLAINS_NOV19), (8, 8), tile8(bank15, *PLAINS_NOV19))
+    # Vigesimal plains NW tip pip (full ROM map OAM still WEAK)
+    plains.paste(tile8(bank15, *PLAINS_VIG20), (0, 0), tile8(bank15, *PLAINS_VIG20))
     water = tile(nes, 1, 6).copy()
     # Dense water: nes water + bank015 ripple overlay
     ripple = meta16_chr(bank15, *WATER_OVERLAY_CHR)
@@ -298,6 +305,8 @@ def main() -> None:
     water.paste(tile8(bank15, *WATER_OCT18), (0, 8), tile8(bank15, *WATER_OCT18))
     # Novemdecary water SE tip pip (full ROM map OAM still WEAK)
     water.paste(tile8(bank15, *WATER_NOV19), (8, 8), tile8(bank15, *WATER_NOV19))
+    # Vigesimal water NW tip pip (full ROM map OAM still WEAK)
+    water.paste(tile8(bank15, *WATER_VIG20), (0, 0), tile8(bank15, *WATER_VIG20))
     shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
     # Dense shrine: base + glow accent
     shrine_glow = meta16_chr(bank15, *SHRINE_GLOW_CHR)
@@ -336,6 +345,8 @@ def main() -> None:
     forest.paste(tile8(bank15, *FOREST_OCT18), (0, 8), tile8(bank15, *FOREST_OCT18))
     # Novemdecary forest SE tip pip (full ROM map OAM still WEAK)
     forest.paste(tile8(bank15, *FOREST_NOV19), (8, 8), tile8(bank15, *FOREST_NOV19))
+    # Vigesimal forest NW tip pip (full ROM map OAM still WEAK)
+    forest.paste(tile8(bank15, *FOREST_VIG20), (0, 0), tile8(bank15, *FOREST_VIG20))
     # Dense mountain: worldtile base + bank015 ridge overlay
     mountain = tile(world, 0, 10).copy()
     ridge = meta16_chr(bank15, *MOUNTAIN_OVERLAY_CHR)
@@ -370,6 +381,8 @@ def main() -> None:
     mountain.paste(tile8(bank15, *MOUNTAIN_OCT18), (0, 8), tile8(bank15, *MOUNTAIN_OCT18))
     # Novemdecary mountain SE tip pip (full ROM map OAM still WEAK)
     mountain.paste(tile8(bank15, *MOUNTAIN_NOV19), (8, 8), tile8(bank15, *MOUNTAIN_NOV19))
+    # Vigesimal mountain NW tip pip (full ROM map OAM still WEAK)
+    mountain.paste(tile8(bank15, *MOUNTAIN_VIG20), (0, 0), tile8(bank15, *MOUNTAIN_VIG20))
     # Dense castle: bank015 castle + parapet overlay
     castle = meta16_chr(bank15, *CASTLE_CHR)
     parapet = meta16_chr(bank15, *CASTLE_OVERLAY_CHR)
@@ -427,7 +440,7 @@ def main() -> None:
         f"wrote {out} ({atlas.size[0]}x{atlas.size[1]}) kinds={len(tiles)}; "
         f"also {terrain_dir}/*.png quaternary-tip-pip=True quinary-nw-tip-pip=True "
         f"senary-se-mid-pip=True septenary-sw-mid-pip=True octonary-ne-mid-pip=True "
-        f"nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True"
+        f"nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True"
     )
 
 
