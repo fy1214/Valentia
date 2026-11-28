@@ -134,11 +134,11 @@ export function canPromote(state: RosterUnitState): boolean {
  * Gaiden shrine gates: villager careers at Mila statues/shrines;
  * Fear Shrine for Myrmidon↔Dread / Dread↔Villager; Celica priestess→princess at Mila.
  */
-export function promoteAllowedAt(
-  hubId: string,
-  classId: string,
-  characterId?: string,
-): boolean {
+function shrineKind(hubId: string): {
+  atFear: boolean;
+  atMila: boolean;
+  atGeneric: boolean;
+} {
   const id = hubId.toLowerCase();
   const atFear = id.includes("fear");
   const atMila =
@@ -150,20 +150,67 @@ export function promoteAllowedAt(
     id === "alm-start" ||
     id === "merge-ready" ||
     id.includes("hub");
-  if (classId === "villager") return atMila || atFear;
-  if (classId === "myrmidon" || classId === "dread_fighter") return atFear;
-  if (classId === "priestess" || characterId === "celica") {
-    return id.includes("mila") || id.includes("statue");
-  }
-  // Generic first-tier promotions: any cleared shrine / statue / castle hub.
-  return (
+  const atGeneric =
     atMila ||
     id.includes("castle") ||
     id.includes("fort") ||
     id.includes("gate") ||
     id.includes("bastion") ||
-    id.includes("throne")
-  );
+    id.includes("throne");
+  return { atFear, atMila, atGeneric };
+}
+
+export function promoteAllowedAt(
+  hubId: string,
+  classId: string,
+  characterId?: string,
+): boolean {
+  const { atFear, atMila, atGeneric } = shrineKind(hubId);
+  if (classId === "villager") return atMila || atFear;
+  if (classId === "myrmidon" || classId === "dread_fighter") return atFear;
+  if (classId === "priestess" || characterId === "celica") {
+    const id = hubId.toLowerCase();
+    return id.includes("mila") || id.includes("statue");
+  }
+  // Generic first-tier promotions: any cleared shrine / statue / castle hub.
+  return atGeneric;
+}
+
+/** NES Gaiden shrine gate copy for the promote panel. */
+export function promoteGateHint(
+  hubId: string,
+  classId: string,
+  characterId?: string,
+): string | null {
+  if (promoteAllowedAt(hubId, classId, characterId)) return null;
+  if (classId === "myrmidon" || classId === "dread_fighter") {
+    return "需前往恐怖神殿转职";
+  }
+  if (classId === "priestess" || characterId === "celica") {
+    return "需在米拉像／米拉神殿晋升";
+  }
+  if (classId === "villager") {
+    return "需在米拉像／神殿选择职业";
+  }
+  return "需在城堡／神殿圣地转职";
+}
+
+/** Short label for the current hub's shrine role. */
+export function shrineRoleLabel(hubId: string): string {
+  const id = hubId.toLowerCase();
+  if (id.includes("fear")) return "恐怖神殿：剑士↔怖战士／村民回转";
+  if (id.includes("mila") || id.includes("statue")) {
+    return "米拉圣地：村民择业 · 赛莉卡晋升";
+  }
+  if (
+    id.includes("shrine") ||
+    id.includes("temple") ||
+    id.includes("hub") ||
+    id.includes("castle")
+  ) {
+    return "圣地：一般兵种转职";
+  }
+  return "此地不可转职——请前往神殿／城堡";
 }
 
 export function promote(

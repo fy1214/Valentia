@@ -15,7 +15,9 @@ import {
   gainExp,
   promote,
   promoteAllowedAt,
+  promoteGateHint,
   promoteTargets,
+  shrineRoleLabel,
 } from "../engine/growth";
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { Portrait } from "./Portrait";
@@ -716,22 +718,35 @@ export function WorldMapView({
 
               <div className="wmap__promote">
                 <h3>神殿转职</h3>
-                <p className="wmap__hint">
-                  外传：村民／进阶受圣地约束（恐怖神殿、米拉像等）。
-                </p>
+                <p className="wmap__hint">{shrineRoleLabel(progress.locationId)}</p>
                 <ul>
-                  {armyForFocus(progress).map((id) => {
+                  {armyForFocus(progress).flatMap((id) => {
                     const st = progress.units[id];
-                    if (
-                      !st ||
-                      !canPromote(st) ||
-                      !promoteAllowedAt(progress.locationId, st.classId, id)
-                    ) {
-                      return null;
+                    if (!st || !canPromote(st)) return [];
+                    const allowed = promoteAllowedAt(
+                      progress.locationId,
+                      st.classId,
+                      id,
+                    );
+                    const gate = promoteGateHint(
+                      progress.locationId,
+                      st.classId,
+                      id,
+                    );
+                    if (!allowed) {
+                      return [
+                        <li key={id} className="wmap__promote-blocked">
+                          <span>
+                            {CHARACTERS[id]?.name ?? id} ·{" "}
+                            {CLASSES[st.classId]?.name} Lv.{st.level}
+                          </span>
+                          <span className="wmap__hint">{gate}</span>
+                        </li>,
+                      ];
                     }
                     const targets = promoteTargets(st);
                     const multi = targets.length > 1;
-                    return (
+                    return [
                       <li key={id}>
                         <span>
                           {CHARACTERS[id]?.name ?? id} ·{" "}
@@ -778,8 +793,8 @@ export function WorldMapView({
                             转职
                           </button>
                         )}
-                      </li>
-                    );
+                      </li>,
+                    ];
                   })}
                 </ul>
               </div>

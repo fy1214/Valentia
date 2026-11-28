@@ -20,11 +20,19 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       id: "ram-elder",
       title: "拉姆村民",
       lines: [
-        "孩子们……愿米拉保佑你们。",
-        "山贼最近愈发猖獗，拜托了。",
+        "阿尔姆，来得正好——听听这位解放军士兵怎么说。",
+        "德塞发动政变，索菲亚城陷落，国王也被杀了……",
       ],
       gold: 50,
       fullHeal: true,
+    },
+    {
+      id: "ram-neighbor",
+      title: "拉姆少年",
+      lines: [
+        "嗨，阿尔姆。咱们国家的人有难，去帮帮大家吧？",
+        "我们在这儿等着——你先去问问爷爷迈森。",
+      ],
     },
   ],
   "alm-thieves-shrine": [
@@ -32,8 +40,8 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       id: "shrine-survivor",
       title: "逃难村民",
       lines: [
-        "山贼把神殿当成了据点……",
-        "里面还有被抢走的补给。",
+        "山贼把米拉的神殿当成了据点……",
+        "里面还有被抢走的补给——还有被抓的僧侣。",
       ],
       gold: 40,
       fullHeal: true,
@@ -42,8 +50,8 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       id: "silque-rescue",
       title: "被困的僧侣",
       lines: [
-        "丝尔珂：「……请靠近我说话。」",
-        "「（对话招募：与丝尔珂相邻后交谈）」",
+        "丝尔珂：「我是侍奉米拉的僧侣……被山贼抓来这里。」",
+        "「请靠近我说话——带我离开这里。」",
       ],
       fullHeal: true,
     },
@@ -52,7 +60,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "valley-scout",
       title: "谷口斥候",
-      lines: ["德塞的人封锁了谷口。", "绕不过去，只能硬闯。"],
+      lines: [
+        "德塞的人封锁了谷口。",
+        "绕不过去——只能硬闯，打开南下之路。",
+      ],
       gold: 35,
     },
   ],
@@ -61,8 +72,8 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       id: "hideout-quartermaster",
       title: "解放军军需官",
       lines: [
-        "克莱夫大人在等你们。",
-        "整备好再出发——索菲亚城近在眼前。",
+        "这里是解放军的秘密据点。可疑人物不准通行。",
+        "新兵？那就进里面的房间——洞窟里有魔物，小心。",
       ],
       gold: 60,
       fullHeal: true,
@@ -71,8 +82,11 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
   "celica-seabound": [
     {
       id: "sea-priest",
-      title: "神殿祭司",
-      lines: ["海盗抢走了贡品……", "请带回和平。"],
+      title: "港镇妇人",
+      lines: [
+        "别靠近海上神殿——岛上住着可怕的死灵龙。",
+        "靠近的东西都会被一口吞掉……",
+      ],
       gold: 50,
       fullHeal: true,
     },
@@ -246,18 +260,28 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
   "celica-novis": [
     {
       id: "novis-monk",
-      title: "修道院修士",
-      lines: ["赛莉卡大人，愿米拉指引你的旅途。", "港口外有海盗出没。"],
+      title: "桥边男子",
+      lines: [
+        "要去瓦伦西亚本土，就乘那边的船。",
+        "航路上海盗很多——首领叫达哈，心狠手辣。",
+      ],
       fullHeal: true,
+    },
+    {
+      id: "novis-bar",
+      title: "酒馆妇人",
+      lines: [
+        "别去海上神殿。小岛上有死灵龙，一口就能吞掉靠近的人。",
+      ],
     },
   ],
   "celica-pirate": [
     {
       id: "port-girl",
-      title: "港镇少女",
+      title: "巴尔博的战友",
       lines: [
-        "海盗抢走了粮食……请救救大家！",
-        "（对话招募：与巴尔博／卡缪交谈）",
+        "卡缪、雷欧，别大意！打倒达哈，他的手下就会逃散。",
+        "上——拿下达哈！！",
       ],
       gold: 20,
     },
@@ -274,7 +298,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "slave-free",
       title: "获救的奴隶",
-      lines: ["格里斯的要塞里还有同伴……", "自由……我们终于自由了。"],
+      lines: [
+        "山贼王格里斯统治着东边的沙漠……",
+        "村里的年轻人都被抓去当奴隶——我们终于自由了。",
+      ],
       gold: 80,
       fullHeal: true,
     },
@@ -541,7 +568,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "coast-fisher",
       title: "渔民",
-      lines: ["海盗封锁了航路。", "诺维斯港的赛巴或许能帮忙。"],
+      lines: [
+        "想过海？你们自己可不行——得雇个佣兵。",
+        "诺维斯港酒馆里有个叫赛巴的，刀法不错。",
+      ],
       gold: 40,
     },
   ],

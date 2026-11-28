@@ -342,6 +342,15 @@
   border-top: 1px solid rgba(248, 248, 248, 0.25);
 }
 
+.wmap__promote h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.48rem;
+  font-weight: 400;
+  color: #f8d030;
+  letter-spacing: 0.04em;
+}
+
 .wmap__promote ul {
   list-style: none;
   margin: 0;
@@ -356,7 +365,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem;
-  font-size: 0.78rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.4rem;
+  line-height: 1.6;
+}
+
+.wmap__promote-blocked {
+  opacity: 0.72;
 }
 
 .wmap__recruit-row {
@@ -367,7 +382,9 @@
 
 .wmap__hint {
   margin: 0.25rem 0;
-  font-size: 0.72rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.38rem;
+  line-height: 1.7;
   color: #a8a8e0;
 }
 

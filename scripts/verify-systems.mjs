@@ -25,6 +25,8 @@ mustInclude(
     "canPromote",
     "promote",
     "promoteTargets",
+    "promoteGateHint",
+    "shrineRoleLabel",
     "rosterFromCharacter",
     "growthsFor",
   ],
@@ -590,8 +592,28 @@ mustInclude(
 );
 mustInclude(
   "src/components/WorldMapView.css",
-  ["world-landmarks.png", "background-position: -32px 0", '"Press Start 2P"'],
+  [
+    "world-landmarks.png",
+    "background-position: -32px 0",
+    '"Press Start 2P"',
+    "wmap__promote-blocked",
+  ],
   "wmap-landmarks-hud",
+);
+mustInclude(
+  "src/data/villages.ts",
+  [
+    "德塞发动政变",
+    "死灵龙",
+    "达哈",
+    "山贼王格里斯",
+  ],
+  "village-gaiden-script",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["shrineRoleLabel", "promoteGateHint", "wmap__promote-blocked"],
+  "promote-shrine-ux",
 );
 mustInclude(
   "src/data/villages.ts",
