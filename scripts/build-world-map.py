@@ -103,6 +103,8 @@ def main() -> None:
     se_pip = tile(sheet, 12, 9)
     # Septenary landmark SW mid pip — denser overworld OAM (full ROM still WEAK)
     sw_pip = tile(sheet, 11, 9)
+    # Octonary landmark NE mid pip — denser overworld OAM (full ROM still WEAK)
+    ne_pip = tile(sheet, 10, 9)
     for x, y, t in [
         (7, 21, village),   # Ram
         (20, 14, castle),   # Zofia
@@ -128,6 +130,9 @@ def main() -> None:
             # Septenary SW mid pip (full ROM overworld OAM still WEAK)
             sw = sw_pip.crop((0, TW // 2, TW // 2, TW))
             composed.paste(sw, (0, TW // 2), sw)
+            # Octonary NE mid pip (full ROM overworld OAM still WEAK)
+            ne = ne_pip.crop((TW // 2, 0, TW, TW // 2))
+            composed.paste(ne, (TW // 2, 0), ne)
             out.paste(composed, (x * TW, y * TW))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -135,7 +140,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {out.size} tertiary-pip=True quaternary-flag-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True"
     )
 
 
