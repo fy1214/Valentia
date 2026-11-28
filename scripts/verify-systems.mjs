@@ -1882,6 +1882,16 @@ mustInclude(
   ],
   "nes-2a03-length-clock-step",
 );
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesTriangleLinearClockStep",
+    "reloadFlag",
+    "linearControl",
+    "counter | 0",
+  ],
+  "nes-2a03-triangle-linear-clock-step",
+);
 
 
 mustInclude(

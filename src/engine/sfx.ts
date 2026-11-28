@@ -140,6 +140,32 @@ export function nesTriangleWrite4008(reg: number): {
 }
 
 /**
+ * One triangle linear-counter clock (2A03 quarter-frame).
+ * When `reloadFlag` is set, copies `reload` (0–127) into the counter and
+ * clears the flag (hardware $400B → next quarter-frame path). When
+ * `linearControl` ($4008 bit 7) is set the counter holds; otherwise it
+ * decrements toward 0 (silence). Still WEAK vs authentic NSF — no CPU-side
+ * linear RAM tables.
+ */
+export function nesTriangleLinearClockStep(
+  counter: number,
+  opts: {
+    reloadFlag?: boolean;
+    reload?: number;
+    linearControl?: boolean;
+  } = {},
+): { counter: number; reloadFlag: false } {
+  if (opts.reloadFlag) {
+    const r = Math.max(0, Math.min(127, (opts.reload ?? 0) | 0));
+    return { counter: r, reloadFlag: false };
+  }
+  if (opts.linearControl) {
+    return { counter: Math.max(0, counter | 0), reloadFlag: false };
+  }
+  return { counter: Math.max(0, (counter | 0) - 1), reloadFlag: false };
+}
+
+/**
  * Decode a $400C noise control write.
  * Bit 5 = length halt / envelope loop, bit 4 = constant volume,
  * bits 0–3 = volume / envelope period. Still WEAK vs authentic NSF.
