@@ -18,6 +18,11 @@ BANK12 = ROOT / "public/art/chr/bank012.png"
 BANK01 = ROOT / "public/art/chr/bank001.png"
 BANK02 = ROOT / "public/art/chr/bank002.png"
 BANK00 = ROOT / "public/art/chr/bank000.png"
+BANK06 = ROOT / "public/art/chr/bank006.png"
+BANK07 = ROOT / "public/art/chr/bank007.png"
+
+# Classes whose battle idle/strike use a 32×32 CHR meta (2×2 tiles) when listed.
+FLYING_32: set[str] = set()
 CELL = 48
 COUNT = 32
 FRAMES = 6  # idle / windup / mid / strike / recover / hurt
@@ -78,8 +83,8 @@ STRIKE_FRAMES: dict[str, StrikeSeq] = {
     "cavalier": ("bank001", (0, 4), (1, 4), (2, 4), (1, 4)),
     "paladin": ("bank001", (0, 4), (2, 4), (4, 4), (2, 4)),
     "gold_knight": ("bank001", (4, 4), (5, 4), (6, 4), (5, 4)),
-    "archer": ("bank001", (0, 6), (1, 6), (2, 6), (1, 6)),
-    "sniper": ("bank001", (2, 6), (3, 6), (4, 6), (3, 6)),
+    "archer": ("bank006", (0, 6), (1, 6), (2, 6), (1, 6)),
+    "sniper": ("bank006", (2, 6), (3, 6), (4, 6), (3, 6)),
     "bow_knight": ("bank001", (4, 6), (5, 6), (6, 6), (5, 6)),
     # Mage cast vs dread slash — no longer shared
     "mage": ("bank001", (0, 8), (1, 8), (2, 8), (1, 8)),
@@ -112,6 +117,15 @@ def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
                 (mx * 16 + dx * 8, my * 16 + dy * 8, mx * 16 + dx * 8 + 8, my * 16 + dy * 8 + 8)
             )
             out.paste(tile, (dx * 8, dy * 8))
+    return out
+
+
+def meta32(im: Image.Image, mx: int, my: int) -> Image.Image:
+    """32×32 sprite = four adjacent 16×16 metas."""
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    for suby in range(2):
+        for subx in range(2):
+            out.paste(meta16(im, mx * 2 + subx, my * 2 + suby), (subx * 16, suby * 16))
     return out
 
 
@@ -174,6 +188,8 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
         "bank000": Image.open(BANK00).convert("RGBA") if BANK00.exists() else None,
         "bank001": Image.open(BANK01).convert("RGBA") if BANK01.exists() else None,
         "bank002": Image.open(BANK02).convert("RGBA") if BANK02.exists() else None,
+        "bank006": Image.open(BANK06).convert("RGBA") if BANK06.exists() else None,
+        "bank007": Image.open(BANK07).convert("RGBA") if BANK07.exists() else None,
     }
     bank12 = Image.open(BANK12).convert("RGBA")
     atlas = Image.new("RGBA", (COUNT * CELL, FRAMES * CELL), (0, 0, 0, 0))
@@ -181,6 +197,9 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
         mx, my = slot % 8, slot // 8
         idle = meta16(bank12, mx, my)
         name = SLOT_CLASS.get(slot, "fighter")
+        if name in FLYING_32:
+            big = meta32(bank12, mx // 2, my // 2)
+            idle = big.resize((16, 16), Image.NEAREST)
         windup = strike_pose(idle, 1, 0)
         mid = strike_pose(idle, 2, -1)
         strike = strike_pose(idle, 3, -1)
@@ -238,6 +257,10 @@ def main() -> None:
         BANK01.exists(),
         "bank002",
         BANK02.exists(),
+        "bank006",
+        BANK06.exists(),
+        "bank007",
+        BANK07.exists(),
     )
 
 

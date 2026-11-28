@@ -108,14 +108,47 @@ function pulse(
   osc.stop(t0 + dur + 0.02);
 }
 
-function noiseBurst(dur: number, gain = 0.03, cutoff = 1200) {
+/** NES 2A03 noise channel — 15-bit long / 7-bit short LFSR (bit0 ⊕ bit1 feedback). */
+let noiseLfsrLong = 1;
+let noiseLfsrShort = 1;
+
+export function lfsrNoise(mode: "long" | "short" = "long"): number {
+  if (mode === "short") {
+    const bit0 = noiseLfsrShort & 1;
+    const bit1 = (noiseLfsrShort >> 1) & 1;
+    noiseLfsrShort = ((noiseLfsrShort >> 1) | ((bit0 ^ bit1) << 6)) & 0x7f;
+    return bit0 ? 1 : -1;
+  }
+  const bit0 = noiseLfsrLong & 1;
+  const bit1 = (noiseLfsrLong >> 1) & 1;
+  noiseLfsrLong = ((noiseLfsrLong >> 1) | ((bit0 ^ bit1) << 14)) & 0x7fff;
+  return bit0 ? 1 : -1;
+}
+
+function noiseBurst(
+  dur: number,
+  gain = 0.03,
+  cutoff = 1200,
+  mode: "long" | "short" = "long",
+  timerPeriod = 1,
+) {
   const ac = audio();
   if (!ac) return;
   const t0 = ac.currentTime;
   const len = Math.max(1, Math.floor(ac.sampleRate * dur));
   const buf = ac.createBuffer(1, len, ac.sampleRate);
   const data = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  let sample = lfsrNoise(mode);
+  let hold = 0;
+  const period = Math.max(1, Math.floor(timerPeriod));
+  for (let i = 0; i < len; i++) {
+    if (hold <= 0) {
+      sample = lfsrNoise(mode);
+      hold = period;
+    }
+    data[i] = sample;
+    hold -= 1;
+  }
   const src = ac.createBufferSource();
   src.buffer = buf;
   const filter = ac.createBiquadFilter();
@@ -141,7 +174,7 @@ const PLAY: Record<SfxKind, () => void> = {
   crit: () => {
     pulse(440, 0.06, 0.048, 0.5);
     pulse(660, 0.1, 0.04, 0.25);
-    noiseBurst(0.09, 0.04, 1600);
+    noiseBurst(0.09, 0.04, 1600, "short", 8);
   },
   miss: () => {
     tone(220, 0.05, "triangle", 0.03, 110);
@@ -150,7 +183,7 @@ const PLAY: Record<SfxKind, () => void> = {
   combat: () => {
     pulse(330, 0.06, 0.04, 0.125);
     setTimeout(() => pulse(440, 0.07, 0.038, 0.25), 45);
-    setTimeout(() => noiseBurst(0.05, 0.02, 1400), 70);
+    setTimeout(() => noiseBurst(0.05, 0.02, 1400, "short", 6), 70);
   },
   levelup: () => {
     [262, 330, 392, 523, 659, 784].forEach((f, i) => {
@@ -335,7 +368,7 @@ function tickBgm() {
     tone(bassFreq, dur + 0.04, "triangle", gain * 0.65);
   }
   if (bgmKind === "battle" && bgmStep % 4 === 3) {
-    noiseBurst(0.035, 0.011, 2400);
+    noiseBurst(0.035, 0.011, 2400, "short", 12);
   }
   if (bgmKind === "dungeon" && bgmStep % 8 === 0) {
     noiseBurst(0.12, 0.01, 280);
