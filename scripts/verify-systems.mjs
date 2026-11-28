@@ -1772,6 +1772,17 @@ mustInclude(
   "nes-2a03-triangle-noise-table",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "PulseOpts",
+    "sweepSemis",
+    'envelope: "decay"',
+    'envelope: "sustain"',
+    "stepped decay",
+  ],
+  "nes-2a03-pulse-envelope-sweep",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",
