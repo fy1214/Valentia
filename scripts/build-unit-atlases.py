@@ -83,6 +83,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
         # Senary trailing-ankle pip OAM under walk bob (full ROM tables still WEAK)
         ankle = tile8(bank, mx * 2 + 1, my * 2 + 1)
         out.paste(ankle, (4, max(0, 14 + bob)), ankle)
+        # Septenary leading-knee pip OAM under walk bob (full ROM tables still WEAK)
+        knee = tile8(bank, mx * 2, my * 2 + 1)
+        out.paste(knee, (8, max(0, 8 + bob)), knee)
     return out
 
 
@@ -120,6 +123,10 @@ def build_frame(
                 boot = tile8(bank, mx * 2 + 1, my * 2 + 1)
                 boot_dim = colorize(boot, (72, 72, 80))
                 shadowed.paste(boot_dim, (10, 12), boot_dim)
+                # Septenary wait-belt pip OAM (full ROM wait OAM still WEAK)
+                belt = tile8(bank, mx * 2, my * 2 + 1)
+                belt_dim = colorize(belt, (64, 64, 72))
+                shadowed.paste(belt_dim, (6, 6), belt_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
