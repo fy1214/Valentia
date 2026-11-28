@@ -447,6 +447,42 @@ export function nesPulseWrite4003(reg: number): {
 }
 
 /**
+ * Decode a $4000 / $4004 pulse control write.
+ * Bits 6–7 = duty, bit 5 = length halt / envelope loop, bit 4 = constant
+ * volume, bits 0–3 = volume / envelope period. Still WEAK vs authentic NSF.
+ */
+export function nesPulseWrite4000(reg: number): {
+  duty: DutyCycle;
+  lengthHalt: boolean;
+  constantVolume: boolean;
+  volume: number;
+} {
+  const v = reg & 0xff;
+  return {
+    duty: nesPulseDutyFromReg((v >> 6) & 0x03),
+    lengthHalt: (v & 0x20) !== 0,
+    constantVolume: (v & 0x10) !== 0,
+    volume: v & 0x0f,
+  };
+}
+
+/**
+ * Decode a $400F noise length-load write.
+ * Bits 3–7 = length index; sets envelope start. Bits 0–2 unused on noise.
+ * Still WEAK vs authentic NSF phrase tables.
+ */
+export function nesNoiseWrite400F(reg: number): {
+  lengthIndex: number;
+  envelopeStart: true;
+} {
+  const v = reg & 0xff;
+  return {
+    lengthIndex: nesLengthIndexFromReg(v),
+    envelopeStart: true,
+  };
+}
+
+/**
  * NTSC APU frame sequencer (~240 Hz quarter-frames) — $4017 write.
  * Mode 0: 4-step — envelope every step, length on steps 1 & 3;
  *         frame IRQ fires after step 3 unless IRQ inhibit is set.

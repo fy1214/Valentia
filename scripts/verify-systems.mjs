@@ -1908,6 +1908,20 @@ mustInclude(
   ],
   "nes-2a03-length-load-register",
 );
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesPulseWrite4000",
+    "nesNoiseWrite400F",
+    "$4000 / $4004 pulse control",
+    "lengthHalt: (v & 0x20) !== 0",
+    "constantVolume: (v & 0x10) !== 0",
+    "volume: v & 0x0f",
+    "$400F noise length-load",
+  ],
+  "nes-2a03-pulse-noise-control-regs",
+);
+
 
 mustInclude(
   "src/engine/sfx.ts",
