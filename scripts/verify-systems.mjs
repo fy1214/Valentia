@@ -1243,6 +1243,9 @@ mustInclude(
     "octodecary-toe-sabaton-pip=True",
     "novemdecary-instep-pauldron-pip=True",
     "vigesimal-spur-gorget-pip=True",
+    "unvigesimal-calf-tasset-pip=True",
+    "Unvigesimal trailing-calf pip OAM under walk bob",
+    "Unvigesimal wait-tasset pip OAM",
   ],
   "unit-atlas-wait-shadow",
 );
