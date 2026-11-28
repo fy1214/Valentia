@@ -1906,6 +1906,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesDmcDeltaClockStep",
+    "level + 2",
+    "level - 2",
+  ],
+  "nes-2a03-dmc-delta-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",

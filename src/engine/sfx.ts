@@ -1215,6 +1215,24 @@ export function nesDmcRateHz(rateIndex: number): number {
   return NES_DMC_RATES_NTSC[i]!;
 }
 
+/**
+ * One DMC delta-counter clock (2A03). Consumes the next sample bit: 1 → +2,
+ * 0 → −2, clamped to the 7-bit DAC (0–127). When `bitsRemaining` hits 0 the
+ * caller reloads from the sample buffer (loop / IRQ still WEAK vs NSF).
+ */
+export function nesDmcDeltaClockStep(
+  dac: number,
+  sampleBit: 0 | 1,
+): number {
+  let level = Math.max(0, Math.min(127, dac | 0));
+  if (sampleBit) {
+    level = Math.min(127, level + 2);
+  } else {
+    level = Math.max(0, level - 2);
+  }
+  return level;
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
