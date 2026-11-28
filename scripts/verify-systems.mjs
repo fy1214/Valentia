@@ -2606,6 +2606,8 @@ mustInclude(
     "quaternary-side-pip=True",
     "Quinary NW corner pip",
     "quinary-nw-corner-pip=True",
+    "Senary SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "world-landmarks-tertiary-pip",
 );
@@ -2873,6 +2875,8 @@ mustInclude(
     "quaternary-flag-pip=True",
     "Quinary NW corner pip",
     "quinary-nw-corner-pip=True",
+    "Senary SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "world-map-tertiary-pip",
 );
