@@ -110,13 +110,21 @@ def main() -> None:
             )
             und = und_src.crop((0, 0, CELL // 2, CELL // 2))
             composed.paste(und, (0, 0), und)
+            # Duodenary SE mid pip from neighbor column right+4
+            # (denser overworld OAM; full ROM landmark tables still WEAK)
+            duo_gx = min(im.size[0] // CELL - 1, gx + t + 5)
+            duo_src = im.crop(
+                (duo_gx * CELL, gy * CELL, (duo_gx + 1) * CELL, (gy + 1) * CELL)
+            )
+            duo = duo_src.crop((CELL // 2, 0, CELL, CELL // 2))
+            composed.paste(duo, (CELL // 2, 0), duo)
             atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
         "dense-overlay=True tertiary-pip=True quaternary-side-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True"
     )
 
 

@@ -38,6 +38,9 @@ WALL_DEN = (1, 27)
 # Undenary NW tip pips (8×8) — denser dungeon OAM (full ROM still WEAK)
 FLOOR_UND = (4, 20)
 WALL_UND = (0, 27)
+# Duodenary SE mid pips (8×8) — denser dungeon OAM (full ROM still WEAK)
+FLOOR_DUO = (3, 20)
+WALL_DUO = (7, 26)
 
 # Room-kind glyphs (order must match DungeonView DUNGEON_GLYPH_INDEX)
 # entrance / hall / battle / treasure / spring / boss
@@ -125,6 +128,9 @@ def main() -> None:
     # Undenary floor NW tip pip (full ROM dungeon OAM still WEAK)
     floor_und = tile8(bank, *FLOOR_UND)
     floor_base.paste(floor_und, (0, 0), floor_und)
+    # Duodenary floor SE mid pip (full ROM dungeon OAM still WEAK)
+    floor_duo = tile8(bank, *FLOOR_DUO)
+    floor_base.paste(floor_duo, (8, 0), floor_duo)
     floor = colorize(floor_base, (72, 68, 152))
     wall_base = meta16_chr(bank, *WALL_CHR)
     # Dense tertiary wall torch pip
@@ -154,6 +160,9 @@ def main() -> None:
     # Undenary wall NW tip pip (full ROM dungeon OAM still WEAK)
     wall_und = tile8(bank, *WALL_UND)
     wall_base.paste(wall_und, (0, 0), wall_und)
+    # Duodenary wall SE mid pip (full ROM dungeon OAM still WEAK)
+    wall_duo = tile8(bank, *WALL_DUO)
+    wall_base.paste(wall_duo, (8, 0), wall_duo)
     wall = colorize(wall_base, (104, 96, 200))
     floor_path = ART / "dungeon-floor.png"
     wall_path = ART / "dungeon-wall.png"
@@ -170,7 +179,7 @@ def main() -> None:
         f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)} "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True"
     )
 
 
