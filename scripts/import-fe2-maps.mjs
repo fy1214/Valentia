@@ -33,7 +33,8 @@ const LINKS = {
   "alm-sluice": "sluice-gate",
   "alm-fear-shrine": "fear-mountain-shrine",
   "alm-last-bastion": "attack-on-the-last-bastion",
-  "celica-novis": "zofian-coast",
+  "celica-coast": "zofian-coast",
+  // celica-novis: hand Novis cemetery/island layout (no dedicated TMX)
   "celica-pirate": "pirate-raid",
   "celica-pirate-2": "pirate-raid-2",
   "celica-pirate-throne": "pirate-throne",

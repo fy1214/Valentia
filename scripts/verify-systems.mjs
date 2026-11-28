@@ -765,6 +765,7 @@ const chapterIds = [
   "alm-duma-gate",
   "alm-swamps",
   "celica-novis",
+  "celica-coast",
   "celica-pirate",
   "celica-pirate-throne",
   "celica-seabound",

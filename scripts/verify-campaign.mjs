@@ -40,7 +40,8 @@ const NEXT = {
   "alm-swamps": ["alm-last-bastion"],
   "alm-last-bastion": ["merge-ready"],
   "celica-start": ["celica-novis"],
-  "celica-novis": ["celica-pirate"],
+  "celica-novis": ["celica-coast"],
+  "celica-coast": ["celica-pirate"],
   "celica-pirate": ["celica-pirate-2"],
   "celica-pirate-2": ["celica-pirate-throne"],
   "celica-pirate-throne": ["celica-seabound"],
@@ -124,7 +125,7 @@ const almPath = [
   "alm-swamps",
   "alm-last-bastion",
 ];
-const celPath = ["celica-start", "celica-novis", "celica-pirate", "celica-pirate-2", "celica-pirate-throne", "celica-seabound", "celica-desert", "celica-desert-keep", "celica-valley", "celica-grieth", "celica-dolth", "celica-mire", "celica-mouth", "celica-mila", "celica-mila-statue", "celica-sylvan", "celica-tower-1", "celica-tower", "celica-tower-3", "celica-dragons-maw", "celica-beast-hunt", "celica-fire-skirmish", "celica-white-door"];
+const celPath = ["celica-start", "celica-novis", "celica-coast", "celica-pirate", "celica-pirate-2", "celica-pirate-throne", "celica-seabound", "celica-desert", "celica-desert-keep", "celica-valley", "celica-grieth", "celica-dolth", "celica-mire", "celica-mouth", "celica-mila", "celica-mila-statue", "celica-sylvan", "celica-tower-1", "celica-tower", "celica-tower-3", "celica-dragons-maw", "celica-beast-hunt", "celica-fire-skirmish", "celica-white-door"];
 let cleared = [START.alm, START.celica];
 for (const id of [...almPath.slice(1), ...celPath.slice(1)]) {
   const open = available(cleared);

@@ -739,10 +739,10 @@ export const CHAPTERS: Record<string, ChapterDef> = {
   "celica-novis": ch(
     "celica-novis",
     "第二章",
-    "诺维斯之岛",
+    "诺维斯墓地",
     "celica",
     "coast",
-    "诺维斯海岸",
+    "诺维斯墓地",
     [
       ...celicaParty([
         [2, 7],
@@ -752,9 +752,34 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [5, 6],
       ]),
       ...foes([
-        ["e1", "海盗", "brigand", 10, 3],
-        ["e2", "海盗弓", "archer", 11, 4],
-        ["e3", "海盗", "fighter", 9, 2],
+        ["e1", "亡灵", "revenant", 10, 3],
+        ["e2", "亡灵", "bonewalker", 11, 4],
+        ["e3", "海盗", "brigand", 9, 2],
+      ]),
+    ],
+  ),
+
+  "celica-coast": ch(
+    "celica-coast",
+    "第二章",
+    "索菲亚海岸",
+    "celica",
+    "coast",
+    "索菲亚海岸",
+    [
+      ...celicaParty([
+        [2, 8],
+        [3, 8],
+        [4, 8],
+        [1, 7],
+        [5, 7],
+      ]),
+      ...foes([
+        ["e1", "海盗", "brigand", 12, 2],
+        ["e2", "海盗弓", "archer", 14, 3],
+        ["e3", "海盗", "fighter", 11, 2],
+        ["e4", "海盗", "mercenary", 13, 4],
+        ["boss", "海盗头目", "hero", 10, 1],
       ]),
     ],
   ),

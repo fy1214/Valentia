@@ -150,6 +150,19 @@ export const MAPS = {
     "c..............c",
     "cccccccccccccccc"
   ],
+  "celica-novis": [
+    ".............fffffffffff",
+    "fwwwwwfwwwwwffffffffffff",
+    "....fffffwwffffffwwfffff",
+    "....fffffmmffffffwwwmwww",
+    "fffffffffwwffffffwwwmwww",
+    "ffffmfffffwfffffwwwfmwww",
+    "ffffffffffffmmmmmmfcFcfw",
+    "fffffffffffwwwwwwwfcfcfw",
+    "fffffffffwwwwwwwwwwwwwww",
+    "fffffffwwwwwwwwwwwwwwwww",
+    "wwwwwwwwwwwwwwwwwwwwwwww"
+  ],
   "ch1": [
     "ffffffffffffffff",
     "...fffffffffffff",
@@ -447,7 +460,7 @@ export const MAPS = {
     "wwwww.........cc",
     "wwwww..........c"
   ],
-  "celica-novis": [
+  "celica-coast": [
     ".............fffffffffff",
     "fwwwwwfwwwwwffffffffffff",
     "....fffffwwffffffwwfffff",

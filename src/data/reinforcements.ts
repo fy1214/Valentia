@@ -191,8 +191,14 @@ export const REINFORCEMENTS: Record<string, ReinforcementWave[]> = {
   ],
   "celica-novis": [
     wave(2, [
-      ["r1", "诺维斯海盗", "mercenary", 1, 1],
-      ["r2", "诺维斯海盗", "fighter", 2, 1],
+      ["r1", "墓地亡灵", "revenant", 1, 1],
+      ["r2", "墓地亡灵", "bonewalker", 2, 1],
+    ]),
+  ],
+  "celica-coast": [
+    wave(2, [
+      ["r1", "海岸海盗", "brigand", 1, 1],
+      ["r2", "海岸海盗", "archer", 12, 1],
     ]),
   ],
   "celica-pirate": [
