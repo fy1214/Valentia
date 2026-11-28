@@ -2745,6 +2745,9 @@ mustInclude(
     "tertiary-pip=True",
     "Dense tertiary heart pip",
     "Dense tertiary caret edge pip",
+    "Quaternary digit edge pip",
+    "Quaternary caret tip pip",
+    "quaternary-digit-pip=True",
   ],
   "combat-ui-tertiary-pip",
 );
