@@ -1876,6 +1876,18 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesPulseWrite4002",
+    "nesPulseTimerFromRegs",
+    "$4002 / $4006",
+    "11-bit pulse timer",
+    "(high3 << 8) | low",
+  ],
+  "nes-2a03-pulse-timer-register",
+);
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthIndexFromReg",
     "nesPulseWrite4003",
     "$4003 / $4007 / $400B / $400F bits 3–7",

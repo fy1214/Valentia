@@ -293,6 +293,23 @@ export function nesPulseHzFromTimer(timer: number): number {
   return NES_CPU_NTSC_HZ / (16 * (Math.max(0, timer) + 1));
 }
 
+/**
+ * Map $4002 / $4006 write (timer low byte) to the low 8 bits of the 11-bit
+ * pulse timer. Pair with $4003/$4007 bits 0–2 via nesPulseTimerFromRegs.
+ * Still WEAK vs authentic NSF — no ROM pitch tables.
+ */
+export function nesPulseWrite4002(reg: number): number {
+  return reg & 0xff;
+}
+
+/**
+ * Assemble the 11-bit pulse timer from $4002 low + $4003 bits 0–2 high.
+ * Hardware: t = (high3 << 8) | low. Still WEAK vs NSF phrase tables.
+ */
+export function nesPulseTimerFromRegs(low: number, high3: number): number {
+  return ((high3 & 0x07) << 8) | (low & 0xff);
+}
+
 /** NES triangle timer period from Hz: f = CPU / (32 × (t+1)). */
 export function nesTriangleTimerFromHz(freq: number): number {
   return Math.round(NES_CPU_NTSC_HZ / (32 * Math.max(1, freq)) - 1);
