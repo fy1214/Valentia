@@ -162,7 +162,7 @@ export function BattleView({
   const [mode, setMode] = useState<UiMode>({ kind: "idle" });
   const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
   const [explored, setExplored] = useState<Set<string>>(() => new Set());
-  const [combatFx, setCombatFx] = useState<{
+    const [combatFx, setCombatFx] = useState<{
     atkId: string;
     defId: string;
     atkName: string;
@@ -171,6 +171,10 @@ export function BattleView({
     defClass: string;
     atkTeam: "player" | "enemy";
     defTeam: "player" | "enemy";
+    atkHp: number;
+    atkMaxHp: number;
+    defHp: number;
+    defMaxHp: number;
     /** Visual strike style from equipped weapon. */
     style: CombatFxStyle;
     /** Spell id for magic projectile palette (fire / thunder / holy / dark…). */
@@ -480,6 +484,10 @@ export function BattleView({
             defTeam: def.team,
             style: combatStyleFor(atk),
             spellId: equippedWeapon(atk).id,
+            atkHp: atk.hp,
+            atkMaxHp: atk.maxHp,
+            defHp: def.hp,
+            defMaxHp: def.maxHp,
           });
           await wait(combatStyleFor(atk) === "melee" ? 520 : 620);
           if (cancelled) {
@@ -832,6 +840,10 @@ export function BattleView({
               defTeam: previewDef.team,
               style: combatStyleFor(previewAtk),
               spellId: equippedWeapon(previewAtk).id,
+              atkHp: previewAtk.hp,
+              atkMaxHp: previewAtk.maxHp,
+              defHp: previewDef.hp,
+              defMaxHp: previewDef.maxHp,
             });
           }
           await wait(previewAtk && combatStyleFor(previewAtk) !== "melee" ? 620 : 520);
@@ -872,6 +884,10 @@ export function BattleView({
               defTeam: atk.team,
               style: combatStyleFor(def),
               spellId: equippedWeapon(def).id,
+              atkHp: def.hp,
+              atkMaxHp: def.maxHp,
+              defHp: atk.hp,
+              defMaxHp: atk.maxHp,
             });
             await wait(380);
           }
@@ -1496,6 +1512,7 @@ export function BattleView({
               classId={combatFx.atkClass}
               team={combatFx.atkTeam}
               striking={combatFx.style === "melee"}
+              size={96}
             />
             <span
               className={
@@ -1511,6 +1528,7 @@ export function BattleView({
               team={combatFx.defTeam}
               faceLeft
               hitFlash
+              size={96}
             />
           </div>
           <div className="combat-scene__strip">
@@ -1524,6 +1542,10 @@ export function BattleView({
               <div>
                 <strong>{combatFx.atkName}</strong>
                 <span>{CLASSES[combatFx.atkClass]?.name ?? combatFx.atkClass}</span>
+                <span className="combat-scene__hp">
+                  HP {combatFx.atkHp}/{combatFx.atkMaxHp}
+                  <i style={{ width: `${Math.max(0, (combatFx.atkHp / Math.max(1, combatFx.atkMaxHp)) * 100)}%` }} />
+                </span>
               </div>
             </div>
             <p className="combat-scene__vs">VS</p>
@@ -1531,6 +1553,10 @@ export function BattleView({
               <div>
                 <strong>{combatFx.defName}</strong>
                 <span>{CLASSES[combatFx.defClass]?.name ?? combatFx.defClass}</span>
+                <span className="combat-scene__hp">
+                  HP {combatFx.defHp}/{combatFx.defMaxHp}
+                  <i style={{ width: `${Math.max(0, (combatFx.defHp / Math.max(1, combatFx.defMaxHp)) * 100)}%` }} />
+                </span>
               </div>
               <Portrait
                 characterId={combatFx.defId}

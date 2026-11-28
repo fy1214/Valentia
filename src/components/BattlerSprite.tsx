@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ATLAS_COUNT, atlasIndexForClass } from "../data/sprites";
 
 export const BATTLER_CELL = 48;
@@ -11,6 +12,7 @@ interface Props {
   faceLeft?: boolean;
   striking?: boolean;
   hitFlash?: boolean;
+  /** Display size in CSS px (atlas scales with this). */
   size?: number;
 }
 
@@ -28,6 +30,7 @@ export function BattlerSprite({
     team === "player"
       ? "/art/battler-atlas-player.png"
       : "/art/battler-atlas-enemy.png";
+  const cell = size;
 
   return (
     <span
@@ -38,14 +41,18 @@ export function BattlerSprite({
         striking ? "battler--strike" : "",
         hitFlash ? "battler--hit" : "",
       ].join(" ")}
-      style={{
-        width: size,
-        height: size,
-        backgroundImage: `url(${sheet})`,
-        backgroundPositionX: `-${idx * BATTLER_CELL}px`,
-        backgroundPositionY: 0,
-        backgroundSize: `${ATLAS_COUNT * BATTLER_CELL}px ${BATTLER_FRAMES * BATTLER_CELL}px`,
-      }}
+      style={
+        {
+          width: cell,
+          height: cell,
+          backgroundImage: `url(${sheet})`,
+          backgroundPositionX: `-${idx * cell}px`,
+          backgroundPositionY: 0,
+          backgroundSize: `${ATLAS_COUNT * cell}px ${BATTLER_FRAMES * cell}px`,
+          // Used by CSS strike frame animation (3 rows).
+          ["--battler-cell" as string]: `${cell}px`,
+        } as CSSProperties
+      }
       aria-hidden
     />
   );

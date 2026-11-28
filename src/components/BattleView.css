@@ -924,33 +924,35 @@
 }
 
 .combat-scene {
+  /* NES Gaiden: combat replaces the map with a full battle plane. */
   position: absolute;
-  left: 50%;
-  bottom: 1.25rem;
-  transform: translateX(-50%);
-  z-index: 8;
+  inset: 0;
+  z-index: 12;
   pointer-events: none;
-  animation: combat-scene-in 0.2s ease-out;
+  animation: combat-scene-in 0.18s steps(3) both;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0;
+  background: #000;
 }
 
 .combat-scene__arena {
   position: relative;
+  flex: 1 1 auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 1.75rem;
-  padding: 0.55rem 1.25rem 0.35rem;
-  min-width: min(92vw, 280px);
-  /* NES battle backdrop: flat grass strip, white frame */
+  gap: clamp(2.5rem, 12vw, 5rem);
+  padding: 1.5rem 1.25rem 0.75rem;
+  min-height: 55%;
+  width: 100%;
+  /* NES battle backdrop: flat grass strip edge-to-edge */
   background:
     repeating-linear-gradient(0deg, #58a848 0 2px, #489038 2px 4px),
     #489038;
-  border: 4px solid #f8f8f8;
-  border-bottom: 0;
+  border: 0;
   box-shadow: none;
   image-rendering: pixelated;
 }
@@ -1192,22 +1194,23 @@
 }
 
 .combat-scene__strip {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.65rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
   background: #000080;
-  border: 4px solid #f8f8f8;
-  box-shadow: 4px 4px 0 #000;
-  min-width: min(92vw, 420px);
+  border-top: 4px solid #f8f8f8;
+  padding: 0.55rem 0.75rem 0.65rem;
   font-family: "Press Start 2P", monospace;
 }
 
 .combat-scene__side {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  flex: 1;
+  gap: 0.55rem;
+  min-width: 0;
+  color: #f8f8f8;
 }
 
 .combat-scene__side--enemy {
@@ -1234,10 +1237,11 @@
 
 .combat-scene__vs {
   margin: 0;
+  align-self: center;
   font-family: "Press Start 2P", monospace;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   color: #f8d030;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
 }
 
 @keyframes combat-scene-in {
@@ -1395,4 +1399,41 @@
   background: #000080;
   border: 4px solid #f8f8f8;
   color: #f8f8f8;
+}
+
+.combat-scene .battler--strike {
+  animation: battler-strike-frames 0.42s steps(3) both, battler-lunge 0.38s ease-out;
+}
+@keyframes battler-strike-frames {
+  from { background-position-y: 0; }
+  to { background-position-y: calc(var(--battler-cell, 48px) * -3); }
+}
+.combat-scene__slash,
+.combat-scene__arrow,
+.combat-scene__bolt {
+  bottom: 4.5rem;
+  transform: scale(1.75);
+  transform-origin: center bottom;
+}
+
+.combat-scene__hp {
+  display: block;
+  position: relative;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0 0.35rem;
+  font-size: 0.42rem;
+  line-height: 1.4;
+  color: #c8c8f8;
+  min-width: 7rem;
+}
+.combat-scene__hp i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: #58f858;
+  box-shadow: 0 0 0 1px #000;
+}
+.combat-scene__side--enemy .combat-scene__hp i {
+  background: #f85858;
 }

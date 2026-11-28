@@ -1143,6 +1143,20 @@ mustInclude(
   ],
   "pixel-first-map-chrome",
 );
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    "combat replaces the map",
+    "inset: 0",
+    "combat-scene__hp",
+  ],
+  "full-bleed-combat-scene",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["size={96}", "atkHp", "defMaxHp"],
+  "combat-scene-large-battlers",
+);
 {
   const buf = readFileSync(join(root, "public/art/unit-atlas-player.png"));
   const w = buf.readUInt32BE(16);
