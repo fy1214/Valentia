@@ -7,9 +7,23 @@ Web remake of *Fire Emblem Gaiden* (NES) — dual-route campaign, classes, cast,
 ## Run
 
 ```bash
+git clone https://github.com/fy1214/Valentia.git
+cd Valentia
+git checkout cursor/battle-terrain-tiles-5367
 npm install
 npm run dev
 ```
+
+Open the printed local URL (usually `http://localhost:5173`).
+
+## How to play
+
+1. **Title** — pick **阿尔姆线开局** or **赛莉卡线开局** (or **继续旅程** if you have a save).
+2. **World map** — click a lit node to enter battle / dungeon / hub. Cleared nodes stay visit-able for shops and springs.
+3. **Battle** — click your unit → blue tiles to move → red enemy to attack, or empty tile to wait. Use **交谈** when adjacent to a Talk recruit. **结束回合** ends your phase.
+4. **Hubs** — villages/forts/castles: talk NPCs, recruit, buy from the shop (stock tiers by progress), use healing springs when available.
+5. **Dual route** — park one army on the map, switch to the other line, clear both routes, then merge for Act 5 / final Duma.
+6. Progress auto-saves in the browser; **清除存档** on the title wipes it.
 
 ## Verify
 
