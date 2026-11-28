@@ -124,6 +124,40 @@ export function triangleLinearSeconds(
 }
 
 /**
+ * Decode a $4008 triangle linear-counter write.
+ * Bit 7 = linear control / halt; bits 0–6 = 7-bit reload value.
+ * Still WEAK vs authentic NSF linear tables.
+ */
+export function nesTriangleWrite4008(reg: number): {
+  linearControl: boolean;
+  reload: number;
+} {
+  const v = reg & 0xff;
+  return {
+    linearControl: (v & 0x80) !== 0,
+    reload: v & 0x7f,
+  };
+}
+
+/**
+ * Decode a $400C noise control write.
+ * Bit 5 = length halt / envelope loop, bit 4 = constant volume,
+ * bits 0–3 = volume / envelope period. Still WEAK vs authentic NSF.
+ */
+export function nesNoiseWrite400C(reg: number): {
+  lengthHalt: boolean;
+  constantVolume: boolean;
+  volume: number;
+} {
+  const v = reg & 0xff;
+  return {
+    lengthHalt: (v & 0x20) !== 0,
+    constantVolume: (v & 0x10) !== 0,
+    volume: v & 0x0f,
+  };
+}
+
+/**
  * Hardware triangle is gated by BOTH the linear counter and the length counter
  * (whichever expires first silences the channel). Length uses the shared
  * NES_LENGTH_COUNTER table clocked on frame-sequencer half-frames.

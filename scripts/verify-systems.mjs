@@ -1976,6 +1976,20 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesTriangleWrite4008",
+    "nesNoiseWrite400C",
+    "$4008 triangle linear-counter",
+    "linearControl: (v & 0x80) !== 0",
+    "reload: v & 0x7f",
+    "$400C noise control",
+    "lengthHalt: (v & 0x20) !== 0",
+  ],
+  "nes-2a03-triangle-noise-control-regs",
+);
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "triangleGateSeconds",
     "lengthIndex",
     "Linear + length counters jointly gate",
