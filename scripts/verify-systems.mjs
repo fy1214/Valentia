@@ -1957,6 +1957,19 @@ mustInclude(
   ],
   "nes-2a03-status-enable",
 );
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesApuStatusRead",
+    "getDmcIrq",
+    "dmcIrqFlag",
+    "$4015 bit 7",
+    "Bit 6 = frame IRQ",
+    "Reading clears both IRQ flags",
+  ],
+  "nes-2a03-status-read",
+);
 mustInclude(
   "scripts/build-battler-atlases.py",
   [
