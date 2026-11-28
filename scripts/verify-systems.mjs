@@ -1793,6 +1793,16 @@ mustInclude(
   "nes-2a03-length-counter",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "NES_FRAME_SEQUENCER_HZ",
+    "frameSequencerClocks",
+    "resetFrameSequencer",
+    "FrameSeqMode",
+  ],
+  "nes-2a03-frame-sequencer",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",

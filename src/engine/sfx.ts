@@ -158,6 +158,34 @@ export function nesLengthSeconds(index: number): number {
 }
 
 /**
+ * NTSC APU frame sequencer (~240 Hz quarter-frames).
+ * Mode 0: 4-step — envelope every step, length on steps 1 & 3.
+ * Mode 1: 5-step — envelope on 0–3, length on 1 & 4 (no IRQ here).
+ */
+export const NES_FRAME_SEQUENCER_HZ = 240;
+export type FrameSeqMode = 0 | 1;
+
+let frameSeqStep = 0;
+
+export function frameSequencerClocks(mode: FrameSeqMode = 0): {
+  envelope: boolean;
+  length: boolean;
+} {
+  const steps = mode === 0 ? 4 : 5;
+  const step = frameSeqStep % steps;
+  frameSeqStep = (frameSeqStep + 1) % steps;
+  if (mode === 0) {
+    return { envelope: true, length: step === 1 || step === 3 };
+  }
+  return { envelope: step !== 4, length: step === 1 || step === 4 };
+}
+
+/** Reset sequencer phase (call when starting BGM). */
+export function resetFrameSequencer() {
+  frameSeqStep = 0;
+}
+
+/**
  * 2A03 pulse: duty PeriodicWave + stepped volume envelope (+ optional sweep).
  * Envelope approximates the APU decay unit (not a linear ADSR).
  * Optional lengthIndex hard-cuts like the hardware length counter.
@@ -195,15 +223,25 @@ function pulse(
     g.gain.setValueAtTime(gain, t0 + Math.max(0.01, gate - 0.02));
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + gate);
   } else {
-    // 8 stepped decay levels ≈ NES volume register countdown
-    const steps = 8;
+    // Decay stepped on frame-sequencer envelope clocks (~240 Hz quarter-frames)
+    const qf = 1 / NES_FRAME_SEQUENCER_HZ;
+    const maxSteps = Math.max(1, Math.floor(gate / qf));
+    let level = gain;
+    let t = t0;
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(gain, t0 + 0.004);
-    for (let i = 1; i <= steps; i++) {
-      const t = t0 + (gate * i) / steps;
-      const level = Math.max(0.0001, gain * (1 - i / steps));
-      g.gain.setValueAtTime(level, t);
+    for (let i = 0; i < maxSteps && level > 0.0001; i++) {
+      const clocks = frameSequencerClocks(0);
+      t += qf;
+      if (clocks.envelope) {
+        level = Math.max(0.0001, level - gain / 8);
+        g.gain.setValueAtTime(level, t);
+      }
+      if (clocks.length && opts.lengthIndex != null && t - t0 >= gate) {
+        break;
+      }
     }
+    g.gain.exponentialRampToValueAtTime(0.0001, Math.max(t, t0 + gate));
   }
   osc.connect(g);
   g.connect(ac.destination);
@@ -523,6 +561,7 @@ export function stopBgm() {
   }
   bgmKind = "none";
   bgmStep = 0;
+  resetFrameSequencer();
 }
 
 export function startBgm(kind: Exclude<BgmKind, "none">) {
@@ -531,6 +570,7 @@ export function startBgm(kind: Exclude<BgmKind, "none">) {
   stopBgm();
   bgmKind = kind;
   bgmStep = 0;
+  resetFrameSequencer();
   tickBgm();
   const ms =
     kind === "map"
