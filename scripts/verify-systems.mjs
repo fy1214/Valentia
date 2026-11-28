@@ -2054,6 +2054,15 @@ mustInclude(
   "archer-sniper-bank006",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "Dense OAM: secondary wing tip",
+    "Dense OAM: shoulder / shield pip",
+    "Dense OAM: quiver on hip",
+  ],
+  "dense-oam-overlays",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",

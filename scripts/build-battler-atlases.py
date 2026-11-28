@@ -232,9 +232,17 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
         ):
             t = tile8(bank, tx, ty)
             canvas.paste(t, (px, py), t)
+        # Dense OAM: secondary wing tip + saddle accent (still hand-placed)
+        wing_tip = tile8(bank, 14, wing_row)
+        canvas.paste(wing_tip, (0, max(0, 2 + oy)), wing_tip)
+        saddle = tile8(bank, 2, 20)
+        canvas.paste(saddle, (4, 8), saddle)
         if p == 2:
             tip = tile8(bank, 8, 6)
             canvas.paste(tip, (10, 0), tip)
+        if p >= 2:
+            lance = tile8(bank, 15, 20)
+            canvas.paste(lance, (10, 4), lance)
     return canvas
 
 
@@ -391,6 +399,9 @@ def assemble_infantry_frame(
     for dy in range(2):
         for dx in range(2):
             canvas.paste(tile8(bank, bx + dx, by + dy), (dx * 8, dy * 8))
+    # Dense OAM: shoulder / shield pip under torso
+    shoulder = tile8(bank, bx + 2 if bx + 2 < 16 else bx, by)
+    canvas.paste(shoulder, (2, 2), shoulder)
     # Blade tip walks right/up on swing
     blade_x = [6, 8, 10, 8][p]
     blade_y = [4, 2, 1, 2][p]
@@ -399,6 +410,9 @@ def assemble_infantry_frame(
     if p >= 2:
         tip = tile8(bank, 15, 2)
         canvas.paste(tip, (min(8, blade_x + 2), max(0, blade_y - 1)), tip)
+        # Slash trail spark on strike frames
+        spark = tile8(bank, 14, 3)
+        canvas.paste(spark, (min(8, blade_x + 4), blade_y), spark)
     return canvas
 
 
@@ -453,9 +467,15 @@ def assemble_archer_frame(
     draw = [0, -1, -2, -1][p]
     bow = tile8(bank, 12, 12)
     canvas.paste(bow, (max(0, 2 + draw), 4), bow)
+    # Dense OAM: quiver on hip
+    quiver = tile8(bank, 14, 12)
+    canvas.paste(quiver, (10, 6), quiver)
     if p >= 2:
         arrow = tile8(bank, 13, 12)
         canvas.paste(arrow, (8, 4), arrow)
+        # Drawn string flash
+        string = tile8(bank, 15, 12)
+        canvas.paste(string, (max(0, 4 + draw), 3), string)
     return canvas
 
 
