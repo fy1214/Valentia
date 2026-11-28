@@ -2652,6 +2652,7 @@ mustInclude(
     "duodenary-spar-gash-pip=True",
     "tridecary-feather-welt-pip=True",
     "tetradecary-covert-scrape-pip=True",
+    "quindecary-alula-nick-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
