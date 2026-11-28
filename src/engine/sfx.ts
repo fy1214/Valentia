@@ -235,6 +235,11 @@ type PulseOpts = {
   sweep?: NesSweep;
   /** Index into NES_LENGTH_COUNTER (0–31); hard-cuts the note when length expires. */
   lengthIndex?: number;
+  /**
+   * $4000 bit 5 — length counter halt / envelope loop.
+   * When set, length does not clock down and the envelope reloads instead of dying.
+   */
+  lengthHalt?: boolean;
 };
 
 /**
@@ -310,8 +315,11 @@ function pulse(
   osc.setPeriodicWave(periodicDuty(ac, duty));
   osc.frequency.setValueAtTime(freq, t0);
   // Length counter may truncate the sounding window before `dur` elapses.
+  // $4000 bit 5 lengthHalt freezes the length counter (note holds for `dur`).
   const lenCut =
-    opts.lengthIndex != null ? nesLengthSeconds(opts.lengthIndex) : dur;
+    opts.lengthHalt || opts.lengthIndex == null
+      ? dur
+      : nesLengthSeconds(opts.lengthIndex);
   let gate = Math.max(0.02, Math.min(dur, lenCut));
   const hw = opts.sweep;
   if (hw?.enabled !== false && (hw?.shift || hw?.period)) {
@@ -370,10 +378,20 @@ function pulse(
       const clocks = frameSequencerClocks();
       t += qf;
       if (clocks.envelope) {
-        level = Math.max(0.0001, level - gain / 8);
+        if (opts.lengthHalt) {
+          // Envelope loop: reload to start volume instead of decaying out
+          level = gain;
+        } else {
+          level = Math.max(0.0001, level - gain / 8);
+        }
         g.gain.setValueAtTime(level, t);
       }
-      if (clocks.length && opts.lengthIndex != null && t - t0 >= gate) {
+      if (
+        clocks.length &&
+        !opts.lengthHalt &&
+        opts.lengthIndex != null &&
+        t - t0 >= gate
+      ) {
         break;
       }
     }
@@ -797,8 +815,13 @@ function tickBgm() {
                 : undefined,
             lengthIndex: leadLen,
           }
-        : bgmKind === "ending"
-          ? { envelope: "sustain", lengthIndex: 24 }
+        : bgmKind === "ending" || bgmKind === "title"
+          ? {
+              // $4000 bit 5: halt length + loop envelope for sustained hymn leads
+              envelope: "decay",
+              lengthIndex: 24,
+              lengthHalt: true,
+            }
           : { envelope: "decay", lengthIndex: leadLen };
     pulse(freq, dur, gain, leadDuty, leadOpts);
   }

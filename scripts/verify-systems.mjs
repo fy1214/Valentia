@@ -1810,6 +1810,16 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "lengthHalt",
+    "$4000 bit 5",
+    "Envelope loop: reload",
+    "halt length + loop envelope",
+  ],
+  "nes-2a03-pulse-length-halt",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "NES_FRAME_SEQUENCER_HZ",
     "frameSequencerClocks",
     "resetFrameSequencer",
