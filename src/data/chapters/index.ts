@@ -1231,7 +1231,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     "龙之口",
     [
       ...celicaParty([[2, 7], [3, 7], [4, 7], [1, 6], [5, 6]]),
-      unitFromCharacter("nomah", "player", 6, 7),
       ...foes([
         ["e1", "死灵龙", "necrodragon", 10, 2],
         ["e2", "石像鬼", "gargoyle", 11, 3],
@@ -1252,7 +1251,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     "索菲亚城",
     [
       ...almParty([[2, 8], [3, 8], [4, 8], [1, 7], [5, 7]]),
-      unitFromCharacter("clive", "player", 6, 8),
       ...foes([
         ["e1", "残兵", "soldier", 7, 2],
         ["e2", "残兵", "archer", 8, 3],
@@ -1389,7 +1387,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     "白之扉",
     [
       ...celicaParty([[2, 7], [3, 7], [4, 7], [1, 6], [5, 6]]),
-      unitFromCharacter("nomah", "player", 6, 7),
       ...foes([
         ["e1", "教团", "knight", 10, 2],
         ["e2", "魔女", "witch", 11, 3],
