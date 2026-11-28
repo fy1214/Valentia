@@ -1843,6 +1843,20 @@ mustInclude(
   "armor-32-oam-assemble",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "MONSTER_32",
+    "assemble_monster_frame",
+    '"revenant"',
+    '"bonewalker"',
+    '"mogall"',
+    '"necrodragon"',
+    '"beast"',
+    '"boss"',
+  ],
+  "monster-32-oam-assemble",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".battle__cmd-strip",
