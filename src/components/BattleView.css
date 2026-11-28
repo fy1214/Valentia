@@ -1148,7 +1148,7 @@
 }
 
 .battler--strike {
-  animation: battler-lunge 0.38s ease-out;
+  animation: battler-strike-frames 0.42s steps(3) both, battler-lunge 0.38s ease-out;
 }
 
 .battler--hit {
@@ -1157,6 +1157,11 @@
 
 .battler--face-left.battler--hit {
   animation: battler-recoil-left 0.38s ease-out;
+}
+
+@keyframes battler-strike-frames {
+  from { background-position-y: 0; }
+  to { background-position-y: -144px; /* 3 × 48px */ }
 }
 
 @keyframes battler-lunge {

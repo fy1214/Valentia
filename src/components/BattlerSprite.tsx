@@ -1,6 +1,8 @@
 import { ATLAS_COUNT, atlasIndexForClass } from "../data/sprites";
 
 export const BATTLER_CELL = 48;
+/** Idle + mid + strike rows in battler-atlas-*.png */
+export const BATTLER_FRAMES = 3;
 
 interface Props {
   classId: string;
@@ -12,7 +14,7 @@ interface Props {
   size?: number;
 }
 
-/** Large NES class battler for the combat VS strip (idle + strike frames). */
+/** Large NES class battler for the combat VS strip (idle + mid + strike). */
 export function BattlerSprite({
   classId,
   team,
@@ -26,7 +28,6 @@ export function BattlerSprite({
     team === "player"
       ? "/art/battler-atlas-player.png"
       : "/art/battler-atlas-enemy.png";
-  const frameY = striking ? BATTLER_CELL : 0;
 
   return (
     <span
@@ -41,8 +42,9 @@ export function BattlerSprite({
         width: size,
         height: size,
         backgroundImage: `url(${sheet})`,
-        backgroundPosition: `-${idx * BATTLER_CELL}px -${frameY}px`,
-        backgroundSize: `${ATLAS_COUNT * BATTLER_CELL}px ${2 * BATTLER_CELL}px`,
+        backgroundPositionX: `-${idx * BATTLER_CELL}px`,
+        backgroundPositionY: 0,
+        backgroundSize: `${ATLAS_COUNT * BATTLER_CELL}px ${BATTLER_FRAMES * BATTLER_CELL}px`,
       }}
       aria-hidden
     />

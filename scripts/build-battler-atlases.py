@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build public/art/battler-atlas-{player,enemy}.png — idle + strike per atlas slot.
+"""Build public/art/battler-atlas-{player,enemy}.png — idle + mid + strike frames.
 
 Atlas slot N matches ATLAS_INDEX / bank012 meta N (same as unit atlases).
-Idle: bank012 map-unit meta at that slot.
-Strike: curated bank001 battle frames by class, else a lunge of the idle sprite.
+Rows (top→bottom):
+  0 idle   — bank012 map-unit meta
+  1 mid    — bank001 curated wind-up / mid-swing
+  2 strike — bank001 curated impact frame (else lunge of idle)
 """
 from pathlib import Path
 from PIL import Image
@@ -13,6 +15,7 @@ BANK12 = ROOT / "public/art/chr/bank012.png"
 BANK01 = ROOT / "public/art/chr/bank001.png"
 CELL = 48
 COUNT = 32
+FRAMES = 3
 
 # Representative class for each bank012 atlas slot (matches src/data/sprites.ts).
 SLOT_CLASS: dict[int, str] = {
@@ -47,46 +50,45 @@ SLOT_CLASS: dict[int, str] = {
     28: "mogall",
     29: "boss",
     30: "beast",
-    # 31: terrain scrap — leave empty / reuse boss idle
 }
 
-# bank001 (mx, my) idle / strike metas — curated from CHR dump
-STRIKE_FRAMES: dict[str, tuple[tuple[int, int], tuple[int, int]]] = {
-    "soldier": ((0, 0), (2, 0)),
-    "knight": ((0, 2), (2, 2)),
-    "mercenary": ((4, 0), (6, 0)),
-    "cavalier": ((0, 4), (2, 4)),
-    "paladin": ((0, 4), (4, 4)),
-    "gold_knight": ((4, 4), (6, 4)),
-    "archer": ((0, 6), (2, 6)),
-    "sniper": ((2, 6), (4, 6)),
-    "mage": ((0, 8), (2, 8)),
-    "sage": ((2, 8), (4, 8)),
-    "cleric": ((4, 8), (6, 8)),
-    "saint": ((4, 8), (6, 8)),
-    "fighter": ((4, 0), (6, 0)),
-    "hero": ((4, 2), (6, 2)),
-    "villager": ((0, 0), (1, 0)),
-    "baron": ((0, 2), (4, 2)),
-    "pegasus_knight": ((0, 10), (2, 10)),
-    "falcon_knight": ((2, 10), (4, 10)),
-    "priestess": ((4, 8), (6, 8)),
-    "princess": ((4, 8), (6, 8)),
-    "myrmidon": ((4, 0), (6, 0)),
-    "dread_fighter": ((4, 2), (6, 2)),
-    "bow_knight": ((4, 6), (6, 6)),
-    "witch": ((0, 8), (4, 8)),
-    "cantor": ((2, 8), (6, 8)),
-    "gargoyle": ((0, 10), (4, 10)),
-    "deathgoyle": ((2, 10), (6, 10)),
-    "necrodragon": ((0, 12), (2, 12)),
-    "mogall": ((4, 12), (6, 12)),
-    "beast": ((0, 12), (4, 12)),
-    "boss": ((0, 14), (2, 14)),
-    "lord": ((4, 0), (6, 0)),
-    "brigand": ((4, 0), (6, 0)),
-    "revenant": ((0, 12), (2, 12)),
-    "bonewalker": ((4, 0), (6, 0)),
+# bank001 (mx, my): idle-ref / mid / strike metas
+STRIKE_FRAMES: dict[str, tuple[tuple[int, int], tuple[int, int], tuple[int, int]]] = {
+    "soldier": ((0, 0), (1, 0), (2, 0)),
+    "knight": ((0, 2), (1, 2), (2, 2)),
+    "mercenary": ((4, 0), (5, 0), (6, 0)),
+    "cavalier": ((0, 4), (1, 4), (2, 4)),
+    "paladin": ((0, 4), (2, 4), (4, 4)),
+    "gold_knight": ((4, 4), (5, 4), (6, 4)),
+    "archer": ((0, 6), (1, 6), (2, 6)),
+    "sniper": ((2, 6), (3, 6), (4, 6)),
+    "mage": ((0, 8), (1, 8), (2, 8)),
+    "sage": ((2, 8), (3, 8), (4, 8)),
+    "cleric": ((4, 8), (5, 8), (6, 8)),
+    "saint": ((4, 8), (5, 8), (6, 8)),
+    "fighter": ((4, 0), (5, 0), (6, 0)),
+    "hero": ((4, 2), (5, 2), (6, 2)),
+    "villager": ((0, 0), (0, 0), (1, 0)),
+    "baron": ((0, 2), (2, 2), (4, 2)),
+    "pegasus_knight": ((0, 10), (1, 10), (2, 10)),
+    "falcon_knight": ((2, 10), (3, 10), (4, 10)),
+    "priestess": ((4, 8), (5, 8), (6, 8)),
+    "princess": ((4, 8), (5, 8), (6, 8)),
+    "myrmidon": ((4, 0), (5, 0), (6, 0)),
+    "dread_fighter": ((4, 2), (5, 2), (6, 2)),
+    "bow_knight": ((4, 6), (5, 6), (6, 6)),
+    "witch": ((0, 8), (2, 8), (4, 8)),
+    "cantor": ((2, 8), (4, 8), (6, 8)),
+    "gargoyle": ((0, 10), (2, 10), (4, 10)),
+    "deathgoyle": ((2, 10), (4, 10), (6, 10)),
+    "necrodragon": ((0, 12), (1, 12), (2, 12)),
+    "mogall": ((4, 12), (5, 12), (6, 12)),
+    "beast": ((0, 12), (2, 12), (4, 12)),
+    "boss": ((0, 14), (1, 14), (2, 14)),
+    "lord": ((4, 0), (5, 0), (6, 0)),
+    "brigand": ((4, 0), (5, 0), (6, 0)),
+    "revenant": ((0, 12), (1, 12), (2, 12)),
+    "bonewalker": ((4, 0), (5, 0), (6, 0)),
 }
 
 
@@ -128,9 +130,9 @@ def colorize(sprite: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
     return out
 
 
-def strike_pose(idle: Image.Image) -> Image.Image:
+def strike_pose(idle: Image.Image, dx: int = 2, dy: int = -1) -> Image.Image:
     out = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    out.paste(idle, (2, -1))
+    out.paste(idle, (dx, dy))
     return out
 
 
@@ -144,28 +146,37 @@ def nonempty(im: Image.Image) -> bool:
     return False
 
 
+def bank_frame(bank01: Image.Image | None, xy: tuple[int, int]) -> Image.Image | None:
+    if bank01 is None:
+        return None
+    sx, sy = xy
+    if not (0 <= sx < 8 and 0 <= sy < 16):
+        return None
+    cand = meta16(bank01, sx, sy)
+    return cand if nonempty(cand) else None
+
+
 def build(rgb: tuple[int, int, int]) -> Image.Image:
     bank12 = Image.open(BANK12).convert("RGBA")
     bank01 = Image.open(BANK01).convert("RGBA") if BANK01.exists() else None
-    atlas = Image.new("RGBA", (COUNT * CELL, 2 * CELL), (0, 0, 0, 0))
+    atlas = Image.new("RGBA", (COUNT * CELL, FRAMES * CELL), (0, 0, 0, 0))
     for slot in range(COUNT):
         mx, my = slot % 8, slot // 8
         idle = meta16(bank12, mx, my)
         name = SLOT_CLASS.get(slot, "fighter")
-        strike = None
-        if bank01 and name in STRIKE_FRAMES:
-            (_idle_xy, strike_xy) = STRIKE_FRAMES[name]
-            sx, sy = strike_xy
-            if 0 <= sx < 8 and 0 <= sy < 16:
-                cand = meta16(bank01, sx, sy)
-                if nonempty(cand):
-                    strike = cand
-        if strike is None:
-            strike = strike_pose(idle)
-        idle_c = colorize(idle, rgb).resize((CELL, CELL), Image.NEAREST)
-        strike_c = colorize(strike, rgb).resize((CELL, CELL), Image.NEAREST)
-        atlas.paste(idle_c, (slot * CELL, 0))
-        atlas.paste(strike_c, (slot * CELL, CELL))
+        mid = strike_pose(idle, 1, 0)
+        strike = strike_pose(idle, 3, -1)
+        if name in STRIKE_FRAMES:
+            _ref, mid_xy, strike_xy = STRIKE_FRAMES[name]
+            mid_c = bank_frame(bank01, mid_xy)
+            strike_c = bank_frame(bank01, strike_xy)
+            if mid_c is not None:
+                mid = mid_c
+            if strike_c is not None:
+                strike = strike_c
+        for row, frame in enumerate((idle, mid, strike)):
+            colored = colorize(frame, rgb).resize((CELL, CELL), Image.NEAREST)
+            atlas.paste(colored, (slot * CELL, row * CELL))
     return atlas
 
 
@@ -178,7 +189,7 @@ def main() -> None:
     player.save(out / "battler-atlas-player.png")
     enemy.save(out / "battler-atlas-enemy.png")
     print(
-        "wrote battler atlases aligned to bank012 ATLAS_INDEX",
+        "wrote battler atlases 3-frame (idle/mid/strike)",
         "cell",
         CELL,
         "bank001",
