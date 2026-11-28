@@ -1209,6 +1209,7 @@ mustInclude(
     "full ROM tables WEAK",
     "Quaternary heel spark OAM under walk bob",
     "Quinary leading-toe pip OAM under walk bob",
+    "Senary trailing-ankle pip OAM under walk bob",
   ],
   "unit-atlas-dense-walk-oam",
 );
@@ -1221,6 +1222,7 @@ mustInclude(
     "full ROM wait OAM WEAK",
     "Quaternary wait-shoulder pip OAM",
     "Quinary wait-helm pip OAM",
+    "Senary wait-boot pip OAM",
   ],
   "unit-atlas-wait-shadow",
 );
