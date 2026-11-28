@@ -1712,6 +1712,16 @@ mustInclude(
   "weapon-icons-build",
 );
 mustInclude(
+  "scripts/build-weapon-icons.py",
+  [
+    "ICON_PIPS",
+    "tertiary-pip=True",
+    "Dense tertiary weapon-icon edge pip",
+    "full ROM item OAM still WEAK",
+  ],
+  "weapon-icons-tertiary-pip",
+);
+mustInclude(
   "src/components/WeaponIcon.tsx",
   ["weaponIconIndex", "weapon-icons.png", "COUNT = 8"],
   "weapon-icon-component",

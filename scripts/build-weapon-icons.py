@@ -20,6 +20,17 @@ ICONS = [
     ("ring", "bank011", 5, 3),
     ("item", "bank011", 7, 2),
 ]
+# Tertiary edge pips — hand-placed; full ROM item OAM still WEAK.
+ICON_PIPS = [
+    ("bank011", 4, 3),
+    ("bank011", 5, 4),
+    ("bank011", 7, 3),
+    ("bank011", 6, 4),
+    ("bank011", 4, 4),
+    ("bank011", 6, 4),
+    ("bank011", 4, 3),
+    ("bank011", 7, 3),
+]
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -62,10 +73,21 @@ def main() -> None:
     for col, (_name, bank, mx, my) in enumerate(ICONS):
         if bank not in banks:
             banks[bank] = Image.open(ART / f"{bank}.png").convert("RGBA")
-        atlas.paste(brighten(meta16(banks[bank], mx, my)), (col * CELL, 0))
+        base = meta16(banks[bank], mx, my)
+        pb, px, py = ICON_PIPS[col]
+        if pb not in banks:
+            banks[pb] = Image.open(ART / f"{pb}.png").convert("RGBA")
+        # Dense tertiary weapon-icon edge pip
+        pip = meta16(banks[pb], px, py)
+        composed = base.copy()
+        composed.paste(pip, (0, 0), pip)
+        atlas.paste(brighten(composed), (col * CELL, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
-    print(f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons COUNT={COUNT}")
+    print(
+        f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons "
+        f"COUNT={COUNT} tertiary-pip=True"
+    )
 
 
 if __name__ == "__main__":
