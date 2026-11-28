@@ -2694,6 +2694,9 @@ mustInclude(
     "octodecary-tertiary-gash-pip=True",
     "novemdecary-quaternary-bruise-pip=True",
     "vigesimal-quinary-welt-pip=True",
+    "unvigesimal-senary-nick-pip=True",
+    "Unvigesimal senary pip OAM on flap",
+    "Unvigesimal nick pip OAM on hurt",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
