@@ -2588,6 +2588,18 @@ mustInclude(
   "dungeon-art-bank014",
 );
 mustInclude(
+  "scripts/build-dungeon-art.py",
+  [
+    "FLOOR_PIP",
+    "WALL_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary floor crack pip",
+    "Dense tertiary wall torch pip",
+    "full ROM dungeon OAM still WEAK",
+  ],
+  "dungeon-art-tertiary-pip",
+);
+mustInclude(
   "src/components/DungeonView.tsx",
   ["DUNGEON_GLYPH_INDEX", "dung__glyph--", "dungeon-glyphs.png"],
   "dungeon-glyph-component",

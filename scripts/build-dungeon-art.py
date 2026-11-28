@@ -11,6 +11,9 @@ CELL = 16
 # Gaiden dungeon object tiles on bank014 (meta 16×16)
 FLOOR_CHR = (5, 9)
 WALL_CHR = (3, 13)
+# Tertiary crack/torch pips — hand-placed; full ROM dungeon OAM still WEAK
+FLOOR_PIP = (5, 10)
+WALL_PIP = (3, 14)
 
 # Room-kind glyphs (order must match DungeonView DUNGEON_GLYPH_INDEX)
 # entrance / hall / battle / treasure / spring / boss
@@ -66,8 +69,16 @@ def main() -> None:
     if not BANK14.exists():
         raise SystemExit(f"missing {BANK14}")
     bank = Image.open(BANK14).convert("RGBA")
-    floor = colorize(meta16_chr(bank, *FLOOR_CHR), (72, 68, 152))
-    wall = colorize(meta16_chr(bank, *WALL_CHR), (104, 96, 200))
+    floor_base = meta16_chr(bank, *FLOOR_CHR)
+    # Dense tertiary floor crack pip
+    floor_pip = meta16_chr(bank, *FLOOR_PIP)
+    floor_base.paste(floor_pip, (0, 0), floor_pip)
+    floor = colorize(floor_base, (72, 68, 152))
+    wall_base = meta16_chr(bank, *WALL_CHR)
+    # Dense tertiary wall torch pip
+    wall_pip = meta16_chr(bank, *WALL_PIP)
+    wall_base.paste(wall_pip, (0, 0), wall_pip)
+    wall = colorize(wall_base, (104, 96, 200))
     floor_path = ART / "dungeon-floor.png"
     wall_path = ART / "dungeon-wall.png"
     floor.save(floor_path)
@@ -80,7 +91,8 @@ def main() -> None:
     glyphs.save(glyphs_path)
     print(
         f"wrote {floor_path} {floor.size}; wrote {wall_path} {wall.size}; "
-        f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)}"
+        f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)} "
+        "tertiary-pip=True"
     )
 
 
