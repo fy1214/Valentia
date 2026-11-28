@@ -11,6 +11,8 @@ OUT = ROOT / "public/art/arrow-fx.png"
 ARROW_TILES = [(11, 7), (12, 7), (13, 7)]
 # Tertiary tip/fletch pips — hand-placed; full ROM arrow OAM still WEAK
 ARROW_PIP_TILES = [(10, 7), (14, 7), (15, 7)]
+# Quaternary shaft pips — denser flight OAM (full ROM arrow tables still WEAK)
+ARROW_QUAT_TILES = [(8, 7), (9, 7), (8, 8)]
 OUT_W, OUT_H = 32, 8
 GOLD = ((40, 28, 8), (180, 130, 40), (248, 208, 48))
 
@@ -52,12 +54,17 @@ def main() -> None:
     for i, (tx, ty) in enumerate(ARROW_PIP_TILES):
         pip = tile8(b3, tx, ty)
         strip.paste(pip, (min(i * 8, strip.size[0] - 8), 0), pip)
+    # Quaternary shaft pips (tip / mid / fletch)
+    for i, (tx, ty) in enumerate(ARROW_QUAT_TILES):
+        quat = tile8(b3, tx, ty)
+        strip.paste(quat, (min(i * 8, strip.size[0] - 8), 0), quat)
     arrow = colorize(strip.resize((OUT_W, OUT_H), Image.NEAREST))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     arrow.save(OUT)
     print(
         f"wrote {OUT.name} size={OUT_W}x{OUT_H} tiles={ARROW_TILES} "
-        f"tertiary-pip=True pips={ARROW_PIP_TILES}"
+        f"tertiary-pip=True quaternary-shaft-pip=True pips={ARROW_PIP_TILES} "
+        f"quats={ARROW_QUAT_TILES}"
     )
 
 

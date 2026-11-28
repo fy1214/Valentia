@@ -2279,6 +2279,9 @@ mustInclude(
     "ARROW_PIP_TILES",
     "tertiary-pip=True",
     "Dense tertiary tip/fletch pips",
+    "ARROW_QUAT_TILES",
+    "Quaternary shaft pips",
+    "quaternary-shaft-pip=True",
   ],
   "arrow-fx-tertiary-pip",
 );
