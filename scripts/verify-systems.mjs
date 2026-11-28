@@ -1761,6 +1761,17 @@ mustInclude(
   "nes-lfsr-noise",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "NES_NOISE_NTSC_PERIODS",
+    "nesNoiseHoldSamples",
+    "triangleVibrato",
+    "1_789_773",
+    "nesPeriod",
+  ],
+  "nes-2a03-triangle-noise-table",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",
