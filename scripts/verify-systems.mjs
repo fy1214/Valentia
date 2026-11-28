@@ -1973,6 +1973,16 @@ mustInclude(
   "nes-2a03-status-read",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesNoisePeriodFromReg",
+    "$400E bits 0–3",
+    "NES_NOISE_NTSC_PERIODS",
+  ],
+  "nes-2a03-noise-period-register",
+);
+
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",

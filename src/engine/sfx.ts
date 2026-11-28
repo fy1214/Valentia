@@ -206,6 +206,16 @@ export const NES_NOISE_NTSC_PERIODS = [
   4, 8, 16, 32, 64, 96, 128, 160, 202, 254, 380, 508, 762, 1016, 2034, 4068,
 ] as const;
 
+/**
+ * Map $400E bits 0–3 (noise period select) to the NTSC timer-period table.
+ * Hardware clocks the LFSR every N CPU cycles from this index. Still WEAK
+ * vs authentic NSF — no ROM phrase / noise-instrument tables.
+ */
+export function nesNoisePeriodFromReg(bits03: number): number {
+  const i = Math.max(0, Math.min(15, bits03 | 0));
+  return NES_NOISE_NTSC_PERIODS[i]!;
+}
+
 /** Map a 2A03 noise period index (0–15) → WebAudio sample hold count. */
 export function nesNoiseHoldSamples(
   periodIndex: number,
