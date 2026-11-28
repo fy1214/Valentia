@@ -150,17 +150,51 @@
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.45rem;
-  padding: 0.45rem;
-  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  place-items: center;
   background: #000040;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Gaiden CRT: map fills the frame; side panels become a compact overlay. */
+@media (min-width: 960px) {
+  .battle__main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.battle__side {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  z-index: 8;
+  width: min(46%, 200px);
+  max-height: 48%;
+  overflow: auto;
+  margin: 0;
+  padding: 0.35rem;
+  background: var(--nes-blue);
+  border: 2px solid var(--nes-ink);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.battle__side .panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.2rem 0;
+}
+
+.battle__side .panel--log {
+  max-height: 4.5rem;
   overflow: auto;
 }
 
-@media (min-width: 960px) {
-  .battle__main {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
-  }
+.battle__side .roster {
+  max-height: 5.5rem;
+  overflow: auto;
 }
 
 .battle__grid {
@@ -168,6 +202,7 @@
   gap: 0;
   width: max-content;
   max-width: 100%;
+  max-height: 100%;
   margin: 0 auto;
   padding: 0;
   background: #000;

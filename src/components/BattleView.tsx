@@ -917,6 +917,9 @@ export function BattleView({
     );
   }
 
+  // Fit the NES CRT: cell size from map dims so the grid fills the stage.
+  const cellCss = `min(28px, calc((100cqw - 8px) / ${map.width}), calc((100cqh - 8px) / ${map.height}))`;
+
   return (
     <div className="battle">
       <div className="battle__shell">
@@ -969,10 +972,11 @@ export function BattleView({
         </div>
       </header>
 
-      <div className="battle__main">
+      <div className="battle__main" style={{ containerType: "size" }}>
         <div
           className="battle__grid"
           style={{
+            ["--cell" as string]: cellCss,
             gridTemplateColumns: `repeat(${map.width}, var(--cell))`,
             gridTemplateRows: `repeat(${map.height}, var(--cell))`,
           }}
