@@ -17,12 +17,15 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     {
       speaker: "迈森",
       portraitId: "mycen",
-      lines: ["阿尔姆，森林里有山贼。", "保护村庄，也保护你自己。"],
+      lines: [
+        "阿尔姆，剑术练完了——去玩吧。",
+        "不过别出村。最近附近有山贼出没。",
+      ],
     },
     {
       speaker: "阿尔姆",
       portraitId: "alm",
-      lines: ["我们走。格雷、托宾、克里夫——跟上！"],
+      lines: ["……可是，总得有人去保护村庄。", "格雷、托宾、克里夫——跟我来！"],
     },
   ],
   "alm-thieves-shrine": [
@@ -71,12 +74,15 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     {
       speaker: "阿尔姆",
       portraitId: "alm",
-      lines: ["赛莉卡……我们终于并肩作战了。"],
+      lines: ["赛……赛莉卡？真的是你！", "离开拉姆村以后，我一直想见你。"],
     },
     {
       speaker: "赛莉卡",
       portraitId: "celica",
-      lines: ["一起冲破国境，迎战杜马。"],
+      lines: [
+        "阿尔姆……终于又见面了。",
+        "利格尔与索菲亚都是瓦伦西亚的子民——我们一起前进吧。",
+      ],
     },
   ],
   "alm-zofia-castle": [
@@ -111,7 +117,15 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     {
       speaker: "赛莉卡",
       portraitId: "celica",
-      lines: ["诺维斯港外有海盗。", "梅伊、博伊，我们去看看。"],
+      lines: [
+        "诺玛神父……我必须去米拉神殿。",
+        "三年颗粒无收，我要亲眼问清米拉大人发生了什么。",
+      ],
+    },
+    {
+      speaker: "梅伊",
+      portraitId: "mae",
+      lines: ["赛莉卡！港外有海盗——我们一起上！"],
     },
   ],
   "celica-grieth": [
@@ -179,7 +193,10 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     {
       speaker: "迈森",
       portraitId: "mycen",
-      lines: ["两军汇合。瓦伦西亚的命运，握在你们手中。"],
+      lines: [
+        "两军汇合。命运残酷——但你们必须走自己的路。",
+        "阿尔姆、赛莉卡……超越我，为了瓦伦西亚。",
+      ],
     },
   ],
   "alm-south-zofia-1": [
@@ -471,31 +488,32 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
 };
 
 /** Spoken when a unit is defeated (bosses get priority boss quotes). */
+/** Death lines adapted from NES Gaiden script (Shimizu Hitomi / pegasusknight). */
 export const DEATH_QUOTES: Record<string, string> = {
-  alm: "……还不能在这里倒下……",
-  celica: "米拉……请保佑大家……",
-  lukas: "解放军……拜托了……",
-  gray: "……可恶……",
-  tobin: "阿尔姆……抱歉……",
-  kliff: "……就这样吗……",
-  clair: "克莱夫哥哥……",
-  clive: "索菲亚……自由……",
-  forsyth: "克莱夫大人……",
-  python: "……早知道就不来了……",
-  mathilda: "克莱夫……",
-  silque: "米拉……",
-  saber: "……报酬……算了……",
-  mycen: "阿尔姆……相信你……",
-  mae: "赛莉卡……对不起……",
-  boey: "赛莉卡大人……",
-  genny: "……米拉保佑……",
-  luthier: "戴尔西娅……",
-  delthea: "哥哥……",
-  zeke: "塔齐亚娜……",
-  tatiana: "杰刚……",
-  nomah: "赛莉卡……教团……拜托了……",
+  alm: "可恶……再差一点……",
+  celica: "我果然不行……大家，对不起……",
+  lukas: "阿尔姆……原谅我……",
+  gray: "啊……好人短命原来是真的……",
+  tobin: "阿尔姆……我相信你……",
+  kliff: "阿尔姆……对不起……",
+  clair: "大家……保护好阿尔姆……",
+  clive: "梦想还未实现……就倒下了吗……",
+  forsyth: "真……真遗憾……",
+  python: "啧……是我的错……",
+  mathilda: "克莱夫……本想和你安稳度日……",
+  silque: "对不起……大家……",
+  saber: "切……见鬼……",
+  mycen: "阿尔姆、赛莉卡……超越我，为了瓦伦西亚……",
+  mae: "真是的！搞砸了……",
+  boey: "赛莉卡大人，别为我消沉……",
+  genny: "赛莉卡大人……我帮不上忙了……对不起……",
+  luthier: "这……也是命运吗……",
+  delthea: "不要～～我还不想死……",
+  zeke: "原谅我，塔齐亚娜……",
+  tatiana: "啊……杰刚大人……",
+  nomah: "赛莉卡……还有未竟之事……不可放弃……",
   kamui: "……刀……折了……",
-  valbar: "雷欧……卡缪……拜托……",
+  valbar: "这一生……没有遗憾……",
   leo: "巴尔博……先走一步……",
   atlas: "……兄弟……抱歉……",
   jesse: "……佣金……免了……",

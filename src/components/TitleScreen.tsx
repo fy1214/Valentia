@@ -40,7 +40,8 @@ export function TitleScreen({
         <p className="title__brand">FIRE EMBLEM</p>
         <h1 className="title__headline">外　伝</h1>
         <p className="title__lede">
-          瓦伦西亚大陆。先走阿尔姆军（拉姆村），再用指令切换赛莉卡军——与原作外传一样分进合击。
+          昔日，瓦伦西亚岛上住着兄妹二神——杜马与米拉。
+          北为利格尔，南为索菲亚。两名命运之子将改写大陆的历史。
         </p>
         <div className="title__actions">
           <button type="button" className="title__cta" onClick={onStartAlm}>

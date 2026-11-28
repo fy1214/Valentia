@@ -548,6 +548,25 @@ mustInclude(
   "parity-readme",
 );
 mustInclude(
+  "index.html",
+  ["Press+Start+2P", "crt-overlay"],
+  "crt-font",
+);
+mustInclude(
+  "src/index.css",
+  [".crt-overlay", "repeating-linear-gradient", "scanlines"],
+  "crt-css",
+);
+mustInclude(
+  "src/data/dialogue.ts",
+  [
+    "别出村。最近附近有山贼出没",
+    "好人短命原来是真的",
+    "Shimizu Hitomi",
+  ],
+  "gaiden-script-fidelity",
+);
+mustInclude(
   "src/data/villages.ts",
   [
     '"celica-coast"',
