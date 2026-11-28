@@ -10,7 +10,7 @@ SRC = ROOT / "public" / "art" / "nes-worldtiles.png"
 OUT = ROOT / "public" / "art" / "world-landmarks.png"
 CELL = 16
 
-# hub, battle, dungeon, ending, village, shrine, tower, fort
+# hub, battle, dungeon, ending, village, shrine, tower, fort — each 2 tiles wide
 PICKS = [
     (0, 8),
     (5, 9),
@@ -25,10 +25,14 @@ PICKS = [
 
 def main() -> None:
     im = Image.open(SRC).convert("RGBA")
-    atlas = Image.new("RGBA", (len(PICKS) * CELL, CELL), (0, 0, 0, 0))
+    atlas_w = len(PICKS) * CELL * 2
+    atlas = Image.new("RGBA", (atlas_w, CELL), (0, 0, 0, 0))
     for i, (gx, gy) in enumerate(PICKS):
-        tile = im.crop((gx * CELL, gy * CELL, (gx + 1) * CELL, (gy + 1) * CELL))
-        atlas.paste(tile, (i * CELL, 0))
+        dest_x = i * CELL * 2
+        for t in range(2):
+            sx = (gx + t) * CELL
+            tile = im.crop((sx, gy * CELL, sx + CELL, (gy + 1) * CELL))
+            atlas.paste(tile, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]})")
 

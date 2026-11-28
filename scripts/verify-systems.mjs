@@ -604,11 +604,43 @@ mustInclude(
   "src/components/WorldMapView.css",
   [
     "world-landmarks.png",
-    "background-position: -32px 0",
+    "256px 16px",
+    "wmap__node--village",
+    "wmap__node--fort",
     '"Press Start 2P"',
     "wmap__promote-blocked",
   ],
   "wmap-landmarks-hud",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["landmarkGlyphClass", 'return "shrine"'],
+  "landmark-glyph-freeroam",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  ["PeriodicWave", "0.125", "0.25", "setPeriodicWave"],
+  "nes-2a03-duty-pulse",
+);
+mustInclude(
+  "scripts/build-world-landmarks.py",
+  ["CELL * 2", "len(PICKS) * CELL * 2"],
+  "landmarks-two-tile-atlas",
+);
+mustInclude("package.json", ["art:landmarks"], "art-landmarks-script");
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    "combat-scene--crt-flash",
+    "combat-scene__crt-flash",
+    "ko-flash",
+  ],
+  "combat-crt-ko-flash",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["combat-scene--crt-flash", "combat-scene__crt-flash", "combat-scene--ko-flash"],
+  "combat-crt-ko-wired",
 );
 mustInclude(
   "src/data/villages.ts",
@@ -1596,7 +1628,7 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["combat-ko", "defHp <= 0"],
+  ["combat-ko", "defHp <= 0", "combat-scene--ko-flash"],
   "combat-ko-flash",
 );
 mustInclude(
@@ -1673,6 +1705,16 @@ mustInclude(
     process.exit(1);
   }
   console.log("OK combat-ui-atlas", { w, h });
+}
+{
+  const buf = readFileSync(join(root, "public/art/world-landmarks.png"));
+  const w = buf.readUInt32BE(16);
+  const h = buf.readUInt32BE(20);
+  if (w !== 256 || h !== 16) {
+    console.error(`FAIL world-landmarks atlas: expected 256×16, got ${w}×${h}`);
+    process.exit(1);
+  }
+  console.log("OK world-landmarks-atlas", { w, h });
 }
 
 console.log("OK systems", {

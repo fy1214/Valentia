@@ -58,6 +58,25 @@ function dist(ax: number, ay: number, bx: number, by: number) {
   return Math.hypot(dx, dy);
 }
 
+/** Cleared battle landmarks map to village / shrine / tower / fort glyph slots. */
+function landmarkGlyphClass(
+  nodeId: string,
+  kind: string,
+  cleared: boolean,
+): string {
+  if (kind === "hub") return "hub";
+  if (kind === "ending") return "ending";
+  if (isDungeonNode(nodeId)) return "dungeon";
+  if (cleared && kind === "battle") {
+    if (/shrine|temple|mila/i.test(nodeId)) return "shrine";
+    if (/tower/i.test(nodeId)) return "tower";
+    if (/fort|citadel|grieth/i.test(nodeId)) return "fort";
+    return "village";
+  }
+  if (kind === "battle") return "battle";
+  return kind;
+}
+
 interface Props {
   progress: CampaignProgress;
   onProgress: (p: CampaignProgress) => void;
@@ -346,13 +365,18 @@ export function WorldMapView({
               node.route !== "shared" &&
               node.route !== progress.focusRoute &&
               !isHere;
+            const glyphClass = landmarkGlyphClass(
+              node.id,
+              node.kind,
+              isCleared,
+            );
             return (
               <button
                 key={node.id}
                 type="button"
                 className={[
                   "wmap__node",
-                  `wmap__node--${node.kind}`,
+                  `wmap__node--${glyphClass}`,
                   `wmap__node--${node.route}`,
                   isDungeonNode(node.id) ? "wmap__node--dungeon" : "",
                   isCleared ? "wmap__node--cleared" : "",

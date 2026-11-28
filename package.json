@@ -16,6 +16,7 @@
     "art:atlases": "python3 scripts/build-unit-atlases.py",
     "art:portraits": "python3 scripts/build-portraits.py",
     "art:world": "python3 scripts/build-world-map.py",
+    "art:landmarks": "python3 scripts/build-world-landmarks.py",
     "art:terrain": "python3 scripts/build-battle-terrain.py",
     "art:combat-ui": "python3 scripts/build-combat-ui.py",
     "art:spell-fx": "python3 scripts/build-spell-fx.py",

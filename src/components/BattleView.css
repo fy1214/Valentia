@@ -1246,6 +1246,43 @@
   pointer-events: none;
 }
 
+.combat-scene--crt-flash .combat-scene__crt-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation: combat-crt-screen-flash 0.45s steps(4) both;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 208, 48, 0.35) 0%,
+    rgba(248, 248, 248, 0.12) 50%,
+    rgba(248, 208, 48, 0.28) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.combat-scene--ko-flash .combat-scene__crt-flash {
+  animation: combat-crt-screen-flash 0.55s steps(3) both;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 48, 48, 0.4) 0%,
+    rgba(0, 0, 0, 0.15) 55%,
+    rgba(248, 48, 48, 0.25) 100%
+  );
+}
+
+@keyframes combat-crt-screen-flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
 .combat-ko {
   position: absolute !important;
   left: 58%;
@@ -1256,11 +1293,11 @@
   color: #f83030;
   letter-spacing: 0.12em;
   text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000;
-  animation: combat-ko-flash 0.55s steps(3) both;
+  animation: ko-flash 0.55s steps(3) both;
   pointer-events: none;
 }
 
-@keyframes combat-ko-flash {
+@keyframes ko-flash {
   0% {
     opacity: 0;
     transform: scale(0.6);

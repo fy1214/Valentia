@@ -1628,10 +1628,28 @@ export function BattleView({
 
       {combatFx && !talk && (
         <div
-          className={`combat-scene combat-scene--shake combat-scene--${combatFx.style} combat-scene--spell-${spellPalette(combatFx.spellId)} combat-scene--terrain-${combatFx.terrain}`}
+          className={[
+            "combat-scene",
+            "combat-scene--shake",
+            `combat-scene--${combatFx.style}`,
+            `combat-scene--spell-${spellPalette(combatFx.spellId)}`,
+            `combat-scene--terrain-${combatFx.terrain}`,
+            combatFx.popup?.crit && !combatFx.popup.miss
+              ? "combat-scene--crt-flash"
+              : "",
+            combatFx.popup && !combatFx.popup.miss && combatFx.defHp <= 0
+              ? "combat-scene--ko-flash"
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
           aria-hidden
         >
           <div className={`combat-scene__arena combat-scene__arena--${combatFx.terrain}`}>
+            {(combatFx.popup?.crit && !combatFx.popup.miss) ||
+            (combatFx.popup && !combatFx.popup.miss && combatFx.defHp <= 0) ? (
+              <span className="combat-scene__crt-flash" aria-hidden />
+            ) : null}
             <span className="combat-scene__sky" aria-hidden />
             <span
               className={`combat-scene__floor combat-scene__floor--${combatFx.terrain}`}

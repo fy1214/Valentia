@@ -24,6 +24,24 @@ let bgmTimer: number | null = null;
 let bgmKind: BgmKind = "none";
 let bgmStep = 0;
 
+/** NES 2A03 pulse duty cycles: 12.5% / 25% / 50%. */
+type DutyCycle = 0.125 | 0.25 | 0.5;
+const dutyWaves = new Map<DutyCycle, PeriodicWave>();
+
+function periodicDuty(ac: AudioContext, duty: DutyCycle): PeriodicWave {
+  let wave = dutyWaves.get(duty);
+  if (wave) return wave;
+  const n = 48;
+  const real = new Float32Array(n);
+  const imag = new Float32Array(n);
+  for (let i = 1; i < n; i++) {
+    imag[i] = (2 / (i * Math.PI)) * Math.sin(i * Math.PI * duty);
+  }
+  wave = ac.createPeriodicWave(real, imag, { disableNormalization: false });
+  dutyWaves.set(duty, wave);
+  return wave;
+}
+
 function audio(): AudioContext | null {
   if (typeof window === "undefined") return null;
   try {
@@ -68,13 +86,18 @@ function tone(
   osc.stop(t0 + dur + 0.02);
 }
 
-function pulse(freq: number, dur: number, gain = 0.04) {
+function pulse(
+  freq: number,
+  dur: number,
+  gain = 0.04,
+  duty: DutyCycle = 0.25,
+) {
   const ac = audio();
   if (!ac) return;
   const t0 = ac.currentTime;
   const osc = ac.createOscillator();
   const g = ac.createGain();
-  osc.type = "square";
+  osc.setPeriodicWave(periodicDuty(ac, duty));
   osc.frequency.setValueAtTime(freq, t0);
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain, t0 + 0.008);
@@ -109,15 +132,15 @@ function noiseBurst(dur: number, gain = 0.03, cutoff = 1200) {
 }
 
 const PLAY: Record<SfxKind, () => void> = {
-  select: () => pulse(520, 0.05, 0.038),
+  select: () => pulse(520, 0.05, 0.038, 0.125),
   move: () => tone(280, 0.04, "triangle", 0.035),
   hit: () => {
     tone(160, 0.08, "sawtooth", 0.05, 80);
     noiseBurst(0.06, 0.035, 900);
   },
   crit: () => {
-    pulse(440, 0.06, 0.048);
-    pulse(660, 0.1, 0.04);
+    pulse(440, 0.06, 0.048, 0.5);
+    pulse(660, 0.1, 0.04, 0.25);
     noiseBurst(0.09, 0.04, 1600);
   },
   miss: () => {
@@ -125,8 +148,8 @@ const PLAY: Record<SfxKind, () => void> = {
     noiseBurst(0.04, 0.02, 600);
   },
   combat: () => {
-    pulse(330, 0.06, 0.04);
-    setTimeout(() => pulse(440, 0.07, 0.038), 45);
+    pulse(330, 0.06, 0.04, 0.125);
+    setTimeout(() => pulse(440, 0.07, 0.038, 0.25), 45);
     setTimeout(() => noiseBurst(0.05, 0.02, 1400), 70);
   },
   levelup: () => {
@@ -302,11 +325,11 @@ function tickBgm() {
             ? 0.14
             : 0.145;
   if (freq > 0) {
-    pulse(freq, dur, gain);
+    pulse(freq, dur, gain, 0.125);
   }
-  // Second pulse channel — Gaiden-ish harmony on even steps
+  // Second pulse channel — Gaiden-ish harmony on even steps (25% duty)
   if (bgmStep % 2 === 0 && harmFreq > 0) {
-    pulse(harmFreq, dur * 0.85, gain * 0.45);
+    pulse(harmFreq, dur * 0.85, gain * 0.45, 0.25);
   }
   if (bgmStep % 2 === 0 && bassFreq > 0) {
     tone(bassFreq, dur + 0.04, "triangle", gain * 0.65);

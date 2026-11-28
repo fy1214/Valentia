@@ -70,14 +70,14 @@
 
 .wmap__node-glyph {
   display: block;
-  width: 16px;
+  width: 32px;
   height: 16px;
   margin: 0;
   image-rendering: pixelated;
-  /* FE2 overworld landmark strip: hub, battle, dungeon, ending, … */
+  /* FE2 overworld landmark strip: hub, battle, dungeon, ending, village, … */
   background-image: url("/art/world-landmarks.png");
   background-repeat: no-repeat;
-  background-size: 128px 16px;
+  background-size: 256px 16px;
   box-shadow: none;
 }
 
@@ -85,13 +85,25 @@
   background-position: 0 0;
 }
 .wmap__node--battle .wmap__node-glyph {
-  background-position: -16px 0;
-}
-.wmap__node--dungeon .wmap__node-glyph {
   background-position: -32px 0;
 }
+.wmap__node--dungeon .wmap__node-glyph {
+  background-position: -64px 0;
+}
 .wmap__node--ending .wmap__node-glyph {
-  background-position: -48px 0;
+  background-position: -96px 0;
+}
+.wmap__node--village .wmap__node-glyph {
+  background-position: -128px 0;
+}
+.wmap__node--shrine .wmap__node-glyph {
+  background-position: -160px 0;
+}
+.wmap__node--tower .wmap__node-glyph {
+  background-position: -192px 0;
+}
+.wmap__node--fort .wmap__node-glyph {
+  background-position: -224px 0;
 }
 .wmap__node--locked .wmap__node-glyph {
   width: 6px;
