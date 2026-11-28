@@ -2440,6 +2440,12 @@ mustInclude(
     "MOUNTAIN_QUAT",
     "Quaternary plains tip pip at SE",
     "quaternary-tip-pip=True",
+    "PLAINS_QUIN",
+    "FOREST_QUIN",
+    "WATER_QUIN",
+    "MOUNTAIN_QUIN",
+    "Quinary plains NW tip pip",
+    "quinary-nw-tip-pip=True",
   ],
   "battle-terrain-quaternary-tip",
 );
@@ -2734,6 +2740,10 @@ mustInclude(
     "WALL_QUAT",
     "Quaternary floor tip pip at SE",
     "quaternary-tip-pip=True",
+    "FLOOR_QUIN",
+    "WALL_QUIN",
+    "Quinary floor NW tip pip",
+    "quinary-nw-tip-pip=True",
   ],
   "dungeon-art-tertiary-pip",
 );
