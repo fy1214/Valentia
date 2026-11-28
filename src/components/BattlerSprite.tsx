@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 import { ATLAS_COUNT, atlasIndexForClass } from "../data/sprites";
 
 export const BATTLER_CELL = 48;
-/** Idle + mid + strike rows in battler-atlas-*.png */
-export const BATTLER_FRAMES = 3;
+/** Idle + windup + mid + strike + recover rows in battler-atlas-*.png */
+export const BATTLER_FRAMES = 5;
 
 interface Props {
   classId: string;

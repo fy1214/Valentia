@@ -472,7 +472,7 @@ export function BattleView({
           const atk = next.find((u) => u.id === act.unitId)!;
           const def = next.find((u) => u.id === act.attackId);
           if (!def || !def.alive) continue;
-          playSfx("hit");
+          playSfx("combat");
           const enemyBossQuote = bossBattleQuoteFor(atk);
           if (enemyBossQuote) pushLog(`「${atk.name}」${enemyBossQuote}`);
           setCombatFx({
@@ -492,7 +492,9 @@ export function BattleView({
             defMaxHp: def.maxHp,
             terrain: tileAt(map, def.x, def.y) ?? "plains",
           });
-          await wait(combatStyleFor(atk) === "melee" ? 520 : 620);
+          await wait(180);
+          playSfx("hit");
+          await wait(combatStyleFor(atk) === "melee" ? 480 : 560);
           if (cancelled) {
             setCombatFx(null);
             return;
@@ -831,7 +833,7 @@ export function BattleView({
           if (previewAtk && previewDef) {
             const bq = bossBattleQuoteFor(previewDef);
             if (bq) pushLog(`「${previewDef.name}」${bq}`);
-            playSfx("hit");
+            playSfx("combat");
             setCombatFx({
               atkId,
               defId,
@@ -850,7 +852,9 @@ export function BattleView({
               terrain: tileAt(map, previewDef.x, previewDef.y) ?? "plains",
             });
           }
-          await wait(previewAtk && combatStyleFor(previewAtk) !== "melee" ? 620 : 520);
+          await wait(180);
+          playSfx("hit");
+          await wait(previewAtk && combatStyleFor(previewAtk) !== "melee" ? 560 : 480);
           const next = unitsRef.current.map((u) => ({ ...u }));
           const atk = next.find((u) => u.id === atkId);
           const def = next.find((u) => u.id === defId);
@@ -877,7 +881,7 @@ export function BattleView({
           appendDeathQuotes(before, [atk, def], pushLog);
           // Brief counterstrike FX when the defender struck back
           if (def.alive && atk.hp < atkHpBefore) {
-            playSfx("hit");
+            playSfx("combat");
             setCombatFx({
               atkId: def.id,
               defId: atk.id,
@@ -895,7 +899,9 @@ export function BattleView({
               defMaxHp: atk.maxHp,
               terrain: tileAt(map, atk.x, atk.y) ?? "plains",
             });
-            await wait(380);
+            await wait(160);
+            playSfx("hit");
+            await wait(420);
           }
           if (atk.team === "player") {
             if (wasAlive && !def.alive) {
@@ -1510,7 +1516,7 @@ export function BattleView({
 
       {combatFx && !talk && (
         <div
-          className={`combat-scene combat-scene--${combatFx.style} combat-scene--spell-${spellPalette(combatFx.spellId)} combat-scene--terrain-${combatFx.terrain}`}
+          className={`combat-scene combat-scene--shake combat-scene--${combatFx.style} combat-scene--spell-${spellPalette(combatFx.spellId)} combat-scene--terrain-${combatFx.terrain}`}
           aria-hidden
         >
           <div className={`combat-scene__arena combat-scene__arena--${combatFx.terrain}`}>

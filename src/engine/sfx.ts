@@ -10,6 +10,7 @@ type SfxKind =
   | "hit"
   | "crit"
   | "miss"
+  | "combat"
   | "levelup"
   | "ok"
   | "cancel"
@@ -108,6 +109,12 @@ const PLAY: Record<SfxKind, () => void> = {
   miss: () => {
     tone(220, 0.05, "triangle", 0.03, 110);
     noiseBurst(0.04, 0.02, 600);
+  },
+  /** VS scene open — short NES combat sting. */
+  combat: () => {
+    pulse(330, 0.06, 0.04);
+    setTimeout(() => pulse(440, 0.07, 0.038), 45);
+    setTimeout(() => noiseBurst(0.05, 0.02, 1400), 70);
   },
   levelup: () => {
     pulse(392, 0.08, 0.042);

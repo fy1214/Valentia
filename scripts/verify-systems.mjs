@@ -1096,25 +1096,25 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
-  ["FRAMES = 3", "idle/mid/strike", "mid"],
-  "battler-three-frame-build",
+  ["FRAMES = 5", "idle/windup/mid/strike/recover", "bank002"],
+  "battler-five-frame-build",
 );
 mustInclude(
   "src/components/BattlerSprite.tsx",
-  ["BATTLER_FRAMES = 3", "battler-atlas"],
-  "battler-three-frame-component",
+  ["BATTLER_FRAMES = 5", "battler-atlas"],
+  "battler-five-frame-component",
 );
 mustInclude(
   "src/components/BattleView.css",
-  ["battler-strike-frames", "steps(3)", "-144px"],
+  ["battler-strike-frames", "steps(5)", "combat-shake"],
   "battler-strike-css",
 );
 {
   const buf = readFileSync(join(root, "public/art/battler-atlas-player.png"));
   const w = buf.readUInt32BE(16);
   const h = buf.readUInt32BE(20);
-  if (w < 1536 || h < 144) {
-    console.error(`FAIL battler-atlas-frames: expected 1536×144, got ${w}×${h}`);
+  if (w < 1536 || h < 240) {
+    console.error(`FAIL battler-atlas-frames: expected ≥1536×240, got ${w}×${h}`);
     process.exit(1);
   }
   console.log("OK battler-atlas-frames", { w, h });
