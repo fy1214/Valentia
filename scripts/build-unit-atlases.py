@@ -92,6 +92,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
         # Nonary leading-hip pip OAM under walk bob (full ROM tables still WEAK)
         hip = tile8(bank, mx * 2, my * 2)
         out.paste(hip, (10, max(0, 6 + bob)), hip)
+        # Denary trailing-heel pip OAM under walk bob (full ROM tables still WEAK)
+        heel2 = tile8(bank, mx * 2 + 1, my * 2 + 1)
+        out.paste(heel2, (2, max(0, 12 + bob)), heel2)
     return out
 
 
@@ -141,6 +144,10 @@ def build_frame(
                 gorget = tile8(bank, mx * 2, my * 2)
                 gorget_dim = colorize(gorget, (48, 48, 56))
                 shadowed.paste(gorget_dim, (4, 2), gorget_dim)
+                # Denary wait-cuisse pip OAM (full ROM wait OAM still WEAK)
+                cuisse = tile8(bank, mx * 2 + 1, my * 2 + 1)
+                cuisse_dim = colorize(cuisse, (40, 40, 48))
+                shadowed.paste(cuisse_dim, (8, 10), cuisse_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
@@ -172,7 +179,8 @@ def main() -> None:
         "+",
         BANK_B.name if BANK_B.exists() else "bank012",
         "wait-shadow=True "
-        "nonary-hip-gorget-pip=True",
+        "nonary-hip-gorget-pip=True "
+        "denary-heel-cuisse-pip=True",
     )
 
 
