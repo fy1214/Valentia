@@ -2499,6 +2499,8 @@ mustInclude(
     "full ROM landmark OAM still WEAK",
     "Quaternary side mid-band pip",
     "quaternary-side-pip=True",
+    "Quinary NW corner pip",
+    "quinary-nw-corner-pip=True",
   ],
   "world-landmarks-tertiary-pip",
 );
@@ -2757,6 +2759,8 @@ mustInclude(
     "flag_pip",
     "Quaternary SE flag/base pip",
     "quaternary-flag-pip=True",
+    "Quinary NW corner pip",
+    "quinary-nw-corner-pip=True",
   ],
   "world-map-tertiary-pip",
 );
