@@ -2528,6 +2528,9 @@ mustInclude(
     "Dense tertiary hair/edge pip",
     "Dense tertiary shoulder pip",
     "full ROM talk-face OAM still WEAK",
+    "Quaternary cheek pip",
+    "Quaternary brow pip",
+    "quaternary-cheek-pip=True",
   ],
   "portraits-tertiary-pip",
 );
