@@ -688,22 +688,62 @@ let frameSeqIrqInhibit = true;
 /** Latched frame-IRQ flag (set in mode 0 at end of step 3 when inhibit clear). */
 let frameSeqIrq = false;
 
+/**
+ * Pure frame-sequencer clock (2A03). Given the current step index, mode, and
+ * IRQ-inhibit latch, returns which units fire and the next step. Does not
+ * mutate module state — callers wire it into `frameSequencerClocks`. Still
+ * WEAK vs authentic NSF — no CPU IRQ line to the 6502.
+ */
+export function nesFrameSequencerClockStep(
+  step: number,
+  opts: {
+    mode?: FrameSeqMode;
+    irqInhibit?: boolean;
+  } = {},
+): {
+  envelope: boolean;
+  length: boolean;
+  frameIrq: boolean;
+  nextStep: number;
+} {
+  const mode: FrameSeqMode = opts.mode ?? 0;
+  const irqInhibit = opts.irqInhibit !== false;
+  const steps = mode === 0 ? 4 : 5;
+  const s = ((step | 0) % steps + steps) % steps;
+  const nextStep = (s + 1) % steps;
+  if (mode === 0) {
+    return {
+      envelope: true,
+      length: s === 1 || s === 3,
+      frameIrq: s === 3 && !irqInhibit,
+      nextStep,
+    };
+  }
+  return {
+    envelope: s !== 4,
+    length: s === 1 || s === 4,
+    frameIrq: false,
+    nextStep,
+  };
+}
+
 export function frameSequencerClocks(mode: FrameSeqMode = frameSeqMode): {
   envelope: boolean;
   length: boolean;
   /** True when this clock would assert the frame IRQ (mode 0, inhibit clear). */
   frameIrq: boolean;
 } {
-  const steps = mode === 0 ? 4 : 5;
-  const step = frameSeqStep % steps;
-  frameSeqStep = (frameSeqStep + 1) % steps;
-  if (mode === 0) {
-    // $4017 bit 6 clear → frame IRQ at the end of step 3
-    const frameIrq = step === 3 && !frameSeqIrqInhibit;
-    if (frameIrq) frameSeqIrq = true;
-    return { envelope: true, length: step === 1 || step === 3, frameIrq };
-  }
-  return { envelope: step !== 4, length: step === 1 || step === 4, frameIrq: false };
+  const clocks = nesFrameSequencerClockStep(frameSeqStep, {
+    mode,
+    irqInhibit: frameSeqIrqInhibit,
+  });
+  frameSeqStep = clocks.nextStep;
+  if (clocks.frameIrq) frameSeqIrq = true;
+  return {
+    envelope: clocks.envelope,
+    length: clocks.length,
+    frameIrq: clocks.frameIrq,
+  };
 }
 
 /**

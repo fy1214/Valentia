@@ -1917,6 +1917,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesFrameSequencerClockStep",
+    "nextStep",
+    "frameIrq",
+  ],
+  "nes-2a03-frame-sequencer-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",
