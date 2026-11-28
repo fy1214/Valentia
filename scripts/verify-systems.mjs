@@ -1851,6 +1851,16 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesPulseDutyFromReg",
+    "$4000 bits 6–7",
+    "0→12.5%",
+    "3→75%",
+  ],
+  "nes-2a03-pulse-duty-register",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "NES_LENGTH_COUNTER",
     "nesLengthSeconds",
     "lengthIndex",

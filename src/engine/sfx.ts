@@ -30,6 +30,16 @@ let bgmStep = 0;
 type DutyCycle = 0.125 | 0.25 | 0.5 | 0.75;
 const dutyWaves = new Map<DutyCycle, PeriodicWave>();
 
+/**
+ * Map $4000 bits 6–7 (or a raw 0–3 duty select) to a DutyCycle fraction.
+ * Hardware: 0→12.5%, 1→25%, 2→50%, 3→75%. Still WEAK vs authentic NSF
+ * phrase tables — this is register parity only.
+ */
+export function nesPulseDutyFromReg(bits67: number): DutyCycle {
+  const sel = Math.max(0, Math.min(3, bits67 | 0));
+  return ([0.125, 0.25, 0.5, 0.75] as const)[sel]!;
+}
+
 function periodicDuty(ac: AudioContext, duty: DutyCycle): PeriodicWave {
   let wave = dutyWaves.get(duty);
   if (wave) return wave;
