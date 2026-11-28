@@ -2636,6 +2636,7 @@ mustInclude(
     "denary-pinion-scrape-pip=True",
     "undenary-vane-bruise-pip=True",
     "duodenary-spar-gash-pip=True",
+    "tridecary-feather-welt-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
