@@ -2706,6 +2706,9 @@ mustInclude(
     "unvigesimal-senary-nick-pip=True",
     "Unvigesimal senary pip OAM on flap",
     "Unvigesimal nick pip OAM on hurt",
+    "duovigesimal-septenary-scrape-pip=True",
+    "Duovigesimal septenary pip OAM on flap",
+    "Duovigesimal scrape pip OAM on hurt",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
