@@ -310,6 +310,23 @@ export function nesNoisePeriodFromReg(bits03: number): number {
 }
 
 /**
+ * One noise timer clock (2A03 CPU cycle). Decrements the noise period timer;
+ * when it underflows, reloads from `periodCycles` (NTSC table) and returns
+ * `clockLfsr: true` so the LFSR advances. Still WEAK vs authentic NSF.
+ */
+export function nesNoiseTimerClockStep(
+  timer: number,
+  periodCycles: number,
+): { timer: number; clockLfsr: boolean } {
+  const p = Math.max(1, periodCycles | 0);
+  let t = Math.max(0, timer | 0);
+  if (t > 0) {
+    return { timer: t - 1, clockLfsr: false };
+  }
+  return { timer: p - 1, clockLfsr: true };
+}
+
+/**
  * Map $400E bit 7 (noise mode) to LFSR tap select.
  * Hardware: clear → long mode (bit0 ⊕ bit1); set → short mode (bit0 ⊕ bit6).
  * Still WEAK vs authentic NSF — no ROM noise-instrument phrase tables.

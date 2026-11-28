@@ -1965,6 +1965,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesNoiseTimerClockStep",
+    "clockLfsr",
+    "periodCycles",
+  ],
+  "nes-2a03-noise-timer-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",
