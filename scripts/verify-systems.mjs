@@ -1932,6 +1932,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesDmcSampleMute",
+    "bitsRemaining",
+    "loop",
+  ],
+  "nes-2a03-dmc-sample-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepChannelMute",
     "nesSweepStep",
     "null",

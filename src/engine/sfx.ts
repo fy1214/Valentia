@@ -1418,6 +1418,17 @@ export function nesDmcTimerClockStep(
   return { timer: p - 1, clockOutput: true };
 }
 
+/**
+ * DMC sample mute gate: silenced when the sample buffer is empty and loop is
+ * clear (one-shot finished). Still WEAK vs authentic NSF — no IRQ line.
+ */
+export function nesDmcSampleMute(
+  bitsRemaining: number,
+  loop = false,
+): boolean {
+  return !loop && (bitsRemaining | 0) <= 0;
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
