@@ -1357,6 +1357,24 @@ export function nesDmcDeltaClockStep(
   return level;
 }
 
+/**
+ * One DMC rate timer clock (2A03 CPU cycle). Decrements the sample-bit period
+ * timer derived from $4010 rate; when it underflows, reloads and returns
+ * `clockOutput: true` so the next delta bit is consumed. Still WEAK vs NSF —
+ * no DMA fetch or IRQ line.
+ */
+export function nesDmcTimerClockStep(
+  timer: number,
+  periodCycles: number,
+): { timer: number; clockOutput: boolean } {
+  const p = Math.max(1, periodCycles | 0);
+  let t = Math.max(0, timer | 0);
+  if (t > 0) {
+    return { timer: t - 1, clockOutput: false };
+  }
+  return { timer: p - 1, clockOutput: true };
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
