@@ -1241,6 +1241,7 @@ mustInclude(
     "sexdecary-boot-vambrace-pip=True",
     "septendecary-sole-gauntlet-pip=True",
     "octodecary-toe-sabaton-pip=True",
+    "novemdecary-instep-pauldron-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
