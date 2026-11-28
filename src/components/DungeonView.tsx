@@ -3,12 +3,15 @@ import type { DungeonDef, DungeonRoom } from "../data/dungeons";
 import type { CampaignProgress } from "../data/types";
 import {
   addGold,
+  armyForFocus,
   dungeonClearedRooms,
   goldFor,
   markDungeonRoom,
   setDungeonRoomAt,
 } from "../engine/progress";
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
+import { NesDigits } from "./CombatHud";
+import { UnitSprite } from "./UnitSprite";
 import "./DungeonView.css";
 
 interface Props {
@@ -106,7 +109,10 @@ export function DungeonView({
           <p className="dung__lede">{dungeon.blurb}</p>
         </div>
         <div className="dung__meta">
-          <span>金币 {gold}</span>
+          <span className="dung__gold">
+            G
+            <NesDigits value={gold} scale={2} pad={4} />
+          </span>
           <button type="button" className="dung__ghost" onClick={onLeave}>
             退出神殿
           </button>
@@ -114,7 +120,25 @@ export function DungeonView({
       </header>
 
       <div className="dung__stage" role="application" aria-label={dungeon.title}>
-        <div className="dung__floor" />
+        <div className="dung__floor" aria-hidden />
+        <svg className="dung__edges" aria-hidden>
+          {Object.values(dungeon.rooms).flatMap((r) =>
+            r.exits.map((ex) => {
+              const dest = dungeon.rooms[ex];
+              if (!dest || r.id >= ex) return null;
+              return (
+                <line
+                  key={`${r.id}-${ex}`}
+                  x1={`${r.x}%`}
+                  y1={`${r.y}%`}
+                  x2={`${dest.x}%`}
+                  y2={`${dest.y}%`}
+                  className="dung__edge"
+                />
+              );
+            }),
+          )}
+        </svg>
         {Object.values(dungeon.rooms).map((r) => {
           const here = r.id === roomId;
           const done = cleared.has(r.id);
@@ -148,7 +172,24 @@ export function DungeonView({
           className="dung__party"
           style={{ left: `${room.x}%`, top: `${room.y}%` }}
           aria-hidden
-        />
+        >
+          {(() => {
+            const lordId =
+              progress.focusRoute === "celica" ? "celica" : "alm";
+            const st = progress.units[lordId];
+            const cid = armyForFocus(progress)[0] ?? lordId;
+            const u = progress.units[cid] ?? st;
+            return (
+              <UnitSprite
+                name={cid}
+                classId={u?.classId ?? "fighter"}
+                team="player"
+                hp={u?.maxHp ?? 20}
+                maxHp={u?.maxHp ?? 20}
+              />
+            );
+          })()}
+        </div>
       </div>
 
       <aside className="dung__panel">

@@ -1672,6 +1672,13 @@ export function BattleView({
                 ×{combatFx.swing ?? 1}
               </span>
             ) : null}
+            {combatFx.popup &&
+            !combatFx.popup.miss &&
+            combatFx.defHp <= 0 ? (
+              <span className="combat-ko" aria-hidden>
+                KO
+              </span>
+            ) : null}
             <span
               className={`combat-dmg${
                 combatFx.popup?.miss

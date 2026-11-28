@@ -1246,6 +1246,51 @@
   pointer-events: none;
 }
 
+.combat-ko {
+  position: absolute !important;
+  left: 58%;
+  top: 22%;
+  z-index: 5 !important;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.85rem;
+  color: #f83030;
+  letter-spacing: 0.12em;
+  text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000;
+  animation: combat-ko-flash 0.55s steps(3) both;
+  pointer-events: none;
+}
+
+@keyframes combat-ko-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.combat-scene:has(.combat-ko) .battler--face-left {
+  animation: battler-ko-fade 0.55s steps(3) both;
+}
+
+@keyframes battler-ko-fade {
+  0% {
+    filter: brightness(2);
+    opacity: 1;
+  }
+  100% {
+    filter: brightness(0.4) grayscale(0.6);
+    opacity: 0.35;
+    transform: scaleX(-1) translateY(8px);
+  }
+}
+
 @keyframes combat-dmg-pop {
   0% {
     opacity: 0;

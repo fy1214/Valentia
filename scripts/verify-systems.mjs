@@ -1528,6 +1528,7 @@ for (const art of [
   "public/art/combat-ui.png",
   "public/art/spell-fx.png",
   "public/art/slash-fx.png",
+  "public/art/dungeon-floor.png",
   "public/art/nes-tileset.png",
   "public/art/nes-buildings.png",
   "public/art/nes-worldtiles.png",
@@ -1539,7 +1540,7 @@ for (const art of [
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 14);
+console.log("OK art-atlases", 15);
 mustInclude(
   "scripts/build-slash-fx.py",
   ["bank002", "MELEE", "BOW", "FRAMES = 4"],
@@ -1580,8 +1581,23 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.css",
-  ["map-cursor-blink", "combat-dmg__miss", "combat-dmg__crt"],
+  ["map-cursor-blink", "combat-dmg__miss", "combat-dmg__crt", "combat-ko"],
   "nes-miss-cursor-css",
+);
+mustInclude(
+  "src/components/DungeonView.tsx",
+  ["NesDigits", "UnitSprite", "dung__edges", "dung__floor"],
+  "nes-dungeon-map",
+);
+mustInclude(
+  "src/components/DungeonView.css",
+  ['url("/art/dungeon-floor.png")', "Press Start 2P", "dung__edge"],
+  "nes-dungeon-css",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["combat-ko", "defHp <= 0"],
+  "combat-ko-flash",
 );
 mustInclude(
   "scripts/build-portraits.py",
