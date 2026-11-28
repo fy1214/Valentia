@@ -42,6 +42,17 @@ ICON_QUATS = [
     ("bank011", 12, 4),
     ("bank011", 13, 4),
 ]
+# Quinary NW tip pips (8×8 tile indices) — denser item OAM (full ROM still WEAK)
+ICON_QUINS = [
+    ("bank011", 9, 4),
+    ("bank011", 11, 4),
+    ("bank011", 14, 4),
+    ("bank011", 15, 4),
+    ("bank011", 9, 4),
+    ("bank011", 11, 4),
+    ("bank011", 14, 4),
+    ("bank011", 15, 4),
+]
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -98,16 +109,23 @@ def main() -> None:
         if qb not in banks:
             banks[qb] = Image.open(ART / f"{qb}.png").convert("RGBA")
         quat = tile8(banks[qb], qx, qy)
+        nb, nx, ny = ICON_QUINS[col]
+        if nb not in banks:
+            banks[nb] = Image.open(ART / f"{nb}.png").convert("RGBA")
+        quin = tile8(banks[nb], nx, ny)
         composed = base.copy()
         composed.paste(pip, (0, 0), pip)
         # Quaternary tip pip at SE
         composed.paste(quat, (8, 8), quat)
+        # Quinary NW tip pip (full ROM item OAM still WEAK)
+        composed.paste(quin, (0, 0), quin)
         atlas.paste(brighten(composed), (col * CELL, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons "
-        f"COUNT={COUNT} tertiary-pip=True quaternary-tip-pip=True"
+        f"COUNT={COUNT} tertiary-pip=True quaternary-tip-pip=True "
+        f"quinary-nw-tip-pip=True"
     )
 
 

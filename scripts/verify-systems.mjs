@@ -1742,6 +1742,9 @@ mustInclude(
     "ICON_QUATS",
     "Quaternary tip pip at SE",
     "quaternary-tip-pip=True",
+    "ICON_QUINS",
+    "Quinary NW tip pip",
+    "quinary-nw-tip-pip=True",
   ],
   "weapon-icons-tertiary-pip",
 );
@@ -2852,6 +2855,10 @@ mustInclude(
     "Quaternary digit edge pip",
     "Quaternary caret tip pip",
     "quaternary-digit-pip=True",
+    "Quinary digit NW pip",
+    "Quinary caret mid-shaft pip",
+    "quinary-digit-nw-pip=True",
+    "quinary-caret-mid-pip=True",
   ],
   "combat-ui-tertiary-pip",
 );
