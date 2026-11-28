@@ -46,11 +46,19 @@ def main() -> None:
             above = im.crop((sx, above_y * CELL, sx + CELL, (above_y + 1) * CELL))
             roof = above.crop((0, 0, CELL, CELL // 2))
             composed.paste(roof, (0, 0), roof)
+            # Quaternary side mid-band pip from neighbor column
+            # (denser overworld OAM; full ROM landmark tables still WEAK)
+            side_gx = min(im.size[0] // CELL - 1, gx + t + 1)
+            side = im.crop(
+                (side_gx * CELL, gy * CELL, (side_gx + 1) * CELL, (gy + 1) * CELL)
+            )
+            mid = side.crop((CELL // 2, CELL // 4, CELL, 3 * CELL // 4))
+            composed.paste(mid, (CELL // 2, CELL // 4), mid)
             atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
-        "dense-overlay=True tertiary-pip=True"
+        "dense-overlay=True tertiary-pip=True quaternary-side-pip=True"
     )
 
 

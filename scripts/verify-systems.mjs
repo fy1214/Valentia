@@ -2418,6 +2418,8 @@ mustInclude(
     "tertiary-pip=True",
     "Dense tertiary roof/flag pip",
     "full ROM landmark OAM still WEAK",
+    "Quaternary side mid-band pip",
+    "quaternary-side-pip=True",
   ],
   "world-landmarks-tertiary-pip",
 );
