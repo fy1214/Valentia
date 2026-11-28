@@ -1833,6 +1833,16 @@ mustInclude(
   "cavalry-32-oam-assemble",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "ARMOR_32",
+    "assemble_armor_frame",
+    '"knight"',
+    '"baron"',
+  ],
+  "armor-32-oam-assemble",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".battle__cmd-strip",
