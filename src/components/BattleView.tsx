@@ -195,7 +195,12 @@ export function BattleView({
     double?: boolean;
     /** 1 or 2 — remounts strike FX for a second swing. */
     swing?: number;
+    /** Whitewing triangle attack — triple spark + △ badge. */
+    triangle?: boolean;
   } | null>(null);
+  const [phaseBanner, setPhaseBanner] = useState<"player" | "enemy" | null>(null);
+  const [phaseBannerTick, setPhaseBannerTick] = useState(0);
+  const prevBannerPhase = useRef<Phase | null>(null);
   const [log, setLog] = useState<BattleLogEntry[]>([
     { id: 0, text: `${chapter.title} · ${chapter.subtitle}——${map.objective}` },
   ]);
@@ -391,6 +396,29 @@ export function BattleView({
     prevPhase.current = phase;
   }, [phase]);
 
+  /** NES Gaiden PLAYER/ENEMY PHASE wipe when battle begins. */
+  useEffect(() => {
+    if (!deployed) return;
+    prevBannerPhase.current = "player";
+    setPhaseBannerTick((n) => n + 1);
+    setPhaseBanner("player");
+    const t = window.setTimeout(() => setPhaseBanner(null), 1200);
+    return () => window.clearTimeout(t);
+  }, [deployed]);
+
+  /** NES phase flip banner on player ↔ enemy handoff. */
+  useEffect(() => {
+    if (!deployed) return;
+    if (phase !== "player" && phase !== "enemy") return;
+    const prev = prevBannerPhase.current;
+    prevBannerPhase.current = phase;
+    if (prev === null || prev === phase) return;
+    setPhaseBannerTick((n) => n + 1);
+    setPhaseBanner(phase);
+    const t = window.setTimeout(() => setPhaseBanner(null), 1200);
+    return () => window.clearTimeout(t);
+  }, [phase, deployed]);
+
   // Fort/shrine + Angel Ring regen when a phase begins.
   const phaseHealDone = useRef<Phase | null>(null);
   useEffect(() => {
@@ -491,6 +519,7 @@ export function BattleView({
           if (enemyBossQuote) pushLog(`「${atk.name}」${enemyBossQuote}`);
           const hud = combatHudStats(atk, def, map, playerTurn);
           const willDouble = forecastDamage(atk, def, map, playerTurn).double;
+          const tri = triangleAttackReady(next, atk, def);
           setCombatFx({
             atkId: atk.id,
             defId: def.id,
@@ -509,6 +538,7 @@ export function BattleView({
             terrain: tileAt(map, def.x, def.y) ?? "plains",
             double: willDouble,
             swing: 1,
+            triangle: tri,
             ...hud,
           });
           await wait(180);
@@ -891,6 +921,11 @@ export function BattleView({
             const bq = bossBattleQuoteFor(previewDef);
             if (bq) pushLog(`「${previewDef.name}」${bq}`);
             playSfx("combat");
+            const tri = triangleAttackReady(
+              unitsRef.current,
+              previewAtk,
+              previewDef,
+            );
             setCombatFx({
               atkId,
               defId,
@@ -909,6 +944,7 @@ export function BattleView({
               terrain: tileAt(map, previewDef.x, previewDef.y) ?? "plains",
               double: willDouble,
               swing: 1,
+              triangle: tri,
               ...combatHudStats(previewAtk, previewDef, map, playerTurn),
             });
           }
@@ -1640,6 +1676,7 @@ export function BattleView({
             combatFx.popup && !combatFx.popup.miss && combatFx.defHp <= 0
               ? "combat-scene--ko-flash"
               : "",
+            combatFx.triangle ? "combat-scene--triangle" : "",
           ]
             .filter(Boolean)
             .join(" ")}
@@ -1677,7 +1714,31 @@ export function BattleView({
                 className="combat-scene__slash-fx"
               />
             )}
-            {combatFx.popup && !combatFx.popup.miss ? (
+            {combatFx.triangle && combatFx.popup && !combatFx.popup.miss ? (
+              <>
+                <SlashFx
+                  key={`spark-a-${combatFx.swing ?? 1}`}
+                  kind="spark"
+                  size={48}
+                  className="combat-scene__hit-spark combat-scene__hit-spark--tri-1"
+                />
+                <SlashFx
+                  key={`spark-b-${combatFx.swing ?? 1}`}
+                  kind="spark"
+                  size={48}
+                  className="combat-scene__hit-spark combat-scene__hit-spark--tri-2"
+                />
+                <SlashFx
+                  key={`spark-c-${combatFx.swing ?? 1}`}
+                  kind="spark"
+                  size={48}
+                  className="combat-scene__hit-spark combat-scene__hit-spark--tri-3"
+                />
+                <span className="combat-triangle" aria-hidden>
+                  △
+                </span>
+              </>
+            ) : combatFx.popup && !combatFx.popup.miss ? (
               <SlashFx
                 key={`spark-${combatFx.swing ?? 1}`}
                 kind="spark"
@@ -1770,6 +1831,22 @@ export function BattleView({
               />
             </div>
           </div>
+        </div>
+      )}
+
+      {phaseBanner && !talk && (
+        <div
+          key={phaseBannerTick}
+          className={[
+            "phase-banner",
+            "phase-banner--wipe",
+            `phase-banner--${phaseBanner}`,
+          ].join(" ")}
+          aria-live="polite"
+        >
+          <span className="phase-banner__text">
+            {phaseBanner === "player" ? "PLAYER PHASE" : "ENEMY PHASE"}
+          </span>
         </div>
       )}
 

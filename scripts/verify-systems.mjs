@@ -724,6 +724,26 @@ mustInclude(
   "triangle-attack-hud",
 );
 mustInclude(
+  "src/components/BattleView.tsx",
+  ["phaseBanner", "PLAYER PHASE", "ENEMY PHASE", "phase-banner"],
+  "nes-phase-banner",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["combat-triangle", "combat-scene--triangle", "triangle:", "hit-spark--tri"],
+  "triangle-combat-fx",
+);
+mustInclude(
+  "src/components/DeployView.tsx",
+  ["deploy__sprites", "UnitSprite", "Portrait"],
+  "deploy-sprites",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["phase-banner", "phase-banner-wipe", "combat-triangle"],
+  "nes-phase-triangle-css",
+);
+mustInclude(
   "src/data/dialogue.ts",
   [
     "恶名昭彰的宰相德塞发动了政变",
