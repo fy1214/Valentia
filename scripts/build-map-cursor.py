@@ -27,6 +27,9 @@ FRAME_OFF_QUIN = (1, 13)
 # Senary SE mid pip — denser blink OAM (full ROM cursor tables still WEAK)
 FRAME_ON_SEN = (5, 13)
 FRAME_OFF_SEN = (2, 13)
+# Septenary NE tip pip (raw 8×8 CHR) — denser blink OAM (full ROM still WEAK)
+FRAME_ON_SEPT_TILE = (0, 24)
+FRAME_OFF_SEPT_TILE = (10, 24)
 
 
 def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -72,15 +75,32 @@ def compose_frame(
     return out
 
 
+def compose_frame_sept(
+    bank: Image.Image,
+    base_xy: tuple[int, int],
+    over_xy: tuple[int, int],
+    pip_xy: tuple[int, int],
+    quat_xy: tuple[int, int],
+    quin_xy: tuple[int, int],
+    sen_xy: tuple[int, int],
+    sept_tile: tuple[int, int],
+) -> Image.Image:
+    out = compose_frame(bank, base_xy, over_xy, pip_xy, quat_xy, quin_xy, sen_xy)
+    # Septenary NE tip pip — denser blink OAM (full ROM cursor tables still WEAK)
+    ne = tile8(bank, *sept_tile)
+    out.paste(ne, (12, 0), ne)
+    return out
+
+
 def main() -> None:
     if not BANK.exists():
         raise SystemExit(f"missing {BANK}")
     bank = Image.open(BANK).convert("RGBA")
-    on = compose_frame(
-        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN
+    on = compose_frame_sept(
+        bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP, FRAME_ON_QUAT, FRAME_ON_QUIN, FRAME_ON_SEN, FRAME_ON_SEPT_TILE
     )
-    off = compose_frame(
-        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN
+    off = compose_frame_sept(
+        bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP, FRAME_OFF_QUAT, FRAME_OFF_QUIN, FRAME_OFF_SEN, FRAME_OFF_SEPT_TILE
     )
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
     atlas.paste(on, (0, 0))
@@ -91,7 +111,8 @@ def main() -> None:
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
         "frames=2 dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
         "quinary-nw-tip-pip=True "
-        "senary-se-mid-pip=True"
+        "senary-se-mid-pip=True "
+        "septenary-ne-tip-pip=True"
     )
 
 

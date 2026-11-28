@@ -2561,9 +2561,12 @@ mustInclude(
     "Quinary NW tip pip",
     "quinary-nw-tip-pip=True",
     "FRAME_ON_SEN",
+    "FRAME_ON_SEPT_TILE",
+    "compose_frame_sept",
     "FRAME_OFF_SEN",
     "Senary SE mid pip",
     "senary-se-mid-pip=True",
+    "septenary-ne-tip-pip=True",
   ],
   "map-cursor-tertiary-pip",
 );
@@ -2585,8 +2588,10 @@ mustInclude(
     "Quinary caret mid-shaft pip",
     "quinary-mid-shaft-pip=True",
     "CARET_SEN",
+    "CARET_SEPT",
     "Senary caret base pip",
     "senary-caret-base-pip=True",
+    "septenary-caret-ne-spark-pip=True",
   ],
   "cmd-cursor-tertiary-pip",
 );
