@@ -40,11 +40,17 @@ def main() -> None:
             # Soft-paste lower half of neighbor for ground shadow / depth
             region = below.crop((0, CELL // 2, CELL, CELL))
             composed.paste(region, (0, CELL // 2), region)
+            # Dense tertiary roof/flag pip from neighbor row above
+            # (hand-placed; full ROM landmark OAM still WEAK)
+            above_y = max(0, gy - 1)
+            above = im.crop((sx, above_y * CELL, sx + CELL, (above_y + 1) * CELL))
+            roof = above.crop((0, 0, CELL, CELL // 2))
+            composed.paste(roof, (0, 0), roof)
             atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
-        "dense-overlay=True"
+        "dense-overlay=True tertiary-pip=True"
     )
 
 

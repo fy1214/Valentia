@@ -2321,6 +2321,15 @@ mustInclude(
   "world-landmarks-dense",
 );
 mustInclude(
+  "scripts/build-world-landmarks.py",
+  [
+    "tertiary-pip=True",
+    "Dense tertiary roof/flag pip",
+    "full ROM landmark OAM still WEAK",
+  ],
+  "world-landmarks-tertiary-pip",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".talk-box__caret",
