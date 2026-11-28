@@ -674,8 +674,9 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [2, 6],
         [5, 7],
       ]),
-      unitFromCharacter("kamui", "player", 6, 7),
-      unitFromCharacter("valbar", "player", 1, 7),
+      // Valbar & Kamui fight the same pirates — Talk (Celica) to recruit.
+      unitFromCharacter("valbar", "enemy", 1, 4),
+      unitFromCharacter("kamui", "enemy", 6, 4),
       ...foes([
         ["e1", "海盗头目", "hero", 10, 2],
         ["e2", "海盗", "brigand", 11, 3],

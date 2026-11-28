@@ -39,6 +39,20 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "leo",
     },
   ],
+  "celica-pirate": [
+    {
+      enemyId: "valbar",
+      speakers: ["celica", "saber"],
+      lines: ["巴尔博：「海盗还没打完。算我一个！」"],
+      recruitId: "valbar",
+    },
+    {
+      enemyId: "kamui",
+      speakers: ["celica", "saber", "valbar"],
+      lines: ["卡缪：「报酬到位的话，刀就借你们。」"],
+      recruitId: "kamui",
+    },
+  ],
   "celica-valley": [
     {
       enemyId: "jesse",

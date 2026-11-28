@@ -482,6 +482,9 @@ mustInclude(
     'recruitId: "tatiana"',
     "celica-desert",
     'recruitId: "leo"',
+    "celica-pirate",
+    'recruitId: "valbar"',
+    'recruitId: "kamui"',
   ],
   "talk-recruit-gaiden",
 );
