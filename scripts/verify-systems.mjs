@@ -2917,6 +2917,9 @@ mustInclude(
     "INNER_PIP",
     "Quaternary inner corner pip",
     "quaternary-inner-pip=True",
+    "OUTER_PIP",
+    "Quinary outer rim pip",
+    "quinary-outer-rim-pip=True",
   ],
   "talk-window-tertiary-pip",
 );
