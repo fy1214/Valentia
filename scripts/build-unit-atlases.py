@@ -74,6 +74,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
     if bob != 0:
         foot = tile8(bank, mx * 2 + 1, my * 2 + 1)
         out.paste(foot, (8, max(0, 10 + bob)), foot)
+        # Quaternary heel spark OAM under walk bob (full ROM tables still WEAK)
+        heel = tile8(bank, mx * 2 + 1, my * 2)
+        out.paste(heel, (0, max(0, 12 + bob)), heel)
     return out
 
 
@@ -99,6 +102,10 @@ def build_frame(
                 shadowed = colored.copy()
                 dim = colorize(shadow, (96, 96, 104))
                 shadowed.paste(dim, (4, 12), dim)
+                # Quaternary wait-shoulder pip OAM (full ROM wait OAM still WEAK)
+                shoulder = tile8(bank, mx * 2 + 1, my * 2)
+                shoulder_dim = colorize(shoulder, (88, 88, 96))
+                shadowed.paste(shoulder_dim, (10, 2), shoulder_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
