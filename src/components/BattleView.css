@@ -1888,13 +1888,15 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 0.55rem;
-  border: 2px solid #f8f8f8;
-  background: #000080;
+  background: #000068;
+  /* bank000 talk-window — Gaiden EXP gain flash chrome */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
   color: #f8f8f8;
   font-family: "Press Start 2P", monospace;
   pointer-events: none;
   animation: exp-toast-pop 1.1s steps(6) both;
-  box-shadow: 3px 3px 0 #000;
+  box-shadow: none;
 }
 
 @keyframes exp-toast-pop {

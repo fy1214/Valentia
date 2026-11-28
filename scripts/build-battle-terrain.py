@@ -24,6 +24,8 @@ SWAMP_REED_CHR = (0, 6)
 SAND_OVERLAY_CHR = (3, 6)
 SHRINE_GLOW_CHR = (3, 8)
 WARP_RING_CHR = (4, 8)
+# Dense plains grass fringe
+PLAINS_OVERLAY_CHR = (2, 6)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -144,7 +146,10 @@ def main() -> None:
     world = Image.open(ART / "nes-worldtiles.png").convert("RGBA")
     landmarks = Image.open(LANDMARKS).convert("RGBA")
     buildings = Image.open(BUILDINGS).convert("RGBA")
-    plains = tile(nes, 0, 3)
+    plains = tile(nes, 0, 3).copy()
+    # Dense plains: nes plains + bank015 grass fringe
+    grass = meta16_chr(bank15, *PLAINS_OVERLAY_CHR)
+    plains.paste(grass, (0, 0), grass)
     water = tile(nes, 1, 6).copy()
     # Dense water: nes water + bank015 ripple overlay
     ripple = meta16_chr(bank15, *WATER_OVERLAY_CHR)
@@ -179,7 +184,7 @@ def main() -> None:
     warp.paste(warp_ring, (0, 0), warp_ring)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
-        plains,  # 0 plains
+        plains,  # 0 plains — dense grass fringe
         forest,  # 1 forest — dense canopy overlay
         mountain,  # 2 mountain — dense ridge overlay
         compose_fort(plains, landmarks),  # 3 fort — landmark fort icon

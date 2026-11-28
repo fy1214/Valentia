@@ -2187,6 +2187,20 @@ mustInclude(
   "sand-shrine-warp-dense",
 );
 mustInclude(
+  "scripts/build-battle-terrain.py",
+  ["PLAINS_OVERLAY_CHR", "dense grass fringe"],
+  "plains-dense-fringe",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".exp-toast",
+    'url("/art/talk-window.png")',
+    "EXP gain flash chrome",
+  ],
+  "exp-toast-talk-window",
+);
+mustInclude(
   "src/engine/sfx.ts",
   [
     "type NoiseOpts",
