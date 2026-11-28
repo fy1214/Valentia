@@ -2320,6 +2320,9 @@ mustInclude(
     "MELEE_QUAT",
     "Quaternary tip pip at SE",
     "quaternary-tip-pip=True",
+    "MELEE_QUIN",
+    "Quinary NW tip pip",
+    "quinary-nw-tip-pip=True",
   ],
   "slash-fx-tertiary-pip",
 );
@@ -2337,6 +2340,9 @@ mustInclude(
     "ARROW_QUAT_TILES",
     "Quaternary shaft pips",
     "quaternary-shaft-pip=True",
+    "ARROW_QUIN_TILES",
+    "Quinary mid-flight pips",
+    "quinary-mid-flight-pip=True",
   ],
   "arrow-fx-tertiary-pip",
 );

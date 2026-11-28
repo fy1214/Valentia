@@ -92,6 +92,25 @@ SPARK_QUAT = [
     ("bank007", 10, 9),
     ("bank007", 11, 9),
 ]
+# Quinary NW tip pips (8×8) — denser slash OAM (full ROM still WEAK)
+MELEE_QUIN = [
+    ("bank002", 12, 17),
+    ("bank002", 13, 17),
+    ("bank002", 12, 25),
+    ("bank002", 13, 25),
+]
+BOW_QUIN = [
+    ("bank001", 12, 13),
+    ("bank001", 13, 13),
+    ("bank001", 1, 15),
+    ("bank011", 13, 5),
+]
+SPARK_QUIN = [
+    ("bank007", 4, 9),
+    ("bank007", 5, 9),
+    ("bank007", 6, 9),
+    ("bank007", 7, 9),
+]
 
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
@@ -147,11 +166,11 @@ def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
     rows = (
-        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT),
-        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT),
-        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT),
+        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN),
+        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN),
+        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN),
     )
-    for row, (kind, srcs, overlays, pips, quats) in enumerate(rows):
+    for row, (kind, srcs, overlays, pips, quats, quins) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
@@ -169,12 +188,18 @@ def main() -> None:
             if qb not in banks:
                 banks[qb] = Image.open(ART / f"{qb}.png").convert("RGBA")
             quat = tile8(banks[qb], qx, qy)
+            nb, nx, ny = quins[col]
+            if nb not in banks:
+                banks[nb] = Image.open(ART / f"{nb}.png").convert("RGBA")
+            quin = tile8(banks[nb], nx, ny)
             composed = base.copy()
             composed.paste(overlay, (0, 0), overlay)
             # Dense tertiary slash pip — brightens impact arc
             composed.paste(pip, (0, 0), pip)
             # Quaternary tip pip at SE
             composed.paste(quat, (8, 8), quat)
+            # Quinary NW tip pip (full ROM slash OAM still WEAK)
+            composed.paste(quin, (0, 0), quin)
             fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -182,7 +207,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
         "dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
-        "bank002/001/011/007"
+        "quinary-nw-tip-pip=True bank002/001/011/007"
     )
 
 
