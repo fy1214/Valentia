@@ -1238,6 +1238,7 @@ mustInclude(
     "tridecary-heel-tasset-pip=True",
     "tetradecary-heel-poleyn-pip=True",
     "quindecary-ankle-cuirass-pip=True",
+    "sexdecary-boot-vambrace-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
