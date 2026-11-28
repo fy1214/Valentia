@@ -1080,9 +1080,35 @@ mustInclude(
     "pegasus_knight: 19",
     "witch: 21",
     "bank012",
+    "ATLAS_FRAMES",
   ],
   "atlas-bank012-class-map",
 );
+mustInclude(
+  "src/components/BattleView.css",
+  ["unit-walk", "steps(2)", "background-position-y: -32px"],
+  "map-unit-walk-cycle",
+);
+mustInclude(
+  "scripts/build-unit-atlases.py",
+  ["bank013", "2 frames", "Row 1"],
+  "unit-atlas-two-frame-build",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["レベルアップ"],
+  "nes-levelup-copy",
+);
+{
+  const buf = readFileSync(join(root, "public/art/unit-atlas-player.png"));
+  const w = buf.readUInt32BE(16);
+  const h = buf.readUInt32BE(20);
+  if (w < 512 || h < 32) {
+    console.error(`FAIL unit-atlas-frames: expected 512×32, got ${w}×${h}`);
+    process.exit(1);
+  }
+  console.log("OK unit-atlas-frames", { w, h });
+}
 mustInclude(
   "src/components/BattleView.css",
   ["--terrain-cols: 11", "calc(9 * var(--cell)", "calc(10 * var(--cell)"],

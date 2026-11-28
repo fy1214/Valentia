@@ -1,6 +1,7 @@
 import {
   ATLAS_CELL,
   ATLAS_COUNT,
+  ATLAS_FRAMES,
   ARCHETYPE_PATHS,
   atlasIndexForClass,
   classArchetype,
@@ -61,8 +62,9 @@ export function UnitSprite({
         className="unit__atlas"
         style={{
           backgroundImage: `url(${sheet})`,
-          backgroundPosition: `-${atlasIdx * ATLAS_CELL}px 0`,
-          backgroundSize: `${ATLAS_COUNT * ATLAS_CELL}px ${ATLAS_CELL}px`,
+          backgroundPositionX: `-${atlasIdx * ATLAS_CELL}px`,
+          backgroundPositionY: 0,
+          backgroundSize: `${ATLAS_COUNT * ATLAS_CELL}px ${ATLAS_FRAMES * ATLAS_CELL}px`,
         }}
         aria-hidden
       />

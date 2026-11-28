@@ -1544,9 +1544,9 @@ export function BattleView({
       {levelFlash && !talk && (
         <div className="battle__overlay battle__overlay--level">
           <div className="battle__modal battle__modal--level">
-            <p className="battle__brand">LEVEL UP</p>
+            <p className="battle__brand">レベルアップ！</p>
             <h2>
-              {levelFlash.name} → Lv.{levelFlash.level}
+              {levelFlash.name}　Lv.{levelFlash.level}
             </h2>
             <ul className="level-gains">
               {(Object.entries(levelFlash.gains) as [StatGainKey, number][]).map(
