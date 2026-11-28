@@ -52,6 +52,15 @@ FRAME_QUAT = [
     ("bank008", 1, 5),
     ("bank008", 2, 5),
 ]
+# Quinary NW tip pip (8×8) — denser spell OAM (full ROM tables still WEAK)
+FRAME_QUIN = [
+    ("bank001", 4, 14),
+    ("bank001", 5, 14),
+    ("bank008", 0, 3),
+    ("bank008", 1, 3),
+    ("bank008", 3, 5),
+    ("bank008", 4, 5),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -129,12 +138,18 @@ def main() -> None:
             banks[qb] = Image.open(ART / f"{qb}.png").convert("RGBA")
         # FRAME_QUAT coords are 8×8 tile indices within the bank sheet
         quat = tile8(banks[qb], qx, qy)
+        nb, nx, ny = FRAME_QUIN[i]
+        if nb not in banks:
+            banks[nb] = Image.open(ART / f"{nb}.png").convert("RGBA")
+        quin = tile8(banks[nb], nx, ny)
         composed = base.copy()
         composed.paste(overlay, (0, 0), overlay)
         # Dense tertiary spell core pip
         composed.paste(pip, (0, 0), pip)
         # Quaternary tip pip at SE
         composed.paste(quat, (8, 8), quat)
+        # Quinary NW tip pip (full ROM spell OAM still WEAK)
+        composed.paste(quin, (0, 0), quin)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -147,7 +162,8 @@ def main() -> None:
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
         f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
-        "tertiary-pip=True quaternary-tip-pip=True bank008=impact"
+        "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
+        "bank008=impact"
     )
 
 

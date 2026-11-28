@@ -2298,6 +2298,9 @@ mustInclude(
     "FRAME_QUAT",
     "Quaternary tip pip at SE",
     "quaternary-tip-pip=True",
+    "FRAME_QUIN",
+    "Quinary NW tip pip",
+    "quinary-nw-tip-pip=True",
   ],
   "spell-fx-tertiary-pip",
 );
@@ -2601,6 +2604,9 @@ mustInclude(
     "Quaternary cheek pip",
     "Quaternary brow pip",
     "quaternary-cheek-pip=True",
+    "Quinary temple pip",
+    "Quinary jawline pip",
+    "quinary-temple-jaw-pip=True",
   ],
   "portraits-tertiary-pip",
 );
