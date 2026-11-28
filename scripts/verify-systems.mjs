@@ -1737,6 +1737,9 @@ mustInclude(
     "tertiary-pip=True",
     "Dense tertiary weapon-icon edge pip",
     "full ROM item OAM still WEAK",
+    "ICON_QUATS",
+    "Quaternary tip pip at SE",
+    "quaternary-tip-pip=True",
   ],
   "weapon-icons-tertiary-pip",
 );
