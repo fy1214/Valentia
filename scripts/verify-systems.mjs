@@ -2155,6 +2155,16 @@ mustInclude(
   "forest-dense-canopy",
 );
 mustInclude(
+  "scripts/build-battle-terrain.py",
+  [
+    "MOUNTAIN_OVERLAY_CHR",
+    "CASTLE_OVERLAY_CHR",
+    "dense ridge overlay",
+    "dense parapet overlay",
+  ],
+  "mountain-castle-dense",
+);
+mustInclude(
   "src/engine/sfx.ts",
   [
     "type NoiseOpts",

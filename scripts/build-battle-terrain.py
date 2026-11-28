@@ -14,6 +14,9 @@ CASTLE_CHR = (1, 10)
 SHRINE_CHR = (2, 8)
 # Dense forest canopy overlay from bank015 (full ROM map OAM unavailable)
 FOREST_OVERLAY_CHR = (0, 8)
+# Dense mountain ridge + castle parapet overlays
+MOUNTAIN_OVERLAY_CHR = (3, 10)
+CASTLE_OVERLAY_CHR = (2, 10)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -141,16 +144,24 @@ def main() -> None:
     forest = tile(nes, 1, 3).copy()
     canopy = meta16_chr(bank15, *FOREST_OVERLAY_CHR)
     forest.paste(canopy, (0, 0), canopy)
+    # Dense mountain: worldtile base + bank015 ridge overlay
+    mountain = tile(world, 0, 10).copy()
+    ridge = meta16_chr(bank15, *MOUNTAIN_OVERLAY_CHR)
+    mountain.paste(ridge, (0, 0), ridge)
+    # Dense castle: bank015 castle + parapet overlay
+    castle = meta16_chr(bank15, *CASTLE_CHR)
+    parapet = meta16_chr(bank15, *CASTLE_OVERLAY_CHR)
+    castle.paste(parapet, (0, 0), parapet)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
         plains,  # 0 plains
         forest,  # 1 forest — dense canopy overlay
-        tile(world, 0, 10),  # 2 mountain
+        mountain,  # 2 mountain — dense ridge overlay
         compose_fort(plains, landmarks),  # 3 fort — landmark fort icon
         compose_village(plains, landmarks, buildings),  # 4 village — landmark + nes-buildings
         water,  # 5 water
         tile(nes, 2, 15),  # 6 sand
-        meta16_chr(bank15, *CASTLE_CHR),  # 7 castle
+        castle,  # 7 castle — dense parapet overlay
         shrine_tile,  # 8 shrine
         compose_swamp(water, plains),  # 9 swamp
         compose_warp(shrine_tile.copy()),  # 10 warp
