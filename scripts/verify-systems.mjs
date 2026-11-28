@@ -1120,8 +1120,8 @@ mustInclude(
   console.log("OK battler-atlas-frames", { w, h });
 }
 mustInclude(
-  "src/components/BattleView.tsx",
-  ["レベルアップ"],
+  "src/components/CombatHud.tsx",
+  ["レベルアップ", "LevelUpPanel", "NesCaret"],
   "nes-levelup-copy",
 );
 mustInclude(
@@ -1498,19 +1498,34 @@ for (const art of [
 console.log("OK art-atlases", 12);
 mustInclude(
   "scripts/build-combat-ui.py",
-  ["bank000", "HIT", "ATC", "DEF"],
+  ["bank000", "HIT", "ATC", "DEF", "ROWS = 3"],
   "combat-ui-bank000-build",
 );
 mustInclude(
   "src/components/CombatHud.tsx",
-  ["NesDigits", "NesLabel", "combat-ui.png", "HIT"],
+  ["NesDigits", "NesLabel", "LevelUpPanel", "HIT"],
   "combat-hud-component",
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["CombatHudSide", "combatHudStats"],
+  ["CombatHudSide", "combatHudStats", "LevelUpPanel"],
   "combat-hud-wired",
 );
+mustInclude(
+  "src/components/NesHudGlyphs.tsx",
+  ["NesCaret", "ROWS = 3", "combat-ui.png"],
+  "nes-hud-glyphs",
+);
+{
+  const buf = readFileSync(join(root, "public/art/combat-ui.png"));
+  const w = buf.readUInt32BE(16);
+  const h = buf.readUInt32BE(20);
+  if (w < 104 || h < 24) {
+    console.error(`FAIL combat-ui atlas: expected ≥104×24, got ${w}×${h}`);
+    process.exit(1);
+  }
+  console.log("OK combat-ui-atlas", { w, h });
+}
 
 console.log("OK systems", {
   chapters: chapterIds.length,

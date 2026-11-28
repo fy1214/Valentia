@@ -1452,6 +1452,82 @@
   color: #58f858;
 }
 
+/* NES Gaiden level-up panel (bank000 EXP + caret gains) */
+.level-up {
+  min-width: min(22rem, 92vw);
+  animation: combat-scene-in 0.22s steps(3) both;
+}
+.level-up__banner {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.55rem;
+}
+.level-up__title {
+  margin: 0;
+  text-align: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+  color: #f8d030;
+  letter-spacing: 0.1em;
+}
+.level-up__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.65rem 0 0.35rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.6rem !important;
+  color: #f8f8f8 !important;
+}
+.level-up__lv {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.45rem;
+  color: #c8c8f8;
+}
+.level-up__gains {
+  list-style: none;
+  margin: 0.55rem 0 1rem;
+  padding: 0.45rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: 2px solid #f8f8f8;
+  background: #000068;
+}
+.level-up__gains li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.45rem;
+  color: #f8f8f8;
+}
+.level-up__none {
+  color: #8888b0;
+  justify-content: center;
+}
+.level-up__fallback {
+  min-width: 1.5rem;
+  color: #f8d030;
+}
+.nes-caret {
+  animation: level-up-caret 0.55s steps(2) infinite;
+}
+@keyframes level-up-caret {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: translateY(0);
+  }
+  50% {
+    filter: brightness(1.45);
+    transform: translateY(-1px);
+  }
+}
+
 .title__cta {
   padding: 0.65rem 1.1rem;
   background: var(--gold);

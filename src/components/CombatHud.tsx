@@ -1,105 +1,14 @@
-import type { CSSProperties } from "react";
+import type { StatGainKey } from "../engine/growth";
+import {
+  NesCaret,
+  NesDigits,
+  NesHeart,
+  NesHpPips,
+  NesLabel,
+  glyphStyle,
+} from "./NesHudGlyphs";
 
-/** NES bank000 HUD atlas — see scripts/build-combat-ui.py */
-const TILE = 8;
-const SHEET = "/art/combat-ui.png";
-const SHEET_W = 13 * TILE;
-const SHEET_H = 2 * TILE;
-
-type LabelKind = "hit" | "atc" | "def" | "exp";
-
-const LABEL_COLS: Record<LabelKind, { start: number; len: number }> = {
-  hit: { start: 0, len: 3 },
-  atc: { start: 3, len: 3 },
-  def: { start: 6, len: 3 },
-  exp: { start: 9, len: 4 },
-};
-
-function glyphStyle(
-  col: number,
-  row: number,
-  scale: number,
-): CSSProperties {
-  const s = TILE * scale;
-  return {
-    width: s,
-    height: s,
-    backgroundImage: `url(${SHEET})`,
-    backgroundRepeat: "no-repeat",
-    backgroundSize: `${SHEET_W * scale}px ${SHEET_H * scale}px`,
-    backgroundPosition: `-${col * s}px -${row * s}px`,
-    imageRendering: "pixelated",
-    display: "inline-block",
-    flexShrink: 0,
-  };
-}
-
-/** NES digit string (0-9 only; other chars skipped). */
-export function NesDigits({
-  value,
-  scale = 2,
-  pad = 0,
-}: {
-  value: number | string;
-  scale?: number;
-  pad?: number;
-}) {
-  const raw = String(value).replace(/\D/g, "");
-  const text = pad > 0 ? raw.padStart(pad, "0") : raw || "0";
-  return (
-    <span className="nes-digits" aria-hidden>
-      {[...text].map((ch, i) => (
-        <i key={`${i}-${ch}`} style={glyphStyle(Number(ch), 0, scale)} />
-      ))}
-    </span>
-  );
-}
-
-export function NesLabel({
-  kind,
-  scale = 2,
-}: {
-  kind: LabelKind;
-  scale?: number;
-}) {
-  const { start, len } = LABEL_COLS[kind];
-  return (
-    <span className="nes-label" aria-hidden>
-      {Array.from({ length: len }, (_, i) => (
-        <i key={i} style={glyphStyle(start + i, 1, scale)} />
-      ))}
-    </span>
-  );
-}
-
-export function NesHeart({ scale = 2 }: { scale?: number }) {
-  return <i className="nes-heart" style={glyphStyle(10, 0, scale)} aria-hidden />;
-}
-
-/** Pip HP bar using bank000 meter tiles. */
-export function NesHpPips({
-  hp,
-  maxHp,
-  scale = 2,
-  maxPips = 10,
-}: {
-  hp: number;
-  maxHp: number;
-  scale?: number;
-  maxPips?: number;
-}) {
-  const filled = Math.max(
-    0,
-    Math.min(maxPips, Math.round((hp / Math.max(1, maxHp)) * maxPips)),
-  );
-  return (
-    <span className="nes-hp-pips" aria-hidden>
-      {Array.from({ length: maxPips }, (_, i) => (
-        <i key={i} style={glyphStyle(i < filled ? 11 : 12, 0, scale)} />
-      ))}
-    </span>
-  );
-}
+export { NesDigits, NesHeart, NesHpPips, NesLabel } from "./NesHudGlyphs";
 
 interface CombatHudSideProps {
   name: string;
@@ -150,4 +59,76 @@ export function CombatHudSide({
       </ul>
     </div>
   );
+}
+
+const GAIN_ORDER: StatGainKey[] = [
+  "maxHp",
+  "atk",
+  "skl",
+  "spd",
+  "lck",
+  "def",
+  "res",
+];
+
+interface LevelUpPanelProps {
+  name: string;
+  level: number;
+  gains: Partial<Record<StatGainKey, number>>;
+  onDismiss: () => void;
+}
+
+/** NES Gaiden level-up flash — EXP label, caret gains, bank000 digits. */
+export function LevelUpPanel({ name, level, gains, onDismiss }: LevelUpPanelProps) {
+  const rows = GAIN_ORDER.filter((k) => (gains[k] ?? 0) > 0);
+  return (
+    <div className="battle__overlay battle__overlay--level">
+      <div className="battle__modal battle__modal--level level-up">
+        <div className="level-up__banner" aria-hidden>
+          <NesLabel kind="exp" scale={3} />
+        </div>
+        <p className="level-up__title">レベルアップ</p>
+        <h2 className="level-up__name">
+          {name}
+          <span className="level-up__lv">
+            Lv
+            <NesDigits value={level} scale={2} pad={2} />
+          </span>
+        </h2>
+        <ul className="level-up__gains">
+          {rows.length === 0 ? (
+            <li className="level-up__none">——</li>
+          ) : (
+            rows.map((k) => (
+              <li key={k}>
+                <GainLabel stat={k} />
+                <NesCaret scale={2} />
+                <NesDigits value={gains[k] ?? 0} scale={2} />
+              </li>
+            ))
+          )}
+        </ul>
+        <button type="button" className="title__cta" onClick={onDismiss}>
+          继续
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function GainLabel({ stat }: { stat: StatGainKey }) {
+  // Prefer bank000 kanji / ATC / heart where they map cleanly.
+  if (stat === "maxHp") return <NesHeart scale={2} />;
+  if (stat === "atk") return <NesLabel kind="atc" scale={2} />;
+  if (stat === "def") return <NesStatKanji kind="def" />;
+  if (stat === "spd") return <NesStatKanji kind="spd" />;
+  if (stat === "skl") return <NesStatKanji kind="skl" />;
+  const fallback: Record<string, string> = { lck: "幸", res: "魔" };
+  return <span className="level-up__fallback">{fallback[stat] ?? stat}</span>;
+}
+
+function NesStatKanji({ kind }: { kind: "def" | "spd" | "skl" }) {
+  // Row 2 of combat-ui: col1=守 col2=速 col3=技
+  const col = kind === "def" ? 1 : kind === "spd" ? 2 : 3;
+  return <i className="nes-kanji" style={glyphStyle(col, 2, 2)} aria-hidden />;
 }

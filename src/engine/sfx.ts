@@ -117,9 +117,11 @@ const PLAY: Record<SfxKind, () => void> = {
     setTimeout(() => noiseBurst(0.05, 0.02, 1400), 70);
   },
   levelup: () => {
-    pulse(392, 0.08, 0.042);
-    setTimeout(() => pulse(523, 0.08, 0.042), 70);
-    setTimeout(() => pulse(659, 0.12, 0.048), 140);
+    // Gaiden-ish ascending fanfare (not a ROM dump).
+    [262, 330, 392, 523, 659, 784].forEach((f, i) => {
+      setTimeout(() => pulse(f, 0.1, 0.04 + i * 0.002), i * 75);
+    });
+    setTimeout(() => noiseBurst(0.06, 0.015, 1800), 480);
   },
   ok: () => pulse(600, 0.07, 0.038),
   cancel: () => tone(220, 0.06, "triangle", 0.035, 140),

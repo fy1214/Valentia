@@ -59,7 +59,7 @@ import { gainExp, rosterFromCharacter, type StatGainKey } from "../engine/growth
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { DeployView } from "./DeployView";
 import { BattlerSprite } from "./BattlerSprite";
-import { CombatHudSide } from "./CombatHud";
+import { CombatHudSide, LevelUpPanel } from "./CombatHud";
 import { Portrait } from "./Portrait";
 import { UnitSprite } from "./UnitSprite";
 import "./BattleView.css";
@@ -1599,31 +1599,12 @@ export function BattleView({
       )}
 
       {levelFlash && !talk && (
-        <div className="battle__overlay battle__overlay--level">
-          <div className="battle__modal battle__modal--level">
-            <p className="battle__brand">レベルアップ！</p>
-            <h2>
-              {levelFlash.name}　Lv.{levelFlash.level}
-            </h2>
-            <ul className="level-gains">
-              {(Object.entries(levelFlash.gains) as [StatGainKey, number][]).map(
-                ([k, v]) =>
-                  v ? (
-                    <li key={k}>
-                      {STAT_LABEL[k]} <strong>+{v}</strong>
-                    </li>
-                  ) : null,
-              )}
-            </ul>
-            <button
-              type="button"
-              className="title__cta"
-              onClick={() => setLevelFlash(null)}
-            >
-              继续
-            </button>
-          </div>
-        </div>
+        <LevelUpPanel
+          name={levelFlash.name}
+          level={levelFlash.level}
+          gains={levelFlash.gains}
+          onDismiss={() => setLevelFlash(null)}
+        />
       )}
 
       {(phase === "victory" || phase === "defeat") && !levelFlash && (
@@ -1715,16 +1696,6 @@ export function BattleView({
     </div>
   );
 }
-
-const STAT_LABEL: Record<StatGainKey, string> = {
-  maxHp: "HP",
-  atk: "力",
-  skl: "技",
-  spd: "速",
-  lck: "幸",
-  def: "守",
-  res: "魔防",
-};
 
 function UnitCard({ unit }: { unit: BattleUnit }) {
   const cls = CLASSES[unit.classId];
