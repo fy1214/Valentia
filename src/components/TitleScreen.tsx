@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import "./TitleScreen.css";
 
 interface Props {
@@ -59,9 +60,19 @@ export function TitleScreen({
     return () => cancelAnimationFrame(t);
   }, []);
 
+  useEffect(() => {
+    unlockAudio();
+    startBgm("title");
+    return () => stopBgm();
+  }, []);
+
   const advancePrologue = () => {
+    playSfx("select");
     if (page < PROLOGUE_PAGES.length - 1) setPage((p) => p + 1);
-    else setPhase("menu");
+    else {
+      playSfx("ok");
+      setPhase("menu");
+    }
   };
 
   if (phase === "prologue") {
@@ -110,10 +121,24 @@ export function TitleScreen({
           北为利格尔，南为索菲亚。两名命运之子将改写瓦伦西亚的历史。
         </p>
         <div className="title__actions">
-          <button type="button" className="title__cta" onClick={onStartAlm}>
+          <button
+            type="button"
+            className="title__cta"
+            onClick={() => {
+              playSfx("ok");
+              onStartAlm();
+            }}
+          >
             ▶ 开始（阿尔姆）
           </button>
-          <button type="button" className="title__cta title__cta--ghost" onClick={onStartCelica}>
+          <button
+            type="button"
+            className="title__cta title__cta--ghost"
+            onClick={() => {
+              playSfx("ok");
+              onStartCelica();
+            }}
+          >
             ▶ 赛莉卡篇
           </button>
           {hasSave && (

@@ -1124,6 +1124,25 @@ mustInclude(
   ["レベルアップ"],
   "nes-levelup-copy",
 );
+mustInclude(
+  "src/engine/sfx.ts",
+  ["TITLE_PHRASE", "MAP_PHRASE", "BATTLE_PHRASE", "noiseBurst", "title"],
+  "nes-bgm-channels",
+);
+mustInclude(
+  "src/components/TitleScreen.tsx",
+  ['startBgm("title")', "unlockAudio"],
+  "title-bgm",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    "background-color: transparent",
+    "bare CHR sprites",
+    "display: none",
+  ],
+  "pixel-first-map-chrome",
+);
 {
   const buf = readFileSync(join(root, "public/art/unit-atlas-player.png"));
   const w = buf.readUInt32BE(16);

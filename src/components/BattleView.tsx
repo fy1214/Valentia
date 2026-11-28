@@ -516,6 +516,7 @@ export function BattleView({
       const ended = checkPhaseEnd(next, "enemy", map);
       if (ended === "victory" || ended === "defeat") {
         setPhase(ended);
+        if (ended === "victory") playSfx("fanfare");
         pushLog(ended === "victory" ? "胜利！" : "败北……");
       } else {
         resetMoved(next, "player");

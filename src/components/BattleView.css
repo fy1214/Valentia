@@ -298,6 +298,7 @@
   appearance: none;
   -webkit-appearance: none;
   image-rendering: pixelated;
+  background-color: transparent;
   /* battle-terrain.png is an 11×1 strip of authentic NES 16px tiles */
   --terrain-cols: 11;
   background-image: var(--battle-terrain);
@@ -310,44 +311,34 @@
 
 /* background-position = (-index * cell, 0) — index matches build-battle-terrain.py */
 .cell--plains {
-  background-color: var(--tile-plains);
   background-position: calc(0 * var(--cell) * -1) 0;
 }
 .cell--forest {
-  background-color: var(--tile-forest);
   background-position: calc(1 * var(--cell) * -1) 0;
 }
 .cell--mountain {
-  background-color: var(--tile-mountain);
   background-position: calc(2 * var(--cell) * -1) 0;
 }
 .cell--fort {
-  background-color: var(--tile-fort);
   background-position: calc(3 * var(--cell) * -1) 0;
 }
 .cell--village {
-  background-color: var(--tile-village);
   background-position: calc(4 * var(--cell) * -1) 0;
 }
 .cell--water {
-  background-color: var(--tile-water);
   background-position: calc(5 * var(--cell) * -1) 0;
 }
 .cell--sand {
-  background-color: var(--tile-sand);
   background-position: calc(6 * var(--cell) * -1) 0;
 }
 .cell--castle {
-  background-color: var(--tile-castle);
   background-position: calc(7 * var(--cell) * -1) 0;
 }
 .cell--shrine {
-  background-color: var(--tile-shrine);
   background-position: calc(8 * var(--cell) * -1) 0;
 }
 
 .cell--swamp {
-  background-color: #3a4a28;
   background-position: calc(9 * var(--cell) * -1) 0;
 }
 
@@ -388,7 +379,6 @@
 }
 
 .cell--warp {
-  background-color: #5a3a78;
   background-position: calc(10 * var(--cell) * -1) 0;
 }
 
@@ -460,35 +450,35 @@
 
 .unit {
   position: absolute;
-  inset: 2px;
+  inset: 1px;
   z-index: 2;
   display: grid;
   place-items: center;
-  border-radius: 3px;
+  border-radius: 0;
   font-weight: 700;
   font-size: clamp(0.55rem, 1.2vw, 0.7rem);
   color: #fff;
   animation: unit-pop 0.35s ease both;
-  overflow: hidden;
+  overflow: visible;
+  background: transparent;
 }
 
 .unit--player {
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--unit-class) 45%, #2a6285), var(--unit-class));
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  /* NES map units are bare CHR sprites — no gradient card chrome. */
+  background: transparent;
+  box-shadow: none;
   color: #f4fafc;
 }
 
 .unit--enemy {
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--unit-class) 35%, #4a1520), var(--unit-class));
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: transparent;
+  box-shadow: none;
   color: #fff5f5;
 }
 
 .unit__atlas {
   position: absolute;
-  inset: 2px 2px 8px;
+  inset: 0 0 4px;
   background-repeat: no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.45));
@@ -557,6 +547,8 @@
 }
 
 .unit__glyph {
+  display: none;
+
   position: absolute;
   left: 2px;
   top: 1px;
