@@ -2114,6 +2114,10 @@ mustInclude(
     "$4013 sample length",
     "(N + 1) × 16",
     "sampleLength: 1",
+    "nesDmcSampleAddress",
+    "$4012 sample address",
+    "$C000 + N×64",
+    "sampleAddress: 0x00",
   ],
   "nes-2a03-dmc-loop-irq",
 );
