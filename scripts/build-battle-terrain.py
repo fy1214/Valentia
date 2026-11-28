@@ -71,6 +71,11 @@ PLAINS_DUO = (4, 14)
 FOREST_DUO = (0, 18)
 WATER_DUO = (2, 15)
 MOUNTAIN_DUO = (1, 22)
+# Tridecary SW tip pips (8×8) — denser map OAM (full ROM still WEAK)
+PLAINS_TRI = (5, 14)
+FOREST_TRI = (1, 18)
+WATER_TRI = (3, 15)
+MOUNTAIN_TRI = (2, 22)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -215,6 +220,8 @@ def main() -> None:
     plains.paste(tile8(bank15, *PLAINS_UND), (0, 0), tile8(bank15, *PLAINS_UND))
     # Duodenary plains SE mid pip (full ROM map OAM still WEAK)
     plains.paste(tile8(bank15, *PLAINS_DUO), (8, 0), tile8(bank15, *PLAINS_DUO))
+    # Tridecary plains SW tip pip (full ROM map OAM still WEAK)
+    plains.paste(tile8(bank15, *PLAINS_TRI), (0, 8), tile8(bank15, *PLAINS_TRI))
     water = tile(nes, 1, 6).copy()
     # Dense water: nes water + bank015 ripple overlay
     ripple = meta16_chr(bank15, *WATER_OVERLAY_CHR)
@@ -235,6 +242,8 @@ def main() -> None:
     water.paste(tile8(bank15, *WATER_UND), (0, 0), tile8(bank15, *WATER_UND))
     # Duodenary water SE mid pip (full ROM map OAM still WEAK)
     water.paste(tile8(bank15, *WATER_DUO), (8, 0), tile8(bank15, *WATER_DUO))
+    # Tridecary water SW tip pip (full ROM map OAM still WEAK)
+    water.paste(tile8(bank15, *WATER_TRI), (0, 8), tile8(bank15, *WATER_TRI))
     shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
     # Dense shrine: base + glow accent
     shrine_glow = meta16_chr(bank15, *SHRINE_GLOW_CHR)
@@ -259,6 +268,8 @@ def main() -> None:
     forest.paste(tile8(bank15, *FOREST_UND), (0, 0), tile8(bank15, *FOREST_UND))
     # Duodenary forest SE mid pip (full ROM map OAM still WEAK)
     forest.paste(tile8(bank15, *FOREST_DUO), (8, 0), tile8(bank15, *FOREST_DUO))
+    # Tridecary forest SW tip pip (full ROM map OAM still WEAK)
+    forest.paste(tile8(bank15, *FOREST_TRI), (0, 8), tile8(bank15, *FOREST_TRI))
     # Dense mountain: worldtile base + bank015 ridge overlay
     mountain = tile(world, 0, 10).copy()
     ridge = meta16_chr(bank15, *MOUNTAIN_OVERLAY_CHR)
@@ -279,6 +290,8 @@ def main() -> None:
     mountain.paste(tile8(bank15, *MOUNTAIN_UND), (0, 0), tile8(bank15, *MOUNTAIN_UND))
     # Duodenary mountain SE mid pip (full ROM map OAM still WEAK)
     mountain.paste(tile8(bank15, *MOUNTAIN_DUO), (8, 0), tile8(bank15, *MOUNTAIN_DUO))
+    # Tridecary mountain SW tip pip (full ROM map OAM still WEAK)
+    mountain.paste(tile8(bank15, *MOUNTAIN_TRI), (0, 8), tile8(bank15, *MOUNTAIN_TRI))
     # Dense castle: bank015 castle + parapet overlay
     castle = meta16_chr(bank15, *CASTLE_CHR)
     parapet = meta16_chr(bank15, *CASTLE_OVERLAY_CHR)
@@ -336,7 +349,7 @@ def main() -> None:
         f"wrote {out} ({atlas.size[0]}x{atlas.size[1]}) kinds={len(tiles)}; "
         f"also {terrain_dir}/*.png quaternary-tip-pip=True quinary-nw-tip-pip=True "
         f"senary-se-mid-pip=True septenary-sw-mid-pip=True octonary-ne-mid-pip=True "
-        f"nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True"
+        f"nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True"
     )
 
 
