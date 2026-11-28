@@ -1984,6 +1984,16 @@ mustInclude(
   "equip-trade-talk-window",
 );
 mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".battle__modal--level",
+    ".forecast",
+    'url("/art/talk-window.png")',
+    "level-up ceremony chrome",
+  ],
+  "levelup-forecast-talk-window",
+);
+mustInclude(
   "src/components/WorldMapView.css",
   [
     ".wmap__shop",
