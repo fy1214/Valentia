@@ -919,9 +919,9 @@ export function BattleView({
 
   return (
     <div className="battle">
+      <div className="battle__shell">
       <header className="battle__top">
         <div>
-          <p className="battle__brand">VALENTIA</p>
           <h1 className="battle__title">
             {chapter.title}
             <span>{chapter.subtitle}</span>
@@ -929,8 +929,8 @@ export function BattleView({
         </div>
         <div className="battle__phase">
           <span className={`battle__phase-pill battle__phase-pill--${phase}`}>
-            {phase === "player" && "我方回合"}
-            {phase === "enemy" && "敌方回合"}
+            {phase === "player" && "我方"}
+            {phase === "enemy" && "敌方"}
             {phase === "victory" && "胜利"}
             {phase === "defeat" && "败北"}
           </span>
@@ -950,7 +950,7 @@ export function BattleView({
         <div className="battle__top-actions">
           {phase === "player" && (
             <button type="button" className="battle__btn" onClick={endPlayerTurn}>
-              结束回合
+              结束
             </button>
           )}
           {(mode.kind === "selected" ||
@@ -1209,11 +1209,12 @@ export function BattleView({
           </section>
         </aside>
       </div>
+      </div>
 
       {talk && (
         <div className="battle__overlay battle__overlay--talk">
           <div className="battle__modal battle__modal--talk">
-            <p className="battle__brand">VALENTIA</p>
+            <p className="battle__brand">对话</p>
             <div className="talk__head">
               <Portrait
                 characterId={talk.portraitId}
@@ -1340,7 +1341,7 @@ export function BattleView({
       {(phase === "victory" || phase === "defeat") && !levelFlash && (
         <div className="battle__overlay">
           <div className="battle__modal">
-            <p className="battle__brand">VALENTIA</p>
+            <p className="battle__brand">外伝</p>
             <h2>{phase === "victory" ? "胜利" : "败北"}</h2>
             {phase === "victory" &&
               units.some(

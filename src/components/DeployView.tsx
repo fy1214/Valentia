@@ -63,7 +63,7 @@ export function DeployView({ chapter, roster, units, onConfirm, onCancel }: Prop
   return (
     <div className="battle__overlay battle__overlay--talk">
       <div className="battle__modal battle__modal--talk deploy">
-        <p className="battle__brand">VALENTIA</p>
+        <p className="battle__brand">编制</p>
         <h2>出战编制</h2>
         <p className="deploy__hint">
           {chapter.title} {chapter.subtitle} · 最多 {max} 人（领主强制出战）

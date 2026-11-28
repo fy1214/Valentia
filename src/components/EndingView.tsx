@@ -17,7 +17,7 @@ export function EndingView({ onTitle, onMap }: Props) {
     <section className="ending">
       <div className="ending__glow" aria-hidden />
       <div className="ending__content">
-        <p className="ending__brand">VALENTIA</p>
+        <p className="ending__brand">外　伝</p>
         <h1 className="ending__title">终焉与黎明</h1>
         <p className="ending__body">
           邪神杜马倒下。阿尔姆与赛莉卡站在神殿废墟上，瓦伦西亚的战争落下帷幕。

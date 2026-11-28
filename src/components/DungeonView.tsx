@@ -101,7 +101,7 @@ export function DungeonView({
     <div className="dung">
       <header className="dung__top">
         <div>
-          <p className="dung__brand">VALENTIA · DUNGEON</p>
+          <p className="dung__brand">神殿探索</p>
           <h1 className="dung__title">{dungeon.title}</h1>
           <p className="dung__lede">{dungeon.blurb}</p>
         </div>
