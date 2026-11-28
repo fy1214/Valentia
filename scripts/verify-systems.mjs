@@ -2164,6 +2164,20 @@ mustInclude(
   "noise-envelope-length",
 );
 mustInclude(
+  "scripts/build-world-landmarks.py",
+  ["dense-overlay=True", "neighbor row below"],
+  "world-landmarks-dense",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".talk-box__caret",
+    'url("/art/cmd-cursor.png")',
+    "dialogue advance caret",
+  ],
+  "talk-caret-cmd-cursor",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",

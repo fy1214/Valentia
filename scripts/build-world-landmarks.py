@@ -32,9 +32,20 @@ def main() -> None:
         for t in range(2):
             sx = (gx + t) * CELL
             tile = im.crop((sx, gy * CELL, sx + CELL, (gy + 1) * CELL))
-            atlas.paste(tile, (dest_x + t * CELL, 0))
+            # Dense overlay: neighbor row below for Gaiden overworld depth
+            # (full ROM landmark OAM tables unavailable)
+            below_y = min(im.size[1] // CELL - 1, gy + 1)
+            below = im.crop((sx, below_y * CELL, sx + CELL, (below_y + 1) * CELL))
+            composed = tile.copy()
+            # Soft-paste lower half of neighbor for ground shadow / depth
+            region = below.crop((0, CELL // 2, CELL, CELL))
+            composed.paste(region, (0, CELL // 2), region)
+            atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
-    print(f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]})")
+    print(
+        f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
+        "dense-overlay=True"
+    )
 
 
 if __name__ == "__main__":

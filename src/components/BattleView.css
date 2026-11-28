@@ -966,20 +966,29 @@
   position: absolute;
   right: 0.15rem;
   bottom: 0;
-  font-size: 0.55rem;
-  color: #f8f8f8;
+  width: 16px;
+  height: 16px;
+  font-size: 0;
+  color: transparent;
+  /* bank000 cmd-cursor — Gaiden dialogue advance caret */
+  background-image: url("/art/cmd-cursor.png");
+  background-repeat: no-repeat;
+  background-size: 16px 32px;
+  background-position: 0 0;
+  image-rendering: pixelated;
   animation: talk-caret 0.55s steps(2) infinite;
 }
 
 @keyframes talk-caret {
   0%,
-  100% {
+  49% {
+    background-position: 0 0;
     opacity: 1;
-    transform: translateY(0);
   }
-  50% {
-    opacity: 0.25;
-    transform: translateY(2px);
+  50%,
+  100% {
+    background-position: 0 -16px;
+    opacity: 1;
   }
 }
 
