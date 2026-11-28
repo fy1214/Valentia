@@ -1142,8 +1142,28 @@ mustInclude(
 );
 mustInclude(
   "src/engine/sfx.ts",
-  ["TITLE_PHRASE", "MAP_PHRASE", "BATTLE_PHRASE", "noiseBurst", "title"],
+  [
+    "TITLE_PHRASE",
+    "MAP_PHRASE",
+    "BATTLE_PHRASE",
+    "ENDING_PHRASE",
+    "TITLE_HARM",
+    "BATTLE_HARM",
+    "noiseBurst",
+    "title",
+    "ending",
+  ],
   "nes-bgm-channels",
+);
+mustInclude(
+  "src/components/EndingView.tsx",
+  ['startBgm("ending")', "stopBgm", "fanfare"],
+  "ending-bgm",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["talk-box", "talk-box__caret", "talk-box__line"],
+  "nes-talk-box",
 );
 mustInclude(
   "src/components/TitleScreen.tsx",

@@ -723,6 +723,80 @@
   margin: 0;
 }
 
+/* NES Gaiden bottom dialogue strip */
+.battle__overlay--talk {
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 24, 0.35);
+  padding: 0 0.75rem 1rem;
+}
+
+.talk-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  width: min(42rem, 96vw);
+  padding: 0.65rem 0.75rem 0.85rem;
+  border: 3px solid #f8f8f8;
+  box-shadow:
+    inset 0 0 0 2px #000068,
+    0 0 0 2px #000;
+  background: #000068;
+  cursor: pointer;
+  animation: combat-scene-in 0.18s steps(2) both;
+}
+
+.talk-box .portrait {
+  border: 2px solid #f8f8f8;
+  box-shadow: 0 0 0 1px #000;
+}
+
+.talk-box__body {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.talk-box__name {
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.5rem;
+  color: #f8d030;
+  letter-spacing: 0.06em;
+}
+
+.talk-box__line {
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.48rem;
+  line-height: 1.65;
+  color: #f8f8f8;
+  min-height: 2.6em;
+}
+
+.talk-box__caret {
+  position: absolute;
+  right: 0.15rem;
+  bottom: 0;
+  font-size: 0.55rem;
+  color: #f8f8f8;
+  animation: talk-caret 0.55s steps(2) infinite;
+}
+
+@keyframes talk-caret {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+}
+
 .unit-card__name {
   margin: 0;
   font-family: var(--font-display);

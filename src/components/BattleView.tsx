@@ -1494,45 +1494,44 @@ export function BattleView({
 
       {talk && (
         <div className="battle__overlay battle__overlay--talk">
-          <div className="battle__modal battle__modal--talk">
-            <p className="battle__brand">对话</p>
-            <div className="talk__head">
-              <Portrait
-                characterId={talk.portraitId}
-                classId={talk.classId}
-                name={talk.title}
-                size={72}
-              />
-              <h2>{talk.title}</h2>
+          <div
+            className="talk-box"
+            role="dialog"
+            aria-label={talk.title}
+            onClick={() => {
+              playSfx("select");
+              if (talk.line + 1 < talk.lines.length) {
+                setTalk({ ...talk, line: talk.line + 1 });
+                return;
+              }
+              if (briefingQueue.length) {
+                const [nextBeat, ...rest] = briefingQueue;
+                setBriefingQueue(rest);
+                setTalk({
+                  title: nextBeat!.speaker,
+                  lines: nextBeat!.lines,
+                  line: 0,
+                  portraitId: nextBeat!.portraitId,
+                  classId: nextBeat!.classId,
+                });
+                return;
+              }
+              setTalk(null);
+            }}
+          >
+            <Portrait
+              characterId={talk.portraitId}
+              classId={talk.classId}
+              name={talk.title}
+              size={64}
+            />
+            <div className="talk-box__body">
+              <p className="talk-box__name">{talk.title}</p>
+              <p className="talk-box__line">{talk.lines[talk.line]}</p>
+              <span className="talk-box__caret" aria-hidden>
+                ▼
+              </span>
             </div>
-            <p className="talk__line">{talk.lines[talk.line]}</p>
-            <button
-              type="button"
-              className="title__cta"
-              onClick={() => {
-                if (talk.line + 1 < talk.lines.length) {
-                  setTalk({ ...talk, line: talk.line + 1 });
-                  return;
-                }
-                if (briefingQueue.length) {
-                  const [nextBeat, ...rest] = briefingQueue;
-                  setBriefingQueue(rest);
-                  setTalk({
-                    title: nextBeat!.speaker,
-                    lines: nextBeat!.lines,
-                    line: 0,
-                    portraitId: nextBeat!.portraitId,
-                    classId: nextBeat!.classId,
-                  });
-                  return;
-                }
-                setTalk(null);
-              }}
-            >
-              {talk.line + 1 < talk.lines.length || briefingQueue.length
-                ? "下一句"
-                : "关闭"}
-            </button>
           </div>
         </div>
       )}

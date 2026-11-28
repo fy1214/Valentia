@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { CHARACTERS } from "../data/characters";
 import { CLASSES } from "../data/classes";
 import { loadProgress } from "../engine/progress";
+import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { Portrait } from "./Portrait";
 import "./EndingView.css";
 
@@ -12,6 +14,13 @@ interface Props {
 export function EndingView({ onTitle, onMap }: Props) {
   const progress = loadProgress();
   const roster = progress?.roster ?? Object.keys(CHARACTERS).slice(0, 12);
+
+  useEffect(() => {
+    unlockAudio();
+    startBgm("ending");
+    playSfx("fanfare");
+    return () => stopBgm();
+  }, []);
 
   return (
     <section className="ending">
@@ -38,10 +47,7 @@ export function EndingView({ onTitle, onMap }: Props) {
             const st = progress?.units?.[id];
             const cls = CLASSES[st?.classId ?? c?.classId ?? ""];
             return (
-              <li
-                key={id}
-                style={{ animationDelay: `${0.05 * i}s` }}
-              >
+              <li key={id} style={{ animationDelay: `${0.05 * i}s` }}>
                 <Portrait
                   characterId={id}
                   classId={st?.classId ?? c?.classId}
