@@ -1956,6 +1956,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesTriangleTimerClockStep",
+    "clockSequencer",
+    "0x7ff",
+  ],
+  "nes-2a03-triangle-timer-clock",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesLengthClockStep",
     "NES_LENGTH_COUNTER[i]!",
     "lengthHalt",
