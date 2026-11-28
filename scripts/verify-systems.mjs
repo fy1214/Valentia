@@ -1242,6 +1242,7 @@ mustInclude(
     "septendecary-sole-gauntlet-pip=True",
     "octodecary-toe-sabaton-pip=True",
     "novemdecary-instep-pauldron-pip=True",
+    "vigesimal-spur-gorget-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
