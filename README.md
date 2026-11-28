@@ -1,8 +1,10 @@
 # VALENTIA
 
-Web remake of *Fire Emblem Gaiden* (NES) — dual-route campaign, classes, cast, combat, shops.
+Web remake of *Fire Emblem Gaiden* (NES) — dual-route campaign, classes, cast, combat.
 
 **Work repository:** https://github.com/fy1214/Valentia
+
+Target: **NES Gaiden parity** (not Echoes: Shadows of Valentia). Remake-only cast (Faye, Conrad), DLC overclasses (Skogul), and armories are out of scope.
 
 ## Run
 
@@ -18,11 +20,11 @@ Open the printed local URL (usually `http://localhost:5173`).
 
 ## How to play
 
-1. **Title** — pick **阿尔姆线开局** or **赛莉卡线开局** (or **继续旅程** if you have a save).
-2. **World map** — click a lit node to enter battle / dungeon / hub. Cleared nodes stay visit-able for shops and springs.
-3. **Battle** — click your unit → blue tiles to move → red enemy to attack, or empty tile to wait. Use **交谈** when adjacent to a Talk recruit. **结束回合** ends your phase.
-4. **Hubs** — villages/forts/castles: talk NPCs, recruit, buy from the shop (stock tiers by progress), use healing springs when available.
-5. **Dual route** — park one army on the map, switch to the other line, clear both routes, then merge for Act 5 / final Duma.
+1. **Title** — pick **阿尔姆** or **赛莉卡** (or **继续旅程** if you have a save).
+2. **World map** — WASD/arrows to walk; Enter to battle or open a cleared landmark’s facilities. Esc for Rest / Status / switch army.
+3. **Battle** — select unit → move → use the command strip (攻击／魔法／对话／待命). **结束** ends your phase.
+4. **Hubs** — NES Gaiden has **no armories**: equip/sell loot from boss drops & finds; hire Saber with gold; springs / promote / trade.
+5. **Dual route** — park one army, switch lines, clear both, merge for Act 5 / Duma.
 6. Progress auto-saves in the browser; **清除存档** on the title wipes it.
 
 ## Verify
@@ -50,6 +52,16 @@ npm run build
 - No armories (NES Gaiden): equip/sell loot from boss drops & finds; hire gold; bags; villager multi-path promote; Alm story weapons
 - NES CHR unit + portrait + battler + terrain atlases
 - Procedural map / battle / dungeon BGM + UI SFX
+
+## NES vs Echoes (remake)
+
+| | NES Gaiden (this project) | Echoes SoV |
+| --- | --- | --- |
+| Playable cast | 32 (no Faye / Conrad) | +Faye, Conrad, … |
+| Shops | None — loot & hires | Still no classic armory; examine/forging |
+| Overclasses | Not used (Skogul catalog-only) | DLC Skogul / Harrier / … |
+| Fog of war | Off | Dungeon exploration FOW |
+| Dungeons | Room-graph roam | 3D dungeon maps |
 
 ## Goal
 

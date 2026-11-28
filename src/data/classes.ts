@@ -245,9 +245,12 @@ export const CLASSES: Record<string, ClassDef> = {
     lck: 5,
     def: 9,
     res: 3,
-    promotesTo: "skogul",
+    // NES Gaiden terminal class — no further promote (Skogul is Echoes DLC).
   },
-  /** Echoes remake advanced bow cavalry (catalog parity with remake). */
+  /**
+   * Echoes remake DLC overclass — kept in catalog for remake comparison only.
+   * Not reachable via NES Gaiden promotion paths.
+   */
   skogul: {
     id: "skogul",
     name: "天马弓骑",

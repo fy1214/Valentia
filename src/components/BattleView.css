@@ -421,8 +421,28 @@
 }
 
 .cell--hover {
-  filter: brightness(1.12);
   z-index: 1;
+}
+
+/* NES Gaiden-style corner cursor */
+.cell--hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    inset 2px 2px 0 #f8f8f8,
+    inset -2px -2px 0 #f8f8f8;
+  background:
+    linear-gradient(#f8f8f8, #f8f8f8) 0 0 / 4px 1px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 0 0 / 1px 4px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 100% 0 / 4px 1px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 100% 0 / 1px 4px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 0 100% / 4px 1px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 0 100% / 1px 4px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 100% 100% / 4px 1px no-repeat,
+    linear-gradient(#f8f8f8, #f8f8f8) 100% 100% / 1px 4px no-repeat;
 }
 
 .cell--seize {
@@ -616,19 +636,28 @@
 
 .unit__hp {
   position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
-  height: 3px;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 1px;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 2px;
+  background: #000;
+  border-radius: 0;
   overflow: hidden;
+  image-rendering: pixelated;
 }
 
 .unit__hp i {
   display: block;
   height: 100%;
-  background: #e8f5e9;
+  background: #58f858;
+}
+
+.unit__hp[data-pct="mid"] i {
+  background: #f8f800;
+}
+
+.unit__hp[data-pct="low"] i {
+  background: #f83030;
 }
 
 .battle__side {

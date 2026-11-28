@@ -533,6 +533,21 @@ mustInclude(
   "nes-battle-hud",
 );
 mustInclude(
+  "src/components/BattleView.css",
+  ["cell--hover::before", "data-pct", "#58f858"],
+  "nes-cursor-hp",
+);
+mustInclude(
+  "src/data/classes.ts",
+  ["no further promote", "Echoes remake DLC overclass", "skogul:"],
+  "nes-no-skogul-promote",
+);
+mustInclude(
+  "README.md",
+  ["NES Gaiden parity", "no Faye / Conrad", "Skogul catalog-only"],
+  "parity-readme",
+);
+mustInclude(
   "src/data/villages.ts",
   [
     '"celica-coast"',
