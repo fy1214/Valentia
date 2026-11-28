@@ -1803,6 +1803,16 @@ mustInclude(
   "nes-2a03-frame-sequencer",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "triangleLinearSeconds",
+    "linearReload",
+    "linReload",
+    "no volume envelope",
+  ],
+  "nes-2a03-triangle-linear-counter",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",

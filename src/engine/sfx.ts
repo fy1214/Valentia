@@ -90,11 +90,29 @@ function tone(
  * Triangle bass with light vibrato (~5.5 Hz) — Gaiden 2A03 triangle often
  * rides a gentle pitch wobble under the pulse lead.
  */
+/**
+ * NES triangle linear counter: 7-bit reload (0–127), clocked on frame-sequencer
+ * quarter-frames (~240 Hz). When the control/halt flag is clear the counter
+ * counts down and silences the channel at 0 (independent of the length counter).
+ */
+export function triangleLinearSeconds(
+  reload: number,
+  halt = false,
+): number {
+  const value = Math.max(0, Math.min(127, reload | 0));
+  if (halt) {
+    // Halted linear counter holds — treat as full note window via caller dur.
+    return Number.POSITIVE_INFINITY;
+  }
+  return value / NES_FRAME_SEQUENCER_HZ;
+}
+
 function triangleVibrato(
   freq: number,
   dur: number,
   gain = 0.04,
   vibratoCents = 28,
+  linearReload = 96,
 ) {
   const ac = audio();
   if (!ac || freq <= 0) return;
@@ -102,20 +120,25 @@ function triangleVibrato(
   const osc = ac.createOscillator();
   const g = ac.createGain();
   osc.type = "triangle";
+  // Linear counter gates sounding time (NTSC quarter-frame clock).
+  const lin = triangleLinearSeconds(linearReload, false);
+  const gate = Math.max(0.02, Math.min(dur, lin));
   const depth = freq * (Math.pow(2, vibratoCents / 1200) - 1);
   const vibHz = 5.5;
   const step = 0.02;
-  for (let t = 0; t <= dur; t += step) {
+  for (let t = 0; t <= gate; t += step) {
     const detune = Math.sin(2 * Math.PI * vibHz * t) * depth;
     osc.frequency.setValueAtTime(Math.max(1, freq + detune), t0 + t);
   }
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  // Hold then hard cut — triangle has no volume envelope on hardware
+  g.gain.setValueAtTime(gain, t0 + Math.max(0.01, gate - 0.01));
+  g.gain.setValueAtTime(0.0001, t0 + gate);
   osc.connect(g);
   g.connect(ac.destination);
   osc.start(t0);
-  osc.stop(t0 + dur + 0.03);
+  osc.stop(t0 + gate + 0.03);
 }
 
 /** NES 2A03 NTSC noise timer periods (CPU cycles between LFSR clocks). */
@@ -539,7 +562,9 @@ function tickBgm() {
     });
   }
   if (bgmStep % 2 === 0 && bassFreq > 0) {
-    triangleVibrato(bassFreq, dur + 0.04, gain * 0.65);
+    // Linear reload: shorter on battle for punchy bass cuts
+    const linReload = bgmKind === "battle" ? 48 : bgmKind === "dungeon" ? 112 : 80;
+    triangleVibrato(bassFreq, dur + 0.04, gain * 0.65, 28, linReload);
   }
   if (bgmKind === "battle" && bgmStep % 4 === 3) {
     // NTSC noise period $0C — metallic short-mode hat
