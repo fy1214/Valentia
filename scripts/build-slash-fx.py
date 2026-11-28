@@ -54,6 +54,25 @@ SPARK_OVERLAY = [
     ("bank007", 6, 3),
     ("bank007", 7, 3),
 ]
+# Tertiary edge pips — hand-placed; full ROM slash OAM tables still WEAK
+MELEE_PIP = [
+    ("bank002", 6, 8),
+    ("bank002", 7, 8),
+    ("bank002", 6, 12),
+    ("bank002", 2, 12),
+]
+BOW_PIP = [
+    ("bank001", 6, 6),
+    ("bank001", 7, 6),
+    ("bank001", 0, 7),
+    ("bank011", 5, 2),
+]
+SPARK_PIP = [
+    ("bank007", 0, 4),
+    ("bank007", 1, 4),
+    ("bank007", 2, 4),
+    ("bank007", 3, 4),
+]
 
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
@@ -105,11 +124,11 @@ def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
     rows = (
-        ("melee", MELEE, MELEE_OVERLAY),
-        ("bow", BOW, BOW_OVERLAY),
-        ("spark", SPARK, SPARK_OVERLAY),
+        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP),
+        ("bow", BOW, BOW_OVERLAY, BOW_PIP),
+        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP),
     )
-    for row, (kind, srcs, overlays) in enumerate(rows):
+    for row, (kind, srcs, overlays, pips) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
@@ -119,15 +138,21 @@ def main() -> None:
             if ob not in banks:
                 banks[ob] = Image.open(ART / f"{ob}.png").convert("RGBA")
             overlay = meta16(banks[ob], ox, oy)
+            pb, px, py = pips[col]
+            if pb not in banks:
+                banks[pb] = Image.open(ART / f"{pb}.png").convert("RGBA")
+            pip = meta16(banks[pb], px, py)
             composed = base.copy()
             composed.paste(overlay, (0, 0), overlay)
+            # Dense tertiary slash pip — brightens impact arc
+            composed.paste(pip, (0, 0), pip)
             fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
-        "dense-overlay=True bank002/001/011/007"
+        "dense-overlay=True tertiary-pip=True bank002/001/011/007"
     )
 
 

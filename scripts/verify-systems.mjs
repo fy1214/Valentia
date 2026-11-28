@@ -2184,6 +2184,17 @@ mustInclude(
   "slash-fx-dense-overlay",
 );
 mustInclude(
+  "scripts/build-slash-fx.py",
+  [
+    "MELEE_PIP",
+    "BOW_PIP",
+    "SPARK_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary slash pip",
+  ],
+  "slash-fx-tertiary-pip",
+);
+mustInclude(
   "scripts/build-arrow-fx.py",
   ["(13, 7)", "OUT_W, OUT_H = 32, 8"],
   "arrow-fx-dense-fletching",
