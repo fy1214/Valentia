@@ -2311,6 +2311,9 @@ function BattleTradePanel({
                   className="battle__btn battle__btn--ghost"
                   onClick={() => give(aCid, bCid, a.name, b.name, wid)}
                 >
+                  {WEAPONS[wid] && (
+                    <WeaponIcon kind={WEAPONS[wid]!.kind} scale={1} />
+                  )}
                   {WEAPONS[wid]?.name ?? wid} →
                 </button>
               </li>
@@ -2328,7 +2331,10 @@ function BattleTradePanel({
                   className="battle__btn battle__btn--ghost"
                   onClick={() => give(bCid, aCid, b.name, a.name, wid)}
                 >
-                  ← {WEAPONS[wid]?.name ?? wid}
+                  ← {WEAPONS[wid] && (
+                    <WeaponIcon kind={WEAPONS[wid]!.kind} scale={1} />
+                  )}{" "}
+                  {WEAPONS[wid]?.name ?? wid}
                 </button>
               </li>
             ))}

@@ -1147,16 +1147,28 @@
 
 .battle__equip {
   margin-top: 0.75rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid rgba(212, 160, 23, 0.25);
+  padding: 0.45rem 0.5rem 0.55rem;
+  background: #000068;
+  /* bank000 talk-window — Gaiden equip / trade item menus */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
 }
 
 .battle__equip h3 {
   margin: 0 0 0.35rem;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-family: inherit;
+  font-size: 0.48rem;
   font-weight: 400;
-  color: #d4a017;
+  letter-spacing: 0.06em;
+  color: #f8d030;
+}
+
+.battle__trade .battle__trade-cols h4 {
+  font-family: inherit;
+  font-size: 0.42rem;
+  letter-spacing: 0.04em;
+  color: #f8f8f8;
 }
 
 .battle__equip-list {

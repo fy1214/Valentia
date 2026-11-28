@@ -1975,6 +1975,15 @@ mustInclude(
   "terrain-window-chrome",
 );
 mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".battle__equip",
+    'url("/art/talk-window.png")',
+    ".battle__trade",
+  ],
+  "equip-trade-talk-window",
+);
+mustInclude(
   "src/components/WorldMapView.css",
   [
     ".wmap__shop",
