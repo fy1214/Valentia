@@ -15,6 +15,9 @@ FRAME_OFF = (1, 12)
 # Dense overlay brackets (adjacent UI CHR) — full ROM cursor OAM unavailable
 FRAME_ON_OVERLAY = (5, 12)
 FRAME_OFF_OVERLAY = (2, 12)
+# Tertiary corner pip (hand-placed; still WEAK vs ROM cursor OAM tables)
+FRAME_ON_PIP = (6, 12)
+FRAME_OFF_PIP = (3, 12)
 
 
 def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -28,11 +31,19 @@ def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
     return out
 
 
-def compose_frame(bank: Image.Image, base_xy: tuple[int, int], over_xy: tuple[int, int]) -> Image.Image:
+def compose_frame(
+    bank: Image.Image,
+    base_xy: tuple[int, int],
+    over_xy: tuple[int, int],
+    pip_xy: tuple[int, int],
+) -> Image.Image:
     base = meta16_chr(bank, *base_xy)
     overlay = meta16_chr(bank, *over_xy)
+    pip = meta16_chr(bank, *pip_xy)
     out = base.copy()
     out.paste(overlay, (0, 0), overlay)
+    # Dense tertiary corner pip — brightens select blink without ROM tables
+    out.paste(pip, (0, 0), pip)
     return out
 
 
@@ -40,8 +51,8 @@ def main() -> None:
     if not BANK.exists():
         raise SystemExit(f"missing {BANK}")
     bank = Image.open(BANK).convert("RGBA")
-    on = compose_frame(bank, FRAME_ON, FRAME_ON_OVERLAY)
-    off = compose_frame(bank, FRAME_OFF, FRAME_OFF_OVERLAY)
+    on = compose_frame(bank, FRAME_ON, FRAME_ON_OVERLAY, FRAME_ON_PIP)
+    off = compose_frame(bank, FRAME_OFF, FRAME_OFF_OVERLAY, FRAME_OFF_PIP)
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
     atlas.paste(on, (0, 0))
     atlas.paste(off, (0, CELL))
@@ -49,7 +60,7 @@ def main() -> None:
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
-        "frames=2 dense-overlay=True"
+        "frames=2 dense-overlay=True tertiary-pip=True"
     )
 
 

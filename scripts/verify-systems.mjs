@@ -2194,6 +2194,16 @@ mustInclude(
   "map-cursor-dense-overlay",
 );
 mustInclude(
+  "scripts/build-map-cursor.py",
+  [
+    "FRAME_ON_PIP",
+    "FRAME_OFF_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary corner pip",
+  ],
+  "map-cursor-tertiary-pip",
+);
+mustInclude(
   "scripts/build-cmd-cursor.py",
   ["CARET_OVERLAY", "dense-overlay=True"],
   "cmd-cursor-dense-overlay",
