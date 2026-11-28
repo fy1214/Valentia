@@ -53,6 +53,9 @@ WALL_Q15 = (4, 26)
 # Sexdecary SE tip pips (8×8) — denser dungeon OAM (full ROM still WEAK)
 FLOOR_SEX = (1, 20)
 WALL_SEX = (5, 26)
+# Septendecary NE tip pips (8×8) — denser dungeon OAM (full ROM still WEAK)
+FLOOR_SEPT17 = (2, 20)
+WALL_SEPT17 = (6, 26)
 
 # Room-kind glyphs (order must match DungeonView DUNGEON_GLYPH_INDEX)
 # entrance / hall / battle / treasure / spring / boss
@@ -155,6 +158,9 @@ def main() -> None:
     # Sexdecary floor SE tip pip (full ROM dungeon OAM still WEAK)
     floor_sex = tile8(bank, *FLOOR_SEX)
     floor_base.paste(floor_sex, (8, 0), floor_sex)
+    # Septendecary floor NE tip pip (full ROM dungeon OAM still WEAK)
+    floor_s17 = tile8(bank, *FLOOR_SEPT17)
+    floor_base.paste(floor_s17, (8, 8), floor_s17)
     floor = colorize(floor_base, (72, 68, 152))
     wall_base = meta16_chr(bank, *WALL_CHR)
     # Dense tertiary wall torch pip
@@ -199,6 +205,9 @@ def main() -> None:
     # Sexdecary wall SE tip pip (full ROM dungeon OAM still WEAK)
     wall_sex = tile8(bank, *WALL_SEX)
     wall_base.paste(wall_sex, (8, 0), wall_sex)
+    # Septendecary wall NE tip pip (full ROM dungeon OAM still WEAK)
+    wall_s17 = tile8(bank, *WALL_SEPT17)
+    wall_base.paste(wall_s17, (8, 8), wall_s17)
     wall = colorize(wall_base, (104, 96, 200))
     floor_path = ART / "dungeon-floor.png"
     wall_path = ART / "dungeon-wall.png"
@@ -215,7 +224,7 @@ def main() -> None:
         f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)} "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True"
     )
 
 
