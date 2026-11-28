@@ -1909,6 +1909,9 @@ mustInclude(
     "NesSweep",
     "NES_CPU_NTSC_HZ",
     "0x7ff",
+    "$4001 bit 7",
+    "$4001 write reloads the sweep divider",
+    "shift 0 → zero change",
   ],
   "nes-2a03-hardware-sweep",
 );
