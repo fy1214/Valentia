@@ -65,6 +65,9 @@ def assemble_face(im: Image.Image, mx: int, my: int, tw: int, th: int) -> Image.
     # Nonary lip-edge pip — denser talk-face OAM (full ROM tables still WEAK)
     lip = meta16(im, mx + 1, my + 2).crop((0, 0, 8, 8))
     out.paste(lip, (tw * 8 - 8, th * 16 - 16), lip)
+    # Denary eye-glint pip — denser talk-face OAM (full ROM tables still WEAK)
+    eye = meta16(im, mx + 2, my + 1).crop((0, 0, 8, 8))
+    out.paste(eye, (tw * 16 - 16, 12), eye)
     return out
 
 
@@ -94,6 +97,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     # Nonary temple-flare pip — denser face OAM (full ROM tables still WEAK)
     flare = meta16(im, mx + 1, my).crop((0, 0, 8, 8))
     out.paste(flare, (24, 4), flare)
+    # Denary brow-ridge pip — denser face OAM (full ROM tables still WEAK)
+    brow_ridge = meta16(im, mx, my).crop((0, 0, 8, 8))
+    out.paste(brow_ridge, (4, 4), brow_ridge)
     return out
 
 
@@ -199,7 +205,7 @@ def main() -> None:
         f"bank003+009+010 tertiary-pip=True quaternary-cheek-pip=True "
         f"quinary-temple-jaw-pip=True senary-chin-ear-pip=True "
         f"septenary-brow-collar-pip=True octonary-nose-cheek-pip=True "
-        f"nonary-lip-temple-pip=True"
+        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True"
     )
 
 
