@@ -450,6 +450,12 @@
 
 .wmap__shop {
   margin-top: 0.5rem;
+  padding: 0.45rem 0.5rem 0.55rem;
+  background: #000068;
+  /* bank000 talk-window 9-slice — Gaiden shop / village service chrome */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
+  font-family: "Press Start 2P", monospace;
 }
 
 .wmap__shop-sub {

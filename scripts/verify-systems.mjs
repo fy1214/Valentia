@@ -1899,6 +1899,37 @@ mustInclude(
   "infantry-32-oam-assemble",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "CLERIC_32",
+    "assemble_cleric_frame",
+    '"cleric"',
+    '"saint"',
+    '"priestess"',
+    '"princess"',
+  ],
+  "cleric-32-oam-assemble",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "ARCHER_32",
+    "assemble_archer_frame",
+    '"archer"',
+    '"sniper"',
+  ],
+  "archer-32-oam-assemble",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "VILLAGER_32",
+    "assemble_villager_frame",
+    '"villager"',
+  ],
+  "villager-32-oam-assemble",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".battle__cmd-strip",
@@ -1906,6 +1937,15 @@ mustInclude(
     "border-image",
   ],
   "cmd-strip-talk-window",
+);
+mustInclude(
+  "src/components/WorldMapView.css",
+  [
+    ".wmap__shop",
+    'url("/art/talk-window.png")',
+    "border-image",
+  ],
+  "shop-talk-window",
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
