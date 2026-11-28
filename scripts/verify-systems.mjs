@@ -2960,6 +2960,10 @@ mustInclude(
     "Quinary caret mid-shaft pip",
     "quinary-digit-nw-pip=True",
     "quinary-caret-mid-pip=True",
+    "Senary digit SE pip",
+    "Senary caret base pip",
+    "senary-digit-se-pip=True",
+    "senary-caret-base-pip=True",
   ],
   "combat-ui-tertiary-pip",
 );
@@ -3033,6 +3037,9 @@ mustInclude(
     "OUTER_PIP",
     "Quinary outer rim pip",
     "quinary-outer-rim-pip=True",
+    "MID_PIP",
+    "Senary mid-edge pip",
+    "senary-mid-edge-pip=True",
   ],
   "talk-window-tertiary-pip",
 );
