@@ -29,6 +29,8 @@ SPARK_PIP = (11, 24)
 RIM_PIP = (8, 24)
 # Nonary hinge pip — denser dialog chrome (full ROM OAM still WEAK)
 HINGE_PIP = (0, 24)
+# Denary latch pip — denser dialog chrome (full ROM OAM still WEAK)
+LATCH_PIP = (14, 24)
 BORDER = (248, 248, 248, 255)
 INNER = (0, 0, 104, 255)  # matches .talk-box #000068
 
@@ -92,6 +94,7 @@ def main() -> None:
     spark = tile8(bank, *SPARK_PIP)
     rim = tile8(bank, *RIM_PIP)
     hinge = tile8(bank, *HINGE_PIP)
+    latch = tile8(bank, *LATCH_PIP)
 
     def with_pip(base: Image.Image, pip: Image.Image, at=(0, 0)) -> Image.Image:
         out = base.copy()
@@ -113,6 +116,8 @@ def main() -> None:
         out.paste(rim, (4, 4), rim)
         # Nonary hinge pip (full ROM dialog OAM still WEAK)
         out.paste(hinge, (0, 4), hinge)
+        # Denary latch pip (full ROM dialog OAM still WEAK)
+        out.paste(latch, (2, 2), latch)
         return out
 
     tiles = {
@@ -139,7 +144,8 @@ def main() -> None:
         "senary-mid-edge-pip=True "
         "septenary-corner-spark-pip=True "
         "octonary-rim-pip=True "
-        "nonary-hinge-pip=True"
+        "nonary-hinge-pip=True "
+        "denary-latch-pip=True"
     )
 
 
