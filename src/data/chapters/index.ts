@@ -935,8 +935,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [2, 7],
         [5, 8],
       ]),
-      unitFromCharacter("deen", "player", 6, 8),
-      unitFromCharacter("sonya", "player", 7, 8),
       ...foes([
         ["e1", "教团", "sage", 7, 2],
         ["e2", "教团", "dread_fighter", 8, 3],
@@ -971,7 +969,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [2, 7],
         [5, 8],
       ]),
-      unitFromCharacter("catria", "player", 6, 8),
       ...foes([
         ["e1", "教团", "dread_fighter", 7, 2],
         ["e2", "魔女", "witch", 8, 3],
@@ -1196,7 +1193,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     "海盗海岸",
     [
       ...celicaParty([[2, 7], [3, 7], [4, 7], [1, 6], [5, 6]]),
-      unitFromCharacter("kamui", "player", 6, 7),
       ...foes([
         ["e1", "海盗", "brigand", 10, 2],
         ["e2", "海盗弓", "archer", 11, 3],

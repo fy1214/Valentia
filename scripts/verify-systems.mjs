@@ -505,6 +505,17 @@ mustInclude(
   "fe2-map-links",
 );
 mustInclude(
+  "src/data/weapons.ts",
+  [
+    "SHOP_TIER_BASIC",
+    "SHOP_TIER_MID",
+    "SHOP_TIER_LATE",
+    "shopStockForHub",
+    'hubId.includes("zofia")',
+  ],
+  "hub-shop-tiers",
+);
+mustInclude(
   "scripts/verify-dual-clear.mjs",
   ["dual-clear", "switchFocusRoute", "isEndingReached", "alm-last-bastion", "celica-white-door"],
   "dual-clear-script",

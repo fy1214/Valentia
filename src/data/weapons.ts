@@ -886,8 +886,16 @@ const HUB_SHOP_TIER: Record<string, readonly string[]> = {
   "merge-ready": SHOP_TIER_LATE,
 };
 
+/** Gaiden hubs: early villages sell basics; Zofia mid stock; post-merge late stock. */
 export function shopStockForHub(hubId: string): readonly string[] {
-  return HUB_SHOP_TIER[hubId] ?? SHOP_STOCK;
+  if (HUB_SHOP_TIER[hubId]) return HUB_SHOP_TIER[hubId]!;
+  if (hubId.includes("merge") || hubId.includes("duma") || hubId.includes("rigel")) {
+    return SHOP_TIER_LATE;
+  }
+  if (hubId.includes("zofia") || hubId.includes("hub") || hubId.includes("port")) {
+    return SHOP_TIER_MID;
+  }
+  return SHOP_TIER_BASIC;
 }
 
 /** Whether a class can equip a weapon kind (Gaiden: class locks, no triangle). */
