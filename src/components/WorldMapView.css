@@ -272,8 +272,11 @@
 
 /* Bottom NES command / status window */
 .wmap__hud {
-  background: #000080;
-  border-top: 4px solid #f8f8f8;
+  background: #000068;
+  /* bank000 talk-window — Gaiden world-map status chrome */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
+  border-top-width: 8px;
   color: #f8f8f8;
   font-family: "Press Start 2P", monospace;
   font-size: 0.48rem;
@@ -281,6 +284,7 @@
   padding: 0.45rem 0.65rem 0.55rem;
   display: grid;
   gap: 0.4rem;
+  margin: 0 0.35rem 0.35rem;
 }
 
 .wmap__hud-row {

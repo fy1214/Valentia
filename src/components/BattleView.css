@@ -1521,6 +1521,26 @@
   background: #000;
 }
 
+.phase-banner::before {
+  /* CRT scanline veil over Gaiden phase wipe */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.35) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.phase-banner__text,
+.phase-banner__sub {
+  position: relative;
+  z-index: 1;
+}
+
 .phase-banner--wipe {
   animation: phase-banner-wipe 1.1s steps(10) both;
 }
@@ -2547,6 +2567,11 @@
   flex-direction: column;
   gap: 0.2rem;
   min-width: 0;
+  padding: 0.35rem 0.4rem 0.4rem;
+  background: #000068;
+  /* bank000 talk-window — Gaiden in-combat name/HP chrome */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
   color: #f8f8f8;
   font-family: "Press Start 2P", monospace;
 }

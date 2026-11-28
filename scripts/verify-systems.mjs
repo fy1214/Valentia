@@ -2017,6 +2017,29 @@ mustInclude(
   "dmc-kick-channel",
 );
 mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".combat-hud",
+    'url("/art/talk-window.png")',
+    "in-combat name/HP chrome",
+  ],
+  "combat-hud-talk-window",
+);
+mustInclude(
+  "src/components/WorldMapView.css",
+  [
+    ".wmap__hud",
+    'url("/art/talk-window.png")',
+    "world-map status chrome",
+  ],
+  "wmap-hud-talk-window",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [".phase-banner::before", "CRT scanline veil"],
+  "phase-banner-scanlines",
+);
+mustInclude(
   "src/components/WorldMapView.css",
   [
     ".wmap__shop",
