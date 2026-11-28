@@ -2669,6 +2669,7 @@ mustInclude(
     "tetradecary-covert-scrape-pip=True",
     "quindecary-alula-nick-pip=True",
     "sexdecary-primary-cut-pip=True",
+    "septendecary-secondary-slash-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
