@@ -2722,6 +2722,17 @@ mustInclude(
   "talk-window-build",
 );
 mustInclude(
+  "scripts/build-talk-window.py",
+  [
+    "CORNER_PIP",
+    "EDGE_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary talk-window pip",
+    "full ROM dialog OAM still WEAK",
+  ],
+  "talk-window-tertiary-pip",
+);
+mustInclude(
   "src/components/BattleView.css",
   ['url("/art/talk-window.png")', "border-image", "talk-box"],
   "talk-window-css",

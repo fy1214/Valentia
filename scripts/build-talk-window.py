@@ -14,6 +14,9 @@ OUT = ROOT / "public/art/talk-window.png"
 TILE = 8
 # Solid white HUD fill tile on bank000
 WHITE_SRC = (2, 12)
+# Dense corner CHR pips — hand-placed; full ROM dialog OAM still WEAK
+CORNER_PIP = (3, 12)
+EDGE_PIP = (4, 12)
 BORDER = (248, 248, 248, 255)
 INNER = (0, 0, 104, 255)  # matches .talk-box #000068
 
@@ -69,16 +72,25 @@ def main() -> None:
                 # keep seed mostly as template; rim builder overwrites
                 pass
 
+    corner = tile8(bank, *CORNER_PIP)
+    edge = tile8(bank, *EDGE_PIP)
+
+    def with_pip(base: Image.Image, pip: Image.Image, at=(0, 0)) -> Image.Image:
+        out = base.copy()
+        # Dense tertiary talk-window pip from bank000 HUD chrome
+        out.paste(pip, at, pip)
+        return out
+
     tiles = {
-        "nw": paint_border(fill, "NW"),
-        "n": paint_border(fill, "N"),
-        "ne": paint_border(fill, "NE"),
-        "w": paint_border(fill, "W"),
+        "nw": with_pip(paint_border(fill, "NW"), corner),
+        "n": with_pip(paint_border(fill, "N"), edge, (0, 0)),
+        "ne": with_pip(paint_border(fill, "NE"), corner),
+        "w": with_pip(paint_border(fill, "W"), edge),
         "c": Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0)),
-        "e": paint_border(fill, "E"),
-        "sw": paint_border(fill, "SW"),
-        "s": paint_border(fill, "S"),
-        "se": paint_border(fill, "SE"),
+        "e": with_pip(paint_border(fill, "E"), edge),
+        "sw": with_pip(paint_border(fill, "SW"), corner),
+        "s": with_pip(paint_border(fill, "S"), edge),
+        "se": with_pip(paint_border(fill, "SE"), corner),
     }
     order = ["nw", "n", "ne", "w", "c", "e", "sw", "s", "se"]
     atlas = Image.new("RGBA", (TILE * 3, TILE * 3), (0, 0, 0, 0))
@@ -86,7 +98,10 @@ def main() -> None:
         atlas.paste(tiles[key], ((i % 3) * TILE, (i // 3) * TILE))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
-    print(f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} (9-slice talk window)")
+    print(
+        f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
+        "(9-slice talk window) tertiary-pip=True"
+    )
 
 
 if __name__ == "__main__":
