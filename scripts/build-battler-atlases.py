@@ -279,6 +279,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Quindecary alula pip OAM on flap (full ROM tables still WEAK)
             alu = tile8(bank, 15, wing_row + 1)
             canvas.paste(alu, (6, max(0, 10 + oy)), alu)
+            # Sexdecary primary pip OAM on flap (full ROM tables still WEAK)
+            pri = tile8(bank, 14, wing_row)
+            canvas.paste(pri, (12, max(0, 4 + oy)), pri)
     return canvas
 
 
@@ -825,6 +828,9 @@ def assemble_hurt_flash(
     # Quindecary nick pip OAM on hurt (full ROM tables still WEAK)
     nick = tile8(flash_bank, 3, 20)
     canvas.paste(nick, (14, 4), nick)
+    # Sexdecary cut pip OAM on hurt (full ROM tables still WEAK)
+    cut = tile8(flash_bank, 2, 20)
+    canvas.paste(cut, (6, 6), cut)
     return canvas
 
 
@@ -1009,6 +1015,7 @@ def main() -> None:
         "tridecary-feather-welt-pip=True",
         "tetradecary-covert-scrape-pip=True",
         "quindecary-alula-nick-pip=True",
+        "sexdecary-primary-cut-pip=True",
         "cell",
         CELL,
         "bank000",
