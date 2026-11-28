@@ -2384,6 +2384,9 @@ mustInclude(
     "FRAME_QUIN",
     "Quinary NW tip pip",
     "quinary-nw-tip-pip=True",
+    "FRAME_SEN",
+    "Senary SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "spell-fx-tertiary-pip",
 );
@@ -2406,6 +2409,9 @@ mustInclude(
     "MELEE_QUIN",
     "Quinary NW tip pip",
     "quinary-nw-tip-pip=True",
+    "MELEE_SEN",
+    "Senary SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "slash-fx-tertiary-pip",
 );

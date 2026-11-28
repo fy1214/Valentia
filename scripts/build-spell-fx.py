@@ -61,6 +61,15 @@ FRAME_QUIN = [
     ("bank008", 3, 5),
     ("bank008", 4, 5),
 ]
+# Senary SE mid pip (8×8) — denser spell OAM (full ROM tables still WEAK)
+FRAME_SEN = [
+    ("bank001", 6, 14),
+    ("bank001", 7, 14),
+    ("bank008", 2, 3),
+    ("bank008", 3, 3),
+    ("bank008", 5, 5),
+    ("bank008", 6, 5),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -142,6 +151,10 @@ def main() -> None:
         if nb not in banks:
             banks[nb] = Image.open(ART / f"{nb}.png").convert("RGBA")
         quin = tile8(banks[nb], nx, ny)
+        sb, sx, sy = FRAME_SEN[i]
+        if sb not in banks:
+            banks[sb] = Image.open(ART / f"{sb}.png").convert("RGBA")
+        sen = tile8(banks[sb], sx, sy)
         composed = base.copy()
         composed.paste(overlay, (0, 0), overlay)
         # Dense tertiary spell core pip
@@ -150,6 +163,8 @@ def main() -> None:
         composed.paste(quat, (8, 8), quat)
         # Quinary NW tip pip (full ROM spell OAM still WEAK)
         composed.paste(quin, (0, 0), quin)
+        # Senary SE mid pip (full ROM spell OAM still WEAK)
+        composed.paste(sen, (8, 0), sen)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -163,6 +178,7 @@ def main() -> None:
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
         f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
+        "senary-se-mid-pip=True "
         "bank008=impact"
     )
 

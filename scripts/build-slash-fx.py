@@ -111,6 +111,25 @@ SPARK_QUIN = [
     ("bank007", 6, 9),
     ("bank007", 7, 9),
 ]
+# Senary SE mid pips (8×8) — denser slash OAM (full ROM still WEAK)
+MELEE_SEN = [
+    ("bank002", 14, 18),
+    ("bank002", 15, 18),
+    ("bank002", 14, 26),
+    ("bank002", 15, 26),
+]
+BOW_SEN = [
+    ("bank001", 14, 14),
+    ("bank001", 15, 14),
+    ("bank001", 2, 15),
+    ("bank011", 14, 5),
+]
+SPARK_SEN = [
+    ("bank007", 12, 9),
+    ("bank007", 13, 9),
+    ("bank007", 14, 9),
+    ("bank007", 15, 9),
+]
 
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
@@ -166,11 +185,11 @@ def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
     rows = (
-        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN),
-        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN),
-        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN),
+        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN),
+        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN),
+        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN),
     )
-    for row, (kind, srcs, overlays, pips, quats, quins) in enumerate(rows):
+    for row, (kind, srcs, overlays, pips, quats, quins, sens) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
@@ -192,6 +211,10 @@ def main() -> None:
             if nb not in banks:
                 banks[nb] = Image.open(ART / f"{nb}.png").convert("RGBA")
             quin = tile8(banks[nb], nx, ny)
+            sb, sx, sy = sens[col]
+            if sb not in banks:
+                banks[sb] = Image.open(ART / f"{sb}.png").convert("RGBA")
+            sen = tile8(banks[sb], sx, sy)
             composed = base.copy()
             composed.paste(overlay, (0, 0), overlay)
             # Dense tertiary slash pip — brightens impact arc
@@ -200,6 +223,8 @@ def main() -> None:
             composed.paste(quat, (8, 8), quat)
             # Quinary NW tip pip (full ROM slash OAM still WEAK)
             composed.paste(quin, (0, 0), quin)
+            # Senary SE mid pip (full ROM slash OAM still WEAK)
+            composed.paste(sen, (8, 0), sen)
             fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -207,7 +232,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
         "dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
-        "quinary-nw-tip-pip=True bank002/001/011/007"
+        "quinary-nw-tip-pip=True senary-se-mid-pip=True bank002/001/011/007"
     )
 
 
