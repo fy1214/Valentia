@@ -2600,6 +2600,16 @@ mustInclude(
   "dungeon-art-tertiary-pip",
 );
 mustInclude(
+  "scripts/build-world-map.py",
+  [
+    "tertiary-pip=True",
+    "Dense tertiary landmark roof pip",
+    "full ROM overworld OAM still WEAK",
+    "roof_pip",
+  ],
+  "world-map-tertiary-pip",
+);
+mustInclude(
   "src/components/DungeonView.tsx",
   ["DUNGEON_GLYPH_INDEX", "dung__glyph--", "dungeon-glyphs.png"],
   "dungeon-glyph-component",

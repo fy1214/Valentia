@@ -93,6 +93,8 @@ def main() -> None:
     village = tile(sheet, 13, 10)
     shrine = tile(sheet, 15, 10)
     fort = tile(sheet, 14, 11)
+    # Dense tertiary landmark roof pip — hand-placed; full ROM overworld OAM still WEAK
+    roof_pip = tile(sheet, 14, 9)
     for x, y, t in [
         (7, 21, village),   # Ram
         (20, 14, castle),   # Zofia
@@ -104,11 +106,13 @@ def main() -> None:
         (14, 9, fort),
     ]:
         if 0 <= x < W and 0 <= y < H:
-            out.paste(t, (x * TW, y * TW))
+            composed = t.copy()
+            composed.paste(roof_pip, (0, 0), roof_pip)
+            out.paste(composed, (x * TW, y * TW))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.save(OUT)
-    print(f"wrote {OUT} {out.size}")
+    print(f"wrote {OUT} {out.size} tertiary-pip=True")
 
 
 if __name__ == "__main__":
