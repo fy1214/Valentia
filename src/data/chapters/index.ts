@@ -586,6 +586,56 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     ],
   ),
 
+  "alm-rigel-plains": ch(
+    "alm-rigel-plains",
+    "第四章",
+    "利格尔平原",
+    "alm",
+    "plains",
+    "利格尔平原",
+    [
+      ...almParty([
+        [2, 11],
+        [3, 11],
+        [4, 11],
+        [1, 10],
+        [5, 10],
+      ]),
+      ...foes([
+        ["e1", "利格尔骑兵", "cavalier", 10, 2],
+        ["e2", "利格尔弓兵", "archer", 12, 3],
+        ["e3", "利格尔步兵", "soldier", 9, 2],
+        ["e4", "利格尔骑士", "paladin", 11, 4],
+        ["boss", "平原队长", "gold_knight", 7, 1],
+      ]),
+    ],
+  ),
+
+  "alm-secret-shrine": ch(
+    "alm-secret-shrine",
+    "第四章",
+    "秘密神殿",
+    "alm",
+    "shrine",
+    "秘密神殿",
+    [
+      ...almParty([
+        [2, 9],
+        [3, 9],
+        [4, 9],
+        [1, 8],
+        [5, 8],
+      ]),
+      ...foes([
+        ["e1", "神殿守卫", "knight", 10, 2],
+        ["e2", "魔女", "witch", 11, 3],
+        ["e3", "巫师", "cantor", 9, 2],
+        ["e4", "石像鬼", "gargoyle", 12, 4],
+        ["boss", "神殿守护", "baron", 7, 3],
+      ]),
+    ],
+  ),
+
   "alm-rigel-castle": ch(
     "alm-rigel-castle",
     "第三章",

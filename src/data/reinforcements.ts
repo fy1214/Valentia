@@ -143,6 +143,18 @@ export const REINFORCEMENTS: Record<string, ReinforcementWave[]> = {
       ["r3", "死灵龙", "necrodragon", 12, 1],
     ]),
   ],
+  "alm-rigel-plains": [
+    wave(2, [
+      ["r1", "平原骑兵", "cavalier", 1, 1],
+      ["r2", "平原弓兵", "archer", 12, 1],
+    ]),
+  ],
+  "alm-secret-shrine": [
+    wave(2, [
+      ["r1", "神殿魔物", "bonewalker", 1, 2],
+      ["r2", "神殿魔女", "witch", 12, 2],
+    ]),
+  ],
   "alm-rigel-castle": [
     wave(2, [
       ["r1", "禁卫援军", "paladin", 1, 1],

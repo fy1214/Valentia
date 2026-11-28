@@ -317,6 +317,38 @@ export const MAPS = {
     "ffffffffffffffff",
     "ffffffffffffffff"
   ],
+  /** Gaiden Act4: Rigel Plains — open field north of Nuibaba. */
+  "alm-rigel-plains": [
+    "ffffffffffffffff",
+    "fff..ff..ff..fff",
+    "ff............ff",
+    "f......FF......f",
+    "f..............f",
+    "ff....ffff....ff",
+    "fff..........fff",
+    "ff......f.....ff",
+    "f..............f",
+    "f......FF......f",
+    "ff............ff",
+    "fff..ff..ff..fff",
+    "ffffffffffffffff",
+    "ffffffffffffffff"
+  ],
+  /** Gaiden Act4: Secret Shrine — hidden shrine beyond the falls. */
+  "alm-secret-shrine": [
+    "cccccccccccccccc",
+    "c..............c",
+    "c....cccccc....c",
+    "c....cSSSSc....c",
+    "c..ccc....ccc..c",
+    "c....c.FF.c....c",
+    "c....c....c....c",
+    "c..ccc....ccc..c",
+    "c..............c",
+    "c......vv......c",
+    "c..............c",
+    "cccccccccccccccc"
+  ],
   "alm-rigel-castle": [
     "cccccccccccccccccccccccc",
     "cccccccccccccccccccccccc",
