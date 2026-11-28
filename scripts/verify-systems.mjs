@@ -1935,6 +1935,16 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesTriangleChannelMute",
+    "nesTriangleUltrasonicMute",
+    "nesTriangleLinearMute",
+    "nesLengthChannelMute",
+  ],
+  "nes-2a03-triangle-channel-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesDmcSampleMute",
     "bitsRemaining",
     "loop",

@@ -202,6 +202,22 @@ export function nesTriangleLinearMute(linearCounter: number): boolean {
   return (linearCounter | 0) <= 0;
 }
 
+/**
+ * Triangle channel mute gate: silenced when ultrasonic (timer < 2), the
+ * linear counter is 0, or the length counter has expired. Still WEAK vs NSF.
+ */
+export function nesTriangleChannelMute(
+  timer: number,
+  linearCounter: number,
+  lengthRemaining: number,
+): boolean {
+  return (
+    nesTriangleUltrasonicMute(timer) ||
+    nesTriangleLinearMute(linearCounter) ||
+    nesLengthChannelMute(lengthRemaining)
+  );
+}
+
 export function nesTriangleSequencerClockStep(
   step: number,
 ): { step: number; level: number } {
