@@ -1581,6 +1581,64 @@ export function nesApuLowpassAlpha(cutoffHz: number, sampleRate: number): number
   return 1 - Math.exp((-2 * Math.PI * fc) / sr);
 }
 
+
+/** Blargg-style NES APU output filter chain state (dual HP + LP). */
+export type NesApuFilterChainState = {
+  hp90: NesApuHighpassState;
+  hp440: NesApuHighpassState;
+  lp14k: NesApuLowpassState;
+  a90: number;
+  a440: number;
+  a14k: number;
+};
+
+/**
+ * Init filter chain for a sample rate. Default cutoffs: 90 Hz, 440 Hz high-pass
+ * then ~14 kHz low-pass (NESdev / Blargg). Still WEAK vs authentic Gaiden NSF —
+ * no ROM/cartridge path coefficients.
+ */
+export function nesApuFilterChainInit(sampleRate: number): NesApuFilterChainState {
+  const sr = Math.max(1, sampleRate);
+  return {
+    hp90: nesApuHighpassInit(),
+    hp440: nesApuHighpassInit(),
+    lp14k: nesApuLowpassInit(),
+    a90: nesApuHighpassAlpha(90, sr),
+    a440: nesApuHighpassAlpha(440, sr),
+    a14k: nesApuLowpassAlpha(14000, sr),
+  };
+}
+
+/**
+ * Run one mixed APU sample through HP90 → HP440 → LP14k. Still WEAK vs
+ * authentic Gaiden NSF dumps (no ROM phrase / sample banks).
+ */
+export function nesApuFilterChainStep(
+  sample: number,
+  state: NesApuFilterChainState,
+): number {
+  const y0 = nesApuHighpassStep(sample, state.hp90, state.a90);
+  const y1 = nesApuHighpassStep(y0, state.hp440, state.a440);
+  return nesApuLowpassStep(y1, state.lp14k, state.a14k);
+}
+
+/**
+ * Convenience: nonlinear mix then filter chain. Still WEAK vs authentic NSF.
+ */
+export function nesApuMixFilteredSample(
+  pulse1: number,
+  pulse2: number,
+  triangle: number,
+  noise: number,
+  dmc: number,
+  state: NesApuFilterChainState,
+): number {
+  return nesApuFilterChainStep(
+    nesApuMixSample(pulse1, pulse2, triangle, noise, dmc),
+    state,
+  );
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
