@@ -2179,6 +2179,15 @@ mustInclude(
   "spell-fx-dense-overlay",
 );
 mustInclude(
+  "scripts/build-spell-fx.py",
+  [
+    "FRAME_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary spell core pip",
+  ],
+  "spell-fx-tertiary-pip",
+);
+mustInclude(
   "scripts/build-slash-fx.py",
   ["MELEE_OVERLAY", "BOW_OVERLAY", "SPARK_OVERLAY", "dense-overlay=True"],
   "slash-fx-dense-overlay",

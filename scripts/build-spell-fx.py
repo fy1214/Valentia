@@ -34,6 +34,15 @@ FRAME_OVERLAY = [
     ("bank008", 5, 5),
     ("bank008", 6, 5),
 ]
+# Tertiary core pip — hand-placed; full ROM spell OAM still WEAK
+FRAME_PIP = [
+    ("bank001", 4, 13),
+    ("bank001", 5, 13),
+    ("bank008", 4, 2),
+    ("bank008", 5, 2),
+    ("bank008", 7, 5),
+    ("bank008", 0, 5),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -98,8 +107,14 @@ def main() -> None:
         if ob not in banks:
             banks[ob] = Image.open(ART / f"{ob}.png").convert("RGBA")
         overlay = meta16(banks[ob], ox, oy)
+        pb, px, py = FRAME_PIP[i]
+        if pb not in banks:
+            banks[pb] = Image.open(ART / f"{pb}.png").convert("RGBA")
+        pip = meta16(banks[pb], px, py)
         composed = base.copy()
         composed.paste(overlay, (0, 0), overlay)
+        # Dense tertiary spell core pip
+        composed.paste(pip, (0, 0), pip)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -111,7 +126,8 @@ def main() -> None:
     atlas.save(OUT)
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
-        f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True bank008=impact"
+        f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
+        "tertiary-pip=True bank008=impact"
     )
 
 
