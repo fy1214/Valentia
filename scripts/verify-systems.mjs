@@ -526,8 +526,34 @@ mustInclude(
 );
 mustInclude(
   "src/data/recruits.ts",
-  ['"alm-thieves-shrine": ["silque"]'],
-  "silque-shrine-recruit",
+  [
+    "HUB_HIRE_COST",
+    'saber: 50',
+    '"celica-start": ["saber"]',
+    '"alm-thieves-shrine": []',
+    '"merge-ready": []',
+  ],
+  "hub-recruit-integrity",
+);
+mustInclude(
+  "src/data/talkRecruit.ts",
+  ['"celica-coast"', 'recruitId: "saber"', 'speakers: ["tatiana"]'],
+  "saber-talk-zeke-gate",
+);
+mustInclude(
+  "src/engine/growth.ts",
+  ["promoteAllowedAt", "atFear", "atMila"],
+  "shrine-promote-gates",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["statusOpen", "▶ 状态", "米拉像祈祷", "promoteAllowedAt", "HUB_HIRE_COST"],
+  "overworld-status-services",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["battle__cmd-strip", "commandWait", "对话"],
+  "battle-command-strip",
 );
 mustInclude(
   "src/components/BattleView.tsx",
@@ -658,6 +684,7 @@ mustInclude(
     "advanceWorldTurn",
     "nearestMarauder",
     "休息",
+    "状态",
   ],
   "nes-overworld-hud",
 );

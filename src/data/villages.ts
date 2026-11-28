@@ -42,10 +42,9 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       id: "silque-rescue",
       title: "被困的僧侣",
       lines: [
-        "丝尔珂：「谢谢你们……我是丝尔珂。」",
-        "「请允许我同行——米拉与你同在。」",
+        "丝尔珂：「……请靠近我说话。」",
+        "「（对话招募：与丝尔珂相邻后交谈）」",
       ],
-      recruit: "silque",
       fullHeal: true,
     },
   ],
@@ -152,10 +151,12 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "caged-mage",
       title: "被囚的法师",
-      lines: ["戴尔西娅……她被奴伊芭芭控制过。", "请救救我们。"],
+      lines: [
+        "戴尔西娅……她被奴伊芭芭控制过。",
+        "（对话招募：琉希尔／阿尔姆与戴尔西娅交谈）",
+      ],
       gold: 80,
       fullHeal: true,
-      recruit: "delthea",
     },
   ],
   "celica-desert-keep": [

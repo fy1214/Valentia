@@ -876,6 +876,19 @@ export function BattleView({
     setMode({ kind: "idle" });
   }
 
+  /** Gaiden post-move command: Wait / Rest. */
+  function commandWait() {
+    if (mode.kind !== "moved") return;
+    const unit = units.find((u) => u.id === mode.unitId);
+    if (!unit) return;
+    const healed = applyVillageHeal(unit);
+    const next = units.map((u) =>
+      u.id === unit.id ? { ...healed, moved: true } : u,
+    );
+    pushLog(`${unit.name} 待命`);
+    finishUnitAction(next, unit.id);
+  }
+
   const moveSet = new Set(
     mode.kind === "selected" ? mode.moveCells : [],
   );
@@ -918,7 +931,7 @@ export function BattleView({
   }
 
   // Fit the NES CRT: cell size from map dims so the grid fills the stage.
-  const cellCss = `min(28px, calc((100cqw - 8px) / ${map.width}), calc((100cqh - 8px) / ${map.height}))`;
+  const cellCss = `min(calc((100cqw - 8px) / ${map.width}), calc((100cqh - 8px) / ${map.height}))`;
 
   return (
     <div className="battle">
@@ -1044,6 +1057,67 @@ export function BattleView({
           })}
         </div>
 
+        {mode.kind === "moved" && (
+          <div className="battle__cmd-strip" role="menu" aria-label="指令">
+            <button
+              type="button"
+              className="battle__btn"
+              disabled={mode.attackCells.length === 0}
+              onClick={() => pushLog("选择敌方目标攻击")}
+            >
+              攻击
+            </button>
+            <button
+              type="button"
+              className="battle__btn"
+              disabled={mode.healCells.length === 0}
+              onClick={() => {
+                const u = units.find((x) => x.id === mode.unitId);
+                const w = u ? equippedWeapon(u) : null;
+                pushLog(
+                  w?.id === "warp" || w?.passive === "warp"
+                    ? "选择友军传送"
+                    : "选择友军回复",
+                );
+              }}
+            >
+              {(() => {
+                const u = units.find((x) => x.id === mode.unitId);
+                const w = u ? equippedWeapon(u) : null;
+                return w?.id === "warp" || w?.passive === "warp"
+                  ? "传送"
+                  : "魔法";
+              })()}
+            </button>
+            <button
+              type="button"
+              className="battle__btn"
+              disabled={mode.talkCells.length === 0}
+              onClick={() => pushLog("选择相邻敌军交谈")}
+            >
+              对话
+            </button>
+            <button
+              type="button"
+              className="battle__btn"
+              disabled={mode.tradeCells.length === 0}
+              onClick={() => pushLog("选择相邻友军交换")}
+            >
+              交换
+            </button>
+            <button type="button" className="battle__btn" onClick={commandWait}>
+              待命
+            </button>
+            <button
+              type="button"
+              className="battle__btn battle__btn--ghost"
+              onClick={cancel}
+            >
+              取消
+            </button>
+          </div>
+        )}
+
         <aside className="battle__side">
           <section className="panel">
             <h2>检视</h2>
@@ -1060,7 +1134,9 @@ export function BattleView({
                 )}
               </p>
             ) : (
-              <p className="panel__muted">选择我方单位移动；移动后点击敌方攻击，或点空白待命。</p>
+              <p className="panel__muted">
+                选择我方单位移动；移动后使用下方指令（攻击／魔法／对话／待命）。
+              </p>
             )}
             {forecast && (
               <div className="forecast">

@@ -156,6 +156,8 @@
   background: #000040;
   overflow: hidden;
   position: relative;
+  container-type: size;
+  container-name: battle-stage;
 }
 
 /* Gaiden CRT: map fills the frame; side panels become a compact overlay. */
@@ -163,6 +165,25 @@
   .battle__main {
     grid-template-columns: 1fr;
   }
+}
+
+.battle__cmd-strip {
+  position: absolute;
+  left: 0.35rem;
+  bottom: 0.35rem;
+  z-index: 9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: min(70%, 320px);
+  padding: 0.35rem;
+  background: var(--nes-blue);
+  border: 2px solid var(--nes-ink);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.battle__cmd-strip .battle__btn:disabled {
+  opacity: 0.35;
 }
 
 .battle__side {

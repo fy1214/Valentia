@@ -130,6 +130,42 @@ export function canPromote(state: RosterUnitState): boolean {
   return promoteTargets(state).length > 0;
 }
 
+/**
+ * Gaiden shrine gates: villager careers at Mila statues/shrines;
+ * Fear Shrine for Myrmidon↔Dread / Dread↔Villager; Celica priestess→princess at Mila.
+ */
+export function promoteAllowedAt(
+  hubId: string,
+  classId: string,
+  characterId?: string,
+): boolean {
+  const id = hubId.toLowerCase();
+  const atFear = id.includes("fear");
+  const atMila =
+    id.includes("mila") ||
+    id.includes("statue") ||
+    id.includes("shrine") ||
+    id.includes("temple") ||
+    id === "celica-start" ||
+    id === "alm-start" ||
+    id === "merge-ready" ||
+    id.includes("hub");
+  if (classId === "villager") return atMila || atFear;
+  if (classId === "myrmidon" || classId === "dread_fighter") return atFear;
+  if (classId === "priestess" || characterId === "celica") {
+    return id.includes("mila") || id.includes("statue");
+  }
+  // Generic first-tier promotions: any cleared shrine / statue / castle hub.
+  return (
+    atMila ||
+    id.includes("castle") ||
+    id.includes("fort") ||
+    id.includes("gate") ||
+    id.includes("bastion") ||
+    id.includes("throne")
+  );
+}
+
 export function promote(
   state: RosterUnitState,
   targetClassId?: string,

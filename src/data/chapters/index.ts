@@ -21,7 +21,8 @@ function almParty(spots: [number, number][]) {
 }
 
 function celicaParty(spots: [number, number][]) {
-  const ids = ["celica", "mae", "boey", "genny", "saber"] as const;
+  // Gaiden: Saber is hired at Novis Port (hub), not a free fifth starter.
+  const ids = ["celica", "mae", "boey", "genny"] as const;
   return ids.map((id, i) => {
     const [x, y] = spots[i] ?? spots[spots.length - 1]!;
     return unitFromCharacter(id, "player", x, y);
@@ -774,6 +775,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 7],
         [5, 7],
       ]),
+      // Saber waits on the coast if not yet hired at Novis — Talk to recruit.
+      unitFromCharacter("saber", "enemy", 6, 6),
       ...foes([
         ["e1", "海盗", "brigand", 12, 2],
         ["e2", "海盗弓", "archer", 14, 3],

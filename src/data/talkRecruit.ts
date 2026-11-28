@@ -23,6 +23,17 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "silque",
     },
   ],
+  "celica-coast": [
+    {
+      enemyId: "saber",
+      speakers: ["celica"],
+      lines: [
+        "赛巴：「港口谈妥了？……刀就借你们用用。」",
+        "「报酬的事，上岸再算。」",
+      ],
+      recruitId: "saber",
+    },
+  ],
   "celica-seabound": [
     {
       enemyId: "atlas",
@@ -181,7 +192,8 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
     },
     {
       enemyId: "zeke",
-      speakers: ["alm", "tatiana"],
+      // Gaiden: Zeke only joins after Tatiana is freed into the army.
+      speakers: ["tatiana"],
       lines: ["杰刚：「……为了塔齐亚娜，我的枪会为你们挥。」"],
       recruitId: "zeke",
     },
@@ -230,6 +242,8 @@ export function matchTalkRule(
     if (r.speakers.length && !r.speakers.includes(speakerId)) return false;
     if (armyIds.includes(r.recruitId)) return false;
     if (isRecruitBlockedByExclusive(r.recruitId, armyIds)) return false;
+    // Zeke: Tatiana must already be in the living army (Gaiden gate).
+    if (r.recruitId === "zeke" && !armyIds.includes("tatiana")) return false;
     return true;
   });
 }

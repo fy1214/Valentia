@@ -164,6 +164,30 @@
   pointer-events: none;
 }
 
+.wmap__status-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  max-height: 55vh;
+  overflow: auto;
+}
+
+.wmap__status-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(248, 248, 248, 0.25);
+}
+
+.wmap__status-row strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
 .wmap__party--left {
   transform: translate(-50%, -50%) scaleX(-1);
 }
