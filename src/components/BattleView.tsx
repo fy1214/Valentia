@@ -59,6 +59,7 @@ import { gainExp, rosterFromCharacter, type StatGainKey } from "../engine/growth
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
 import { DeployView } from "./DeployView";
 import { BattlerSprite } from "./BattlerSprite";
+import { CombatHudSide } from "./CombatHud";
 import { Portrait } from "./Portrait";
 import { UnitSprite } from "./UnitSprite";
 import "./BattleView.css";
@@ -181,6 +182,10 @@ export function BattleView({
     spellId?: string;
     /** Defender tile — NES Gaiden combat floor uses the fight hex. */
     terrain: string;
+    /** Forecast for NES HIT/ATC/DEF strip (bank000 HUD). */
+    hit: number;
+    atc: number;
+    def: number;
   } | null>(null);
   const [log, setLog] = useState<BattleLogEntry[]>([
     { id: 0, text: `${chapter.title} · ${chapter.subtitle}——${map.objective}` },
@@ -491,6 +496,7 @@ export function BattleView({
             defHp: def.hp,
             defMaxHp: def.maxHp,
             terrain: tileAt(map, def.x, def.y) ?? "plains",
+            ...combatHudStats(atk, def, map, playerTurn),
           });
           await wait(180);
           playSfx("hit");
@@ -850,6 +856,7 @@ export function BattleView({
               defHp: previewDef.hp,
               defMaxHp: previewDef.maxHp,
               terrain: tileAt(map, previewDef.x, previewDef.y) ?? "plains",
+              ...combatHudStats(previewAtk, previewDef, map, playerTurn),
             });
           }
           await wait(180);
@@ -898,6 +905,7 @@ export function BattleView({
               defHp: atk.hp,
               defMaxHp: atk.maxHp,
               terrain: tileAt(map, atk.x, atk.y) ?? "plains",
+              ...combatHudStats(def, atk, map, playerTurn),
             });
             await wait(160);
             playSfx("hit");
@@ -1556,25 +1564,29 @@ export function BattleView({
                 name={combatFx.atkName}
                 size={48}
               />
-              <div>
-                <strong>{combatFx.atkName}</strong>
-                <span>{CLASSES[combatFx.atkClass]?.name ?? combatFx.atkClass}</span>
-                <span className="combat-scene__hp">
-                  HP {combatFx.atkHp}/{combatFx.atkMaxHp}
-                  <i style={{ width: `${Math.max(0, (combatFx.atkHp / Math.max(1, combatFx.atkMaxHp)) * 100)}%` }} />
-                </span>
-              </div>
+              <CombatHudSide
+                name={combatFx.atkName}
+                className={CLASSES[combatFx.atkClass]?.name ?? combatFx.atkClass}
+                hp={combatFx.atkHp}
+                maxHp={combatFx.atkMaxHp}
+                hit={combatFx.hit}
+                atc={combatFx.atc}
+                def={combatFx.def}
+                align="left"
+              />
             </div>
             <p className="combat-scene__vs">VS</p>
             <div className={`combat-scene__side combat-scene__side--${combatFx.defTeam}`}>
-              <div>
-                <strong>{combatFx.defName}</strong>
-                <span>{CLASSES[combatFx.defClass]?.name ?? combatFx.defClass}</span>
-                <span className="combat-scene__hp">
-                  HP {combatFx.defHp}/{combatFx.defMaxHp}
-                  <i style={{ width: `${Math.max(0, (combatFx.defHp / Math.max(1, combatFx.defMaxHp)) * 100)}%` }} />
-                </span>
-              </div>
+              <CombatHudSide
+                name={combatFx.defName}
+                className={CLASSES[combatFx.defClass]?.name ?? combatFx.defClass}
+                hp={combatFx.defHp}
+                maxHp={combatFx.defMaxHp}
+                hit={combatFx.hit}
+                atc={combatFx.atc}
+                def={combatFx.def}
+                align="right"
+              />
               <Portrait
                 characterId={combatFx.defId}
                 classId={combatFx.defClass}
@@ -1878,6 +1890,17 @@ function combatStyleFor(unit: BattleUnit): CombatFxStyle {
   if (w.magical || w.kind === "magic") return "magic";
   if (w.kind === "bow") return "bow";
   return "melee";
+}
+
+/** HIT / displayed ATC (forecast dmg) / DEF for the bank000 combat strip. */
+function combatHudStats(
+  atk: BattleUnit,
+  def: BattleUnit,
+  map: Parameters<typeof forecastDamage>[2],
+  playerTurn: number,
+): { hit: number; atc: number; def: number } {
+  const fc = forecastDamage(atk, def, map, playerTurn);
+  return { hit: fc.hit, atc: fc.dmg, def: def.def };
 }
 
 /** NES Gaiden spell projectile palette keyed by weapon id. */

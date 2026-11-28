@@ -1483,6 +1483,7 @@ for (const art of [
   "public/art/portrait-atlas.png",
   "public/art/battler-atlas-player.png",
   "public/art/battler-atlas-enemy.png",
+  "public/art/combat-ui.png",
   "public/art/nes-tileset.png",
   "public/art/nes-buildings.png",
   "public/art/nes-worldtiles.png",
@@ -1494,7 +1495,22 @@ for (const art of [
     process.exit(1);
   }
 }
-console.log("OK art-atlases", 11);
+console.log("OK art-atlases", 12);
+mustInclude(
+  "scripts/build-combat-ui.py",
+  ["bank000", "HIT", "ATC", "DEF"],
+  "combat-ui-bank000-build",
+);
+mustInclude(
+  "src/components/CombatHud.tsx",
+  ["NesDigits", "NesLabel", "combat-ui.png", "HIT"],
+  "combat-hud-component",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["CombatHudSide", "combatHudStats"],
+  "combat-hud-wired",
+);
 
 console.log("OK systems", {
   chapters: chapterIds.length,

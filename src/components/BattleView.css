@@ -1536,3 +1536,71 @@
 .combat-scene__side--enemy .combat-scene__hp i {
   background: #f85858;
 }
+
+/* NES bank000 combat HUD (HIT/ATC/DEF + digit font) */
+.combat-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  color: #f8f8f8;
+  font-family: "Press Start 2P", monospace;
+}
+.combat-hud--right {
+  text-align: right;
+  align-items: flex-end;
+}
+.combat-hud__name {
+  margin: 0;
+  font-size: 0.55rem;
+  color: #f8f8f8;
+  letter-spacing: 0.04em;
+}
+.combat-hud__class {
+  margin: 0;
+  font-size: 0.38rem;
+  color: #c8c8f8;
+}
+.combat-hud__hp {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 0.15rem;
+}
+.combat-hud--right .combat-hud__hp {
+  flex-direction: row-reverse;
+}
+.combat-hud__slash {
+  font-size: 0.45rem;
+  color: #a8a8d8;
+  padding: 0 2px;
+}
+.combat-hud__stats {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.combat-hud__stats li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.combat-hud--right .combat-hud__stats li {
+  flex-direction: row-reverse;
+}
+.nes-digits,
+.nes-label,
+.nes-hp-pips {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.nes-digits i,
+.nes-label i,
+.nes-hp-pips i,
+.nes-heart {
+  display: inline-block;
+}
