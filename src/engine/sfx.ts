@@ -704,8 +704,16 @@ function tickBgm() {
     // NTSC noise period $0C — metallic short-mode hat
     noiseBurst(0.035, 0.011, 2400, "short", { nesPeriod: 12 });
   }
+  if (bgmKind === "map" && bgmStep % 8 === 0) {
+    // Soft DMC footfall on world-map phrase downbeats
+    dmcKick(0.06, 0.012, 10);
+  }
+  if (bgmKind === "title" && bgmStep % 16 === 0) {
+    dmcKick(0.07, 0.014, 11);
+  }
   if (bgmKind === "dungeon" && bgmStep % 8 === 0) {
     noiseBurst(0.12, 0.01, 280, "long", { nesPeriod: 8 });
+    dmcKick(0.1, 0.016, 9);
   }
   if (bgmKind === "ending" && bgmStep % 16 === 8) {
     noiseBurst(0.05, 0.008, 1800, "long", { nesPeriod: 6 });

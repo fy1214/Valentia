@@ -461,6 +461,9 @@ def assemble_cleric_frame(
     for dy in range(2):
         for dx in range(2):
             canvas.paste(tile8(bank, bx + dx, by + dy), (dx * 8, dy * 8))
+    # Dense OAM: stole / collar fold
+    stole = tile8(bank, bx, by + 2 if by + 2 < 32 else by)
+    canvas.paste(stole, (4, 8), stole)
     staff_x = [4, 6, 8, 6][p]
     staff_y = [5, 3, 0, 3][p]
     staff = tile8(bank, 14, 1)
@@ -468,6 +471,8 @@ def assemble_cleric_frame(
     if p >= 2:
         glow = tile8(bank, 15, 1)
         canvas.paste(glow, (max(0, staff_x - 1), max(0, staff_y - 1)), glow)
+        halo = tile8(bank, 14, 0)
+        canvas.paste(halo, (max(0, staff_x - 2), max(0, staff_y - 2)), halo)
     return canvas
 
 
@@ -517,10 +522,15 @@ def assemble_villager_frame(bank: Image.Image, phase: int) -> Image.Image:
         for dx in range(2):
             t = tile8(bank, bx + dx, by + dy)
             canvas.paste(t, (dx * 8, max(0, dy * 8 + bob)), t)
+    # Dense OAM: hat brim / headscarf
+    hat = tile8(bank, 14, 8)
+    canvas.paste(hat, (4, max(0, bob)), hat)
     # Carry sack / tool on late phases
     if p >= 2:
         sack = tile8(bank, 14, 10)
         canvas.paste(sack, (10, max(0, 6 + bob)), sack)
+        tool = tile8(bank, 15, 10)
+        canvas.paste(tool, (0, max(0, 8 + bob)), tool)
     return canvas
 
 

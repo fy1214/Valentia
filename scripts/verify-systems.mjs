@@ -2073,6 +2073,32 @@ mustInclude(
   "dense-oam-cavalry-armor-monster-caster",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "Dense OAM: stole / collar fold",
+    "Dense OAM: hat brim / headscarf",
+  ],
+  "dense-oam-cleric-villager",
+);
+mustInclude(
+  "src/components/TitleScreen.css",
+  [
+    ".title__content",
+    'url("/art/talk-window.png")',
+    "Gaiden title menu chrome",
+  ],
+  "title-talk-window",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
+    'bgmKind === "map" && bgmStep % 8 === 0',
+    'bgmKind === "title" && bgmStep % 16 === 0',
+    "Soft DMC footfall",
+  ],
+  "map-title-dmc",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",
