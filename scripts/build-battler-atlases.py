@@ -252,6 +252,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Senary wingtip spark OAM on flap (full ROM tables still WEAK)
             wingtip = tile8(bank, 14, wing_row)
             canvas.paste(wingtip, (0, max(0, oy)), wingtip)
+            # Septenary wing-root pip OAM on flap (full ROM tables still WEAK)
+            root = tile8(bank, 15, wing_row + 1)
+            canvas.paste(root, (8, max(0, 4 + oy)), root)
     return canvas
 
 
@@ -290,6 +293,9 @@ def assemble_caster_frame(bank: Image.Image, phase: int, witch: bool = False) ->
         # Senary cuff-glint OAM on cast (full ROM tables still WEAK)
         cuff = tile8(bank, 14, 6)
         canvas.paste(cuff, (12, 8), cuff)
+        # Septenary robe-hem pip OAM on cast (full ROM tables still WEAK)
+        hem2 = tile8(bank, 15, 7)
+        canvas.paste(hem2, (2, 14), hem2)
     # Head accent for witch (denser CHR at 14,6)
     if witch:
         hood = tile8(bank, 14, 6)
@@ -346,6 +352,9 @@ def assemble_cavalry_frame(
         # Senary stirrup spark OAM on gallop (full ROM tables still WEAK)
         stirrup = tile8(bank, 14, 20)
         canvas.paste(stirrup, (8, max(0, 12 + bob)), stirrup)
+        # Septenary bit-ring pip OAM on gallop (full ROM tables still WEAK)
+        bit = tile8(bank, 15, 20)
+        canvas.paste(bit, (0, max(0, 6 + bob)), bit)
     return canvas
 
 
@@ -392,6 +401,9 @@ def assemble_armor_frame(
         # Senary greave glint OAM on thrust (full ROM tables still WEAK)
         greave = tile8(bank, 10, 19)
         canvas.paste(greave, (12, 12), greave)
+        # Septenary knee-plate pip OAM on thrust (full ROM tables still WEAK)
+        knee = tile8(bank, 11, 19)
+        canvas.paste(knee, (4, 10), knee)
     return canvas
 
 
@@ -440,6 +452,9 @@ def assemble_monster_frame(
         # Senary claw-edge OAM on lurch (full ROM tables still WEAK)
         edge = tile8(bank, 14, 26)
         canvas.paste(edge, (min(8, 10 + lean), max(0, 12 + bob)), edge)
+        # Septenary spine-ridge pip OAM on lurch (full ROM tables still WEAK)
+        spine = tile8(bank, 15, 26)
+        canvas.paste(spine, (max(0, 2 + lean), max(0, 4 + bob)), spine)
     return canvas
 
 
@@ -491,6 +506,9 @@ def assemble_infantry_frame(
         # Senary hilt-glint OAM on swing (full ROM tables still WEAK)
         hilt = tile8(bank, 14, 4)
         canvas.paste(hilt, (max(0, blade_x - 2), min(8, blade_y + 4)), hilt)
+        # Septenary pommel pip OAM on swing (full ROM tables still WEAK)
+        pommel = tile8(bank, 15, 4)
+        canvas.paste(pommel, (max(0, blade_x), min(8, blade_y + 6)), pommel)
     return canvas
 
 
@@ -536,6 +554,9 @@ def assemble_cleric_frame(
         # Senary halo-rim OAM on raise (full ROM tables still WEAK)
         rim = tile8(bank, 15, 2)
         canvas.paste(rim, (min(8, staff_x + 4), max(0, staff_y - 2)), rim)
+        # Septenary stole pip OAM on raise (full ROM tables still WEAK)
+        stole = tile8(bank, 14, 3)
+        canvas.paste(stole, (2, 6), stole)
     return canvas
 
 
@@ -577,6 +598,9 @@ def assemble_archer_frame(
         # Senary bow-limb OAM on draw (full ROM tables still WEAK)
         limb = tile8(bank, 15, 14)
         canvas.paste(limb, (max(0, 1 + draw), 8), limb)
+        # Septenary quiver pip OAM on draw (full ROM tables still WEAK)
+        quiver = tile8(bank, 14, 15)
+        canvas.paste(quiver, (12, 4), quiver)
     return canvas
 
 
@@ -610,6 +634,9 @@ def assemble_villager_frame(bank: Image.Image, phase: int) -> Image.Image:
         # Senary cuff-dust OAM under carry (full ROM tables still WEAK)
         cuff = tile8(bank, 15, 9)
         canvas.paste(cuff, (4, max(0, 10 + bob)), cuff)
+        # Septenary satchel pip OAM under carry (full ROM tables still WEAK)
+        satchel = tile8(bank, 14, 9)
+        canvas.paste(satchel, (10, max(0, 8 + bob)), satchel)
         tool = tile8(bank, 15, 10)
         canvas.paste(tool, (0, max(0, 8 + bob)), tool)
     return canvas
@@ -675,6 +702,9 @@ def assemble_hurt_flash(
     # Senary impact-ring OAM on hurt (full ROM tables still WEAK)
     ring2 = tile8(flash_bank, 2, 18)
     canvas.paste(ring2, (4, 2), ring2)
+    # Septenary spark-flare pip OAM on hurt (full ROM tables still WEAK)
+    flare = tile8(flash_bank, 0, 20)
+    canvas.paste(flare, (10, 12), flare)
     return canvas
 
 
