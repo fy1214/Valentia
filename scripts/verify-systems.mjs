@@ -1820,6 +1820,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "triangleGateSeconds",
+    "lengthIndex",
+    "Linear + length counters jointly gate",
+  ],
+  "nes-2a03-triangle-length-gate",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepStep",
     "nesPulseTimerFromHz",
     "nesPulseHzFromTimer",
