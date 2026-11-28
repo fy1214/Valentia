@@ -13,6 +13,8 @@ CELL = 16
 PALETTE_TILE = (0, 13)
 # Source ▶ caret glyph (level-up pointer CHR)
 CARET_SRC = (3, 12)
+# Dense secondary caret tip from adjacent UI CHR
+CARET_OVERLAY = (4, 12)
 
 
 def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
@@ -70,10 +72,13 @@ def main() -> None:
     ref = tile8(bank000, *PALETTE_TILE)
     dark, mid, hi = palette_from_ref(ref)
     caret_on = colorize_caret(tile8(bank000, *CARET_SRC), dark, mid, hi)
+    tip = colorize_caret(tile8(bank000, *CARET_OVERLAY), dark, mid, hi)
+    composed = caret_on.copy()
+    composed.paste(tip, (0, 0), tip)
     caret_off = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
     # 2-frame vertical atlas for cmd-caret-blink (on / off)
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
-    atlas.paste(caret_on.resize((CELL, CELL), Image.NEAREST), (4, 4))
+    atlas.paste(composed.resize((CELL, CELL), Image.NEAREST), (4, 4))
     atlas.paste(caret_off, (0, CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
@@ -84,6 +89,7 @@ def main() -> None:
         PALETTE_TILE,
         "cmd-cursor.png",
         "caret",
+        "dense-overlay=True",
         "frames=2",
     )
 

@@ -2140,6 +2140,21 @@ mustInclude(
   "arrow-fx-dense-fletching",
 );
 mustInclude(
+  "scripts/build-map-cursor.py",
+  ["FRAME_ON_OVERLAY", "dense-overlay=True"],
+  "map-cursor-dense-overlay",
+);
+mustInclude(
+  "scripts/build-cmd-cursor.py",
+  ["CARET_OVERLAY", "dense-overlay=True"],
+  "cmd-cursor-dense-overlay",
+);
+mustInclude(
+  "scripts/build-battle-terrain.py",
+  ["FOREST_OVERLAY_CHR", "dense canopy overlay"],
+  "forest-dense-canopy",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",

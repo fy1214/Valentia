@@ -12,6 +12,8 @@ BUILDINGS = ART / "nes-buildings.png"
 # Gaiden battle object CHR — castle / shrine / warp map tiles (bank015 meta16_chr)
 CASTLE_CHR = (1, 10)
 SHRINE_CHR = (2, 8)
+# Dense forest canopy overlay from bank015 (full ROM map OAM unavailable)
+FOREST_OVERLAY_CHR = (0, 8)
 
 # world-landmarks.png pick indices (see build-world-landmarks.py PICKS)
 LANDMARK_VILLAGE = 4
@@ -135,10 +137,14 @@ def main() -> None:
     plains = tile(nes, 0, 3)
     water = tile(nes, 1, 6)
     shrine_tile = meta16_chr(bank15, *SHRINE_CHR)
+    # Dense forest: nes forest base + bank015 canopy overlay
+    forest = tile(nes, 1, 3).copy()
+    canopy = meta16_chr(bank15, *FOREST_OVERLAY_CHR)
+    forest.paste(canopy, (0, 0), canopy)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
         plains,  # 0 plains
-        tile(nes, 1, 3),  # 1 forest
+        forest,  # 1 forest — dense canopy overlay
         tile(world, 0, 10),  # 2 mountain
         compose_fort(plains, landmarks),  # 3 fort — landmark fort icon
         compose_village(plains, landmarks, buildings),  # 4 village — landmark + nes-buildings
