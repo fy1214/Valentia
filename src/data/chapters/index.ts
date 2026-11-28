@@ -854,7 +854,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 7],
         [5, 8],
       ]),
-      unitFromCharacter("nomah", "player", 6, 7),
+      // Nomah tends the temple — Talk (Celica) to recruit (Gaiden).
+      unitFromCharacter("nomah", "enemy", 6, 3),
       ...foes([
         ["e1", "魔女", "witch", 9, 2],
         ["e2", "石像鬼", "gargoyle", 10, 3],

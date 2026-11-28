@@ -468,6 +468,8 @@ mustInclude(
     'recruitId: "atlas"',
     'recruitId: "jesse"',
     'recruitId: "deen"',
+    "celica-mila",
+    'recruitId: "nomah"',
     "celica-dolth",
     'recruitId: "catria"',
     "celica-mila-statue",

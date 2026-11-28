@@ -53,6 +53,14 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "deen",
     },
   ],
+  "celica-mila": [
+    {
+      enemyId: "nomah",
+      speakers: ["celica"],
+      lines: ["诺玛：「神殿不能就此荒废。赛莉卡，让我与你们同行。」"],
+      recruitId: "nomah",
+    },
+  ],
   "celica-dolth": [
     {
       enemyId: "catria",
