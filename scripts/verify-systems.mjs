@@ -2636,6 +2636,17 @@ mustInclude(
   "combat-ui-bank000-build",
 );
 mustInclude(
+  "scripts/build-combat-ui.py",
+  [
+    "HEART_PIP",
+    "CARET_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary heart pip",
+    "Dense tertiary caret edge pip",
+  ],
+  "combat-ui-tertiary-pip",
+);
+mustInclude(
   "src/components/CombatHud.tsx",
   ["NesDigits", "NesLabel", "LevelUpPanel", "HIT"],
   "combat-hud-component",

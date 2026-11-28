@@ -71,6 +71,10 @@ def main() -> None:
 
     digits = [to_white(tile8(bank, tx, 6)) for tx in range(10)]
     heart = to_red(tile8(bank, 13, 14))
+    # Dense tertiary heart pip — hand-placed; full ROM HUD OAM still WEAK
+    HEART_PIP = (12, 14)
+    heart_pip = to_red(tile8(bank, *HEART_PIP))
+    heart.paste(heart_pip, (0, 0), heart_pip)
     pip = to_white(tile8(bank, 0, 14))
     pip_empty = to_white(tile8(bank, 1, 14))
 
@@ -81,6 +85,10 @@ def main() -> None:
 
     # Level-up: caret from row12 (stat-up markers ~tx 3-5), kanji 守速技, 兵, EX
     caret = to_lime(tile8(bank, 3, 12))
+    # Dense tertiary caret edge pip
+    CARET_PIP = (4, 12)
+    caret_pip = to_lime(tile8(bank, *CARET_PIP))
+    caret.paste(caret_pip, (1, 0), caret_pip)
     kan_def = to_white(tile8(bank, 0, 15))  # 守
     kan_spd = to_white(tile8(bank, 1, 15))  # 速
     kan_skl = to_white(tile8(bank, 2, 15))  # 技
@@ -99,7 +107,10 @@ def main() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
-    print(f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} rows={ROWS} (NES bank000 HUD)")
+    print(
+        f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} rows={ROWS} "
+        "(NES bank000 HUD) tertiary-pip=True"
+    )
 
 
 if __name__ == "__main__":
