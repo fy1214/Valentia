@@ -2117,6 +2117,19 @@ mustInclude(
   "deploy-talk-window",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesPulseUltrasonicMute",
+    "nesPulseUltrasonicMute(nesPulseTimerFromHz(freq))",
+  ],
+  "pulse-ultrasonic-mute",
+);
+mustInclude(
+  "scripts/build-spell-fx.py",
+  ["FRAME_OVERLAY", "dense-overlay=True"],
+  "spell-fx-dense-overlay",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",

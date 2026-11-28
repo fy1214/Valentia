@@ -174,9 +174,14 @@ export type NesSweep = {
   pulse1?: boolean;
 };
 
-/** NES timer period from Hz: f = CPU / (16 × (t+1)). */
+/** NES timer period from Hz: f = CPU / (16 × (t+1)). Raw — may be &lt; 8. */
 export function nesPulseTimerFromHz(freq: number): number {
-  return Math.max(8, Math.round(NES_CPU_NTSC_HZ / (16 * Math.max(1, freq)) - 1));
+  return Math.round(NES_CPU_NTSC_HZ / (16 * Math.max(1, freq)) - 1);
+}
+
+/** Hardware ultrasonic mute when pulse timer &lt; 8 (or overflow &gt; $7FF). */
+export function nesPulseUltrasonicMute(timer: number): boolean {
+  return timer < 8 || timer > 0x7ff;
 }
 
 /** Hz from NES pulse timer period. */
@@ -270,6 +275,8 @@ function pulse(
 ) {
   const ac = audio();
   if (!ac || freq <= 0) return;
+  // 2A03 pulse channel is silent when the timer period is &lt; 8
+  if (nesPulseUltrasonicMute(nesPulseTimerFromHz(freq))) return;
   const t0 = ac.currentTime;
   const osc = ac.createOscillator();
   const g = ac.createGain();

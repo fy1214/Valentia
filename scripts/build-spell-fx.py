@@ -24,6 +24,17 @@ FRAME_SRC = [
     ("bank008", 4, 5),
 ]
 
+# Dense CHR overlays (second meta pasted with alpha) — still hand-placed
+# when full ROM spell OAM tables are unavailable.
+FRAME_OVERLAY = [
+    ("bank001", 6, 12),
+    ("bank001", 7, 12),
+    ("bank008", 0, 2),
+    ("bank008", 3, 2),
+    ("bank008", 5, 5),
+    ("bank008", 6, 5),
+]
+
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
     "fire": ((120, 32, 8), (248, 104, 24), (248, 208, 48)),
@@ -78,10 +89,18 @@ def colorize(
 def main() -> None:
     banks: dict[str, Image.Image] = {}
     frames: list[Image.Image] = []
-    for bank, mx, my in FRAME_SRC:
+    for i, (bank, mx, my) in enumerate(FRAME_SRC):
         if bank not in banks:
             banks[bank] = Image.open(ART / f"{bank}.png").convert("RGBA")
-        frames.append(meta16(banks[bank], mx, my))
+        base = meta16(banks[bank], mx, my)
+        # Dense overlay: second CHR meta composited for Gaiden-er spell body
+        ob, ox, oy = FRAME_OVERLAY[i]
+        if ob not in banks:
+            banks[ob] = Image.open(ART / f"{ob}.png").convert("RGBA")
+        overlay = meta16(banks[ob], ox, oy)
+        composed = base.copy()
+        composed.paste(overlay, (0, 0), overlay)
+        frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
     for row, name in enumerate(PALETTES):
@@ -92,7 +111,7 @@ def main() -> None:
     atlas.save(OUT)
     print(
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
-        f"palettes={len(PALETTES)} frames={FRAMES} bank008=impact"
+        f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True bank008=impact"
     )
 
 
