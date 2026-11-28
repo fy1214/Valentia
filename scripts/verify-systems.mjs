@@ -2155,6 +2155,15 @@ mustInclude(
   "forest-dense-canopy",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "type NoiseOpts",
+    "Stepped volume envelope like the 2A03 noise envelope unit",
+    "lengthIndex: 2",
+  ],
+  "noise-envelope-length",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["combat-scene__hit-spark", 'kind="spark"'],
   "combat-hit-spark",
