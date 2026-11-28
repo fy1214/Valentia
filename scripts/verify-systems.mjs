@@ -1801,7 +1801,15 @@ mustInclude(
 );
 mustInclude(
   "src/engine/sfx.ts",
-  ["lfsrNoise", "noiseLfsrLong", "0x7fff", "0x7f"],
+  [
+    "lfsrNoise",
+    "noiseLfsrLong",
+    "0x7fff",
+    "$400E bit 7",
+    "bit6",
+    "modeBit",
+    "short LFSR tap (bit0 ⊕ bit6)",
+  ],
   "nes-lfsr-noise",
 );
 mustInclude(
