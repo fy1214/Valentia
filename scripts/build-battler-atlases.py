@@ -328,6 +328,9 @@ def assemble_cavalry_frame(
         # Quaternary hoof spark OAM under gallop (full ROM tables still WEAK)
         hoof = tile8(bank, 14, 19)
         canvas.paste(hoof, (12, max(0, 12 + bob)), hoof)
+        # Quinary mane flash OAM on gallop (full ROM tables still WEAK)
+        flash = tile8(bank, 15, 19)
+        canvas.paste(flash, (4, max(0, bob)), flash)
     return canvas
 
 
@@ -368,6 +371,9 @@ def assemble_armor_frame(
         # Quaternary crest flash OAM on thrust (full ROM tables still WEAK)
         crest = tile8(bank, 10, 18)
         canvas.paste(crest, (12, 0), crest)
+        # Quinary pauldron spark OAM on thrust (full ROM tables still WEAK)
+        pad = tile8(bank, 11, 18)
+        canvas.paste(pad, (0, 0), pad)
     return canvas
 
 
@@ -455,6 +461,9 @@ def assemble_infantry_frame(
         # Quaternary foot-dust OAM under swing (full ROM tables still WEAK)
         dust = tile8(bank, 15, 4)
         canvas.paste(dust, (0, 12), dust)
+        # Quinary blade-trail OAM on swing (full ROM tables still WEAK)
+        trail = tile8(bank, 15, 3)
+        canvas.paste(trail, (min(8, blade_x + 6), max(0, blade_y + 1)), trail)
     return canvas
 
 
@@ -615,6 +624,9 @@ def assemble_hurt_flash(
     # Quaternary impact dust — denser hurt OAM (full ROM tables still WEAK)
     dust = tile8(flash_bank, 1, 18)
     canvas.paste(dust, (1, 12), dust)
+    # Quinary recoil shard OAM on hurt (full ROM tables still WEAK)
+    shard = tile8(flash_bank, 0, 18)
+    canvas.paste(shard, (12, 6), shard)
     return canvas
 
 

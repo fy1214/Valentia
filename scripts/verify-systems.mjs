@@ -2214,6 +2214,10 @@ mustInclude(
     "Quaternary bless-spark OAM on raise",
     "Quaternary bowtip glint OAM on draw",
     "Quaternary step-dust OAM under carry",
+    "Quinary mane flash OAM on gallop",
+    "Quinary pauldron spark OAM on thrust",
+    "Quinary blade-trail OAM on swing",
+    "Quinary recoil shard OAM on hurt",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
@@ -2233,6 +2237,8 @@ mustInclude(
     "bank002 slash/flash OAM pips",
     "Quaternary impact dust",
     "Quaternary foot-dust OAM under swing",
+    "Quinary recoil shard OAM on hurt",
+    "Quinary blade-trail OAM on swing",
   ],
   "dense-oam-hurt-flash",
 );
