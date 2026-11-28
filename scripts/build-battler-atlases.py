@@ -261,6 +261,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Nonary keel pip OAM on flap (full ROM tables still WEAK)
             keel = tile8(bank, 15, wing_row)
             canvas.paste(keel, (12, max(0, 6 + oy)), keel)
+            # Denary pinion pip OAM on flap (full ROM tables still WEAK)
+            pinion = tile8(bank, 14, wing_row)
+            canvas.paste(pinion, (0, max(0, 2 + oy)), pinion)
     return canvas
 
 
@@ -308,6 +311,9 @@ def assemble_caster_frame(bank: Image.Image, phase: int, witch: bool = False) ->
         # Nonary staff-base pip OAM on cast (full ROM tables still WEAK)
         base = tile8(bank, 15, 6)
         canvas.paste(base, (4, 10), base)
+        # Denary orb-core pip OAM on cast (full ROM tables still WEAK)
+        core = tile8(bank, 14, 4)
+        canvas.paste(core, (8, 2), core)
     # Head accent for witch (denser CHR at 14,6)
     if witch:
         hood = tile8(bank, 14, 6)
@@ -373,6 +379,9 @@ def assemble_cavalry_frame(
         # Nonary stirrup pip OAM on gallop (full ROM tables still WEAK)
         stirrup = tile8(bank, 15, 21)
         canvas.paste(stirrup, (2, max(0, 10 + bob)), stirrup)
+        # Denary bit-ring pip OAM on gallop (full ROM tables still WEAK)
+        bit = tile8(bank, 14, 20)
+        canvas.paste(bit, (12, max(0, 2 + bob)), bit)
     return canvas
 
 
@@ -428,6 +437,9 @@ def assemble_armor_frame(
         # Nonary greave pip OAM on thrust (full ROM tables still WEAK)
         greave = tile8(bank, 8, 19)
         canvas.paste(greave, (12, 10), greave)
+        # Denary plackart pip OAM on thrust (full ROM tables still WEAK)
+        plack = tile8(bank, 9, 18)
+        canvas.paste(plack, (4, 4), plack)
     return canvas
 
 
@@ -485,6 +497,9 @@ def assemble_monster_frame(
         # Nonary fang pip OAM on lurch (full ROM tables still WEAK)
         fang = tile8(bank, 15, 27)
         canvas.paste(fang, (max(0, 4 + lean), max(0, 2 + bob)), fang)
+        # Denary claw pip OAM on lurch (full ROM tables still WEAK)
+        claw = tile8(bank, 14, 26)
+        canvas.paste(claw, (max(0, lean), max(0, 12 + bob)), claw)
     return canvas
 
 
@@ -545,6 +560,9 @@ def assemble_infantry_frame(
         # Nonary ricasso pip OAM on swing (full ROM tables still WEAK)
         ricasso = tile8(bank, 12, 4)
         canvas.paste(ricasso, (max(0, blade_x), min(8, blade_y + 4)), ricasso)
+        # Denary fuller pip OAM on swing (full ROM tables still WEAK)
+        fuller = tile8(bank, 13, 5)
+        canvas.paste(fuller, (max(0, blade_x + 4), min(8, blade_y)), fuller)
     return canvas
 
 
@@ -599,6 +617,9 @@ def assemble_cleric_frame(
         # Nonary page-curl pip OAM on raise (full ROM tables still WEAK)
         page = tile8(bank, 14, 3)
         canvas.paste(page, (2, 8), page)
+        # Denary spine pip OAM on raise (full ROM tables still WEAK)
+        spine = tile8(bank, 15, 2)
+        canvas.paste(spine, (8, 4), spine)
     return canvas
 
 
@@ -649,6 +670,9 @@ def assemble_archer_frame(
         # Nonary quiver-lip pip OAM on draw (full ROM tables still WEAK)
         lip = tile8(bank, 12, 15)
         canvas.paste(lip, (12, 10), lip)
+        # Denary fletch pip OAM on draw (full ROM tables still WEAK)
+        fletch = tile8(bank, 13, 14)
+        canvas.paste(fletch, (max(0, draw), 8), fletch)
     return canvas
 
 
@@ -691,6 +715,9 @@ def assemble_villager_frame(bank: Image.Image, phase: int) -> Image.Image:
         # Nonary sack-seam pip OAM under carry (full ROM tables still WEAK)
         seam = tile8(bank, 12, 9)
         canvas.paste(seam, (10, max(0, 8 + bob)), seam)
+        # Denary hitch pip OAM under carry (full ROM tables still WEAK)
+        hitch = tile8(bank, 13, 8)
+        canvas.paste(hitch, (4, max(0, bob)), hitch)
         tool = tile8(bank, 15, 10)
         canvas.paste(tool, (0, max(0, 8 + bob)), tool)
     return canvas
@@ -765,6 +792,9 @@ def assemble_hurt_flash(
     # Nonary welt pip OAM on hurt (full ROM tables still WEAK)
     welt = tile8(flash_bank, 2, 20)
     canvas.paste(welt, (8, 0), welt)
+    # Denary scrape pip OAM on hurt (full ROM tables still WEAK)
+    scrape = tile8(flash_bank, 0, 19)
+    canvas.paste(scrape, (12, 8), scrape)
     return canvas
 
 
@@ -943,6 +973,7 @@ def main() -> None:
     print(
         "wrote battler atlases 6-frame (idle/windup/mid/strike/recover/hurt)",
         "nonary-keel-welt-pip=True",
+        "denary-pinion-scrape-pip=True",
         "cell",
         CELL,
         "bank000",

@@ -2513,6 +2513,9 @@ mustInclude(
     "Nonary keel pip OAM on flap",
     "Nonary welt pip OAM on hurt",
     "nonary-keel-welt-pip=True",
+    "Denary pinion pip OAM on flap",
+    "Denary scrape pip OAM on hurt",
+    "denary-pinion-scrape-pip=True",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
