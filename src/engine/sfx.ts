@@ -1464,6 +1464,18 @@ export function nesDmcSampleMute(
   return !loop && (bitsRemaining | 0) <= 0;
 }
 
+/**
+ * DMC channel mute gate: silenced when the sample has finished (non-loop) or
+ * the channel enable bit is clear. Still WEAK vs authentic NSF — no IRQ/DMA.
+ */
+export function nesDmcChannelMute(
+  bitsRemaining: number,
+  loop = false,
+  enabled = true,
+): boolean {
+  return !enabled || nesDmcSampleMute(bitsRemaining, loop);
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,

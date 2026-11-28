@@ -1957,6 +1957,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesDmcChannelMute",
+    "nesDmcSampleMute",
+    "enabled",
+  ],
+  "nes-2a03-dmc-channel-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesPulseChannelMute",
     "nesPulseUltrasonicMute",
     "nesLengthChannelMute",
