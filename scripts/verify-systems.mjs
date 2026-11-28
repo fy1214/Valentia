@@ -2454,6 +2454,16 @@ mustInclude(
   "portraits-unique-32-no-pad",
 );
 mustInclude(
+  "scripts/build-portraits.py",
+  [
+    "tertiary-pip=True",
+    "Dense tertiary hair/edge pip",
+    "Dense tertiary shoulder pip",
+    "full ROM talk-face OAM still WEAK",
+  ],
+  "portraits-tertiary-pip",
+);
+mustInclude(
   "scripts/build-arrow-fx.py",
   ["bank003", "ARROW_TILES", "arrow-fx.png"],
   "arrow-fx-bank003-build",

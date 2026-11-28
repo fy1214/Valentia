@@ -43,6 +43,10 @@ def assemble_face(im: Image.Image, mx: int, my: int, tw: int, th: int) -> Image.
     for dy in range(th):
         for dx in range(tw):
             out.paste(meta16(im, mx + dx, my + dy), (dx * 16, dy * 16))
+    # Dense tertiary hair/edge pip from neighbor meta row
+    # (hand-placed; full ROM talk-face OAM still WEAK)
+    pip = meta16(im, mx, max(0, my - 1))
+    out.paste(pip.crop((0, 0, 16, 8)), (tw * 8 - 8, 0), pip.crop((0, 0, 16, 8)))
     return out
 
 
@@ -51,6 +55,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     for dy in range(2):
         for dx in range(2):
             out.paste(meta16(im, mx + dx, my + dy), (dx * 16, dy * 16))
+    # Dense tertiary shoulder pip for bank010/009 faces
+    pip = meta16(im, mx + 1, my + 1)
+    out.paste(pip.crop((0, 8, 16, 16)), (16, 24), pip.crop((0, 8, 16, 16)))
     return out
 
 
@@ -153,7 +160,7 @@ def main() -> None:
     print(
         f"wrote {out.name} slots=32 unique "
         f"celica@{CELICA_SLOT} saber@{SABER_SLOT} alm@{ALM_SLOT} lukas@{LUKAS_SLOT} "
-        f"bank003+009+010"
+        f"bank003+009+010 tertiary-pip=True"
     )
 
 
