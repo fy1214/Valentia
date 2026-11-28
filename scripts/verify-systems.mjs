@@ -1821,6 +1821,18 @@ mustInclude(
   "caster-32-oam-assemble",
 );
 mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    "CAVALRY_32",
+    "assemble_cavalry_frame",
+    '"cavalier"',
+    '"paladin"',
+    '"gold_knight"',
+    '"bow_knight"',
+  ],
+  "cavalry-32-oam-assemble",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".battle__cmd-strip",
