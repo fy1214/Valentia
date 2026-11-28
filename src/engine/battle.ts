@@ -541,6 +541,29 @@ export function jedahBarrierUp(unit: BattleUnit, playerTurn: number): boolean {
   return playerTurn % 4 !== 0;
 }
 
+/** NES Gaiden final boss. */
+export function isDumaUnit(unit: BattleUnit): boolean {
+  return !!unit.boss && (unit.name === "杜马" || unit.characterId === "duma");
+}
+
+/** Falchion / Nosferatu pierce Duma's seal when HP < 52. */
+export function piercesDumaSeal(weaponId: string): boolean {
+  return weaponId === "falchion" || weaponId === "nosferatu";
+}
+
+/**
+ * When Duma's HP is already below 52 at combat start, non-pierce attacks
+ * are sealed (deal nothing; attacker still suffers the counter).
+ */
+export function dumaAttackSealed(
+  defender: BattleUnit,
+  weaponId: string,
+): boolean {
+  if (!isDumaUnit(defender)) return false;
+  if (defender.hp >= 52) return false;
+  return !piercesDumaSeal(weaponId);
+}
+
 export function forecastDamage(
   attacker: BattleUnit,
   defender: BattleUnit,
@@ -591,6 +614,10 @@ export function forecastDamage(
     !wpn.setHpToOne
   ) {
     dmg = 1;
+  }
+  // NES Gaiden Duma: when HP < 52, only Falchion / Nosferatu deal damage.
+  if (dumaAttackSealed(defender, wpn.id)) {
+    dmg = 0;
   }
   let hit = hitRate(attacker, defender, tile);
   // Hexlock Shield: enemy black magic hits at 10%
@@ -786,7 +813,24 @@ export function resolveAttack(
     }
   };
 
-  const { double } = forecastDamage(attacker, defender, map);
+  const atkWpn = equippedWeapon(attacker);
+  const sealed = dumaAttackSealed(defender, atkWpn.id);
+  if (sealed) {
+    log.push({
+      id: nextId(),
+      text: `${attacker.name} 的攻击被封印了！（杜马 HP<52 需法尔西昂／リザイア）`,
+    });
+    // Sealed strikes deal nothing, but Duma still counters.
+    if (defender.alive && attacker.alive) {
+      const dist =
+        Math.abs(attacker.x - defender.x) + Math.abs(attacker.y - defender.y);
+      const [minR, maxR] = defender.attackRange;
+      if (dist >= minR && dist <= maxR) strike(defender, attacker);
+    }
+    return;
+  }
+
+  const { double } = forecastDamage(attacker, defender, map, playerTurn);
   strike(attacker, defender, triangle);
   if (defender.alive && attacker.alive) {
     const dist = Math.abs(attacker.x - defender.x) + Math.abs(attacker.y - defender.y);
@@ -955,6 +999,18 @@ export function applyRingPassives(
         log.push({
           id: nextId(),
           text: `${u.name} 的${wpn.name}恢复了 ${u.hp - before} HP`,
+        });
+      }
+    }
+    // NES Gaiden Duma: recovers 5 HP at phase start (40 if critically low).
+    if (isDumaUnit(u) && u.hp < u.maxHp) {
+      const amount = u.hp < 20 ? 40 : 5;
+      const before = u.hp;
+      u.hp = Math.min(u.maxHp, u.hp + amount);
+      if (u.hp > before) {
+        log.push({
+          id: nextId(),
+          text: `${u.name} 恢复了 ${u.hp - before} HP`,
         });
       }
     }

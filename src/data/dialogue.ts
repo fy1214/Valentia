@@ -183,6 +183,13 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
   ],
   "final-duma": [
     {
+      speaker: "杜马",
+      lines: [
+        "力量……才是真理……",
+        "HP 低于 52 时，唯有法尔西昂能打破封印。",
+      ],
+    },
+    {
       speaker: "杰达",
       lines: [
         "不知杜马之力的蠢货……",
@@ -192,7 +199,7 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     {
       speaker: "阿尔姆",
       portraitId: "alm",
-      lines: ["杜马……瓦伦西亚的苦难到此为止。"],
+      lines: ["杜马……瓦伦西亚的苦难到此为止。法尔西昂在此！"],
     },
     {
       speaker: "赛莉卡",
@@ -218,14 +225,20 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     {
       speaker: "阿尔姆",
       portraitId: "alm",
-      lines: ["杜马之门……没有回头路了。"],
+      lines: [
+        "杜马之门……没有回头路了。",
+        "穿过这扇门，就是邪神的领域。",
+      ],
     },
   ],
   "celica-dragons-maw": [
     {
       speaker: "赛莉卡",
       portraitId: "celica",
-      lines: ["龙之口……死灵龙的巢穴。", "带上勇气前进。"],
+      lines: [
+        "龙之口……死灵龙的巢穴。",
+        "没有天使之力很难取胜——带上勇气前进。",
+      ],
     },
   ],
   "merge-ready": [
@@ -274,6 +287,10 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
     },
   ],
   "alm-northern-gate": [
+    {
+      speaker: "斯雷德",
+      lines: ["死吧，叛军！德塞大人的骑兵会冲散你们！"],
+    },
     {
       speaker: "克莱夫",
       portraitId: "clive",

@@ -109,7 +109,9 @@ function clearChapter(chapter) {
       return { ok: false, turns: 0, why: "player_spawn_blocked:"+u.id+"@"+u.x+","+u.y };
     }
   }
-  let units = spawnChapterUnits(chapter, seedRoster(chapter));
+  // Grant Falchion for Act 5 Duma seal (NES: only Falchion / Nosferatu below 52 HP).
+  const gear = { alm: "falchion" };
+  let units = spawnChapterUnits(chapter, seedRoster(chapter), gear);
   // Apply boost to battle units without roster ids too
   units = units.map((u) =>
     u.team === "player"

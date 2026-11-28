@@ -1237,7 +1237,12 @@ export function BattleView({
             <p className="battle__hud-stats">
               预估 {forecast.dmg === 0 && hoverUnit?.boss && hoverUnit.name === "杰达"
                 ? "0（杰达结界）"
-                : forecast.dmg}
+                : forecast.dmg === 0 &&
+                    hoverUnit?.boss &&
+                    hoverUnit.name === "杜马" &&
+                    hoverUnit.hp < 52
+                  ? "0（攻击被封印）"
+                  : forecast.dmg}
               {forecast.double ? "×2" : ""} · 命中 {forecast.hit}% · 必杀{" "}
               {forecast.crit}%
             </p>

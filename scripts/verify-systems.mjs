@@ -653,6 +653,23 @@ mustInclude(
   "jedah-gaiden-barrier",
 );
 mustInclude(
+  "src/engine/battle.ts",
+  [
+    "dumaAttackSealed",
+    "piercesDumaSeal",
+    "isDumaUnit",
+    "攻击被封印了",
+    "falchion",
+    "nosferatu",
+  ],
+  "duma-gaiden-seal",
+);
+mustInclude(
+  "src/data/chapters/index.ts",
+  ["maxHp: 182", "NES Gaiden Fell God"],
+  "duma-nes-hp",
+);
+mustInclude(
   "src/data/weapons.ts",
   ["phaseRegen: 5", "selfHurt: true", "hpCost", "No durability"],
   "gaiden-weapon-quirks",
