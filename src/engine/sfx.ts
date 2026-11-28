@@ -1549,6 +1549,38 @@ export function nesApuHighpassAlpha(cutoffHz: number, sampleRate: number): numbe
   return Math.exp((-2 * Math.PI * fc) / sr);
 }
 
+/** First-order low-pass filter state (NESdev ~14 kHz reconstruction stage). */
+export type NesApuLowpassState = { prevOut: number };
+
+export function nesApuLowpassInit(): NesApuLowpassState {
+  return { prevOut: 0 };
+}
+
+/**
+ * One-pole low-pass step: y[n] = y[n-1] + α·(x[n] − y[n-1]).
+ * α = 1 − exp(-2π·fc/fs); use nesApuLowpassAlpha. Still WEAK vs authentic NSF —
+ * no ROM-matched filter chain / cartridge path.
+ */
+export function nesApuLowpassStep(
+  sample: number,
+  state: NesApuLowpassState,
+  alpha: number,
+): number {
+  const y = state.prevOut + alpha * (sample - state.prevOut);
+  state.prevOut = y;
+  return y;
+}
+
+/**
+ * Low-pass coefficient for cutoff Hz at sampleRate. NTSC APU path uses ~14 kHz
+ * after the dual high-pass stages (Blargg). Still WEAK vs authentic NSF.
+ */
+export function nesApuLowpassAlpha(cutoffHz: number, sampleRate: number): number {
+  const fc = Math.max(1, cutoffHz);
+  const sr = Math.max(1, sampleRate);
+  return 1 - Math.exp((-2 * Math.PI * fc) / sr);
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
