@@ -170,6 +170,20 @@ export function nesTriangleLinearClockStep(
  * Bit 5 = length halt / envelope loop, bit 4 = constant volume,
  * bits 0–3 = volume / envelope period. Still WEAK vs authentic NSF.
  */
+/**
+ * One triangle wave sequencer clock (2A03). The hardware walks a 32-step
+ * ascending/descending ramp (15…0…15). Returns the next step index and the
+ * 4-bit DAC level. Still WEAK vs authentic NSF — no ROM pitch tables.
+ */
+export function nesTriangleSequencerClockStep(
+  step: number,
+): { step: number; level: number } {
+  const s = ((step | 0) % 32 + 32) % 32;
+  const next = (s + 1) % 32;
+  const level = s < 16 ? 15 - s : s - 16;
+  return { step: next, level };
+}
+
 export function nesNoiseWrite400C(reg: number): {
   lengthHalt: boolean;
   constantVolume: boolean;
