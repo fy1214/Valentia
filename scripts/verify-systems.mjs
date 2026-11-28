@@ -2026,6 +2026,17 @@ mustInclude(
   "dmc-kick-channel",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "DmcOpts",
+    "irqSilence",
+    "$4010 bit 6",
+    "IRQ path: hold silence",
+    "Still WEAK vs authentic Gaiden NSF",
+  ],
+  "nes-2a03-dmc-loop-irq",
+);
+mustInclude(
   "src/components/BattleView.css",
   [
     ".combat-hud",
