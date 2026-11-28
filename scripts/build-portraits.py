@@ -118,6 +118,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     # Tridecary brow-glint pip — denser face OAM (full ROM tables still WEAK)
     brow_glint = meta16(im, mx + 1, my).crop((8, 0, 16, 8))
     out.paste(brow_glint, (8, 0), brow_glint)
+    # Tetradecary nose-glint pip — denser face OAM (full ROM tables still WEAK)
+    nose_glint = meta16(im, mx + 1, my + 1).crop((8, 0, 16, 8))
+    out.paste(nose_glint, (12, 12), nose_glint)
     return out
 
 
@@ -223,7 +226,7 @@ def main() -> None:
         f"bank003+009+010 tertiary-pip=True quaternary-cheek-pip=True "
         f"quinary-temple-jaw-pip=True senary-chin-ear-pip=True "
         f"septenary-brow-collar-pip=True octonary-nose-cheek-pip=True "
-        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True undenary-chin-flare-pip=True duodenary-cheek-glint-pip=True tridecary-brow-glint-pip=True"
+        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True undenary-chin-flare-pip=True duodenary-cheek-glint-pip=True tridecary-brow-glint-pip=True tetradecary-nose-glint-pip=True"
     )
 
 
