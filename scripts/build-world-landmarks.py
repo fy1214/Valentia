@@ -70,12 +70,21 @@ def main() -> None:
             )
             se = right.crop((CELL // 2, 0, CELL, CELL // 2))
             composed.paste(se, (CELL // 2, 0), se)
+            # Septenary SW mid pip from neighbor column left-1
+            # (denser overworld OAM; full ROM landmark tables still WEAK)
+            sw_gx = max(0, gx + t - 2)
+            sw_src = im.crop(
+                (sw_gx * CELL, gy * CELL, (sw_gx + 1) * CELL, (gy + 1) * CELL)
+            )
+            sw = sw_src.crop((0, CELL // 2, CELL // 2, CELL))
+            composed.paste(sw, (0, CELL // 2), sw)
             atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
         "dense-overlay=True tertiary-pip=True quaternary-side-pip=True "
-        "quinary-nw-corner-pip=True senary-se-mid-pip=True"
+        "quinary-nw-corner-pip=True senary-se-mid-pip=True "
+        "septenary-sw-mid-pip=True"
     )
 
 

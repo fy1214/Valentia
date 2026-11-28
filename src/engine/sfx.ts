@@ -475,6 +475,36 @@ export function nesLengthSeconds(index: number): number {
 }
 
 /**
+ * One envelope-unit decay step (2A03). Decay level is 0–15; when the start
+ * flag is set the next clock reloads to 15. Constant-volume mode skips decay
+ * (returns the volume nibble unchanged). Loop/halt reloads to 15 at 0.
+ * Still WEAK vs authentic NSF — no CPU-side envelope divider period tables.
+ */
+export function nesEnvelopeDecayStep(
+  level: number,
+  opts: {
+    startFlag?: boolean;
+    constantVolume?: boolean;
+    volume?: number;
+    lengthHalt?: boolean;
+  } = {},
+): { level: number; startFlag: false } {
+  if (opts.constantVolume) {
+    return { level: (opts.volume ?? 0) & 0x0f, startFlag: false };
+  }
+  if (opts.startFlag) {
+    return { level: 15, startFlag: false };
+  }
+  let next = Math.max(0, Math.min(15, level | 0));
+  if (next > 0) {
+    next -= 1;
+  } else if (opts.lengthHalt) {
+    next = 15;
+  }
+  return { level: next, startFlag: false };
+}
+
+/**
  * Map $4003 / $4007 / $400B / $400F bits 3–7 to a length-counter table index.
  * Hardware loads NES_LENGTH_COUNTER[index] on the write (and sets envelope
  * start on pulse/noise). Still WEAK vs authentic NSF phrase tables.

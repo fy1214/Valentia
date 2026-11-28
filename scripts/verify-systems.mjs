@@ -1860,6 +1860,18 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesEnvelopeDecayStep",
+    "constantVolume",
+    "startFlag",
+    "lengthHalt",
+    "level: 15",
+  ],
+  "nes-2a03-envelope-decay-step",
+);
+
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesPulseDutyFromReg",
     "$4000 bits 6–7",
     "0→12.5%",
@@ -2730,6 +2742,8 @@ mustInclude(
     "quinary-nw-corner-pip=True",
     "Senary SE mid pip",
     "senary-se-mid-pip=True",
+    "Septenary SW mid pip from neighbor",
+    "septenary-sw-mid-pip=True",
   ],
   "world-landmarks-tertiary-pip",
 );
