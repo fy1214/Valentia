@@ -1884,6 +1884,9 @@ mustInclude(
     "linearReload",
     "linReload",
     "no volume envelope",
+    "$4008 bit 7",
+    "linearControl",
+    "linear counter holds (no countdown silence)",
   ],
   "nes-2a03-triangle-linear-counter",
 );
@@ -1893,6 +1896,7 @@ mustInclude(
     "triangleGateSeconds",
     "lengthIndex",
     "Linear + length counters jointly gate",
+    "Title/map pads hold $4008 bit 7",
   ],
   "nes-2a03-triangle-length-gate",
 );
