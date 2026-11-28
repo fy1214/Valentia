@@ -1233,6 +1233,7 @@ mustInclude(
     "Denary trailing-heel pip OAM",
     "Denary wait-cuisse pip OAM",
     "denary-heel-cuisse-pip=True",
+    "undenary-knee-greave-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );

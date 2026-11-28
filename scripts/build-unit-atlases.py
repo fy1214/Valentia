@@ -95,6 +95,9 @@ def dense_walk_meta(bank: Image.Image, mx: int, my: int, bob: int) -> Image.Imag
         # Denary trailing-heel pip OAM under walk bob (full ROM tables still WEAK)
         heel2 = tile8(bank, mx * 2 + 1, my * 2 + 1)
         out.paste(heel2, (2, max(0, 12 + bob)), heel2)
+        # Undenary leading-knee pip OAM under walk bob (full ROM tables still WEAK)
+        knee = tile8(bank, mx * 2, my * 2 + 1)
+        out.paste(knee, (8, max(0, 8 + bob)), knee)
     return out
 
 
@@ -148,6 +151,10 @@ def build_frame(
                 cuisse = tile8(bank, mx * 2 + 1, my * 2 + 1)
                 cuisse_dim = colorize(cuisse, (40, 40, 48))
                 shadowed.paste(cuisse_dim, (8, 10), cuisse_dim)
+                # Undenary wait-greave pip OAM (full ROM wait OAM still WEAK)
+                greave = tile8(bank, mx * 2, my * 2 + 1)
+                greave_dim = colorize(greave, (32, 32, 40))
+                shadowed.paste(greave_dim, (2, 12), greave_dim)
                 colored = shadowed
             row.paste(colored, (i * CELL, 0))
             i += 1
@@ -180,7 +187,8 @@ def main() -> None:
         BANK_B.name if BANK_B.exists() else "bank012",
         "wait-shadow=True "
         "nonary-hip-gorget-pip=True "
-        "denary-heel-cuisse-pip=True",
+        "denary-heel-cuisse-pip=True "
+        "undenary-knee-greave-pip=True",
     )
 
 
