@@ -38,6 +38,16 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       gold: 40,
       fullHeal: true,
     },
+    {
+      id: "silque-rescue",
+      title: "被困的僧侣",
+      lines: [
+        "丝尔珂：「谢谢你们……我是丝尔珂。」",
+        "「请允许我同行——米拉与你同在。」",
+      ],
+      recruit: "silque",
+      fullHeal: true,
+    },
   ],
   "alm-ram-valley": [
     {
