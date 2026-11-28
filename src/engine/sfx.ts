@@ -279,6 +279,12 @@ type PulseOpts = {
   constantVolume?: boolean;
   /** $4000 bits 0–3 — volume / envelope period (0–15). */
   volume?: number;
+  /**
+   * Envelope start flag — set by a $4003 length-counter write. On the next
+   * envelope clock the decay level reloads to 15 (then clears). Default true
+   * so each new note starts at full volume like hardware. Still WEAK vs NSF.
+   */
+  envelopeStart?: boolean;
 };
 
 /**
@@ -499,6 +505,8 @@ function pulse(
     // Decay stepped on frame-sequencer envelope clocks (~240 Hz quarter-frames)
     const qf = 1 / NES_FRAME_SEQUENCER_HZ;
     const maxSteps = Math.max(1, Math.floor(gate / qf));
+    // $4003 write sets the envelope start flag (reload to 15 on next clock)
+    let startFlag = opts.envelopeStart !== false;
     let level = amp;
     let t = t0;
     g.gain.setValueAtTime(0.0001, t0);
@@ -507,7 +515,11 @@ function pulse(
       const clocks = frameSequencerClocks();
       t += qf;
       if (clocks.envelope) {
-        if (opts.lengthHalt) {
+        if (startFlag) {
+          // Envelope start: reload decay level to full (hardware $4003 path)
+          level = amp;
+          startFlag = false;
+        } else if (opts.lengthHalt) {
           // Envelope loop: reload to start volume instead of decaying out
           level = amp;
         } else {
@@ -570,6 +582,12 @@ type NoiseOpts = {
   constantVolume?: boolean;
   /** $400C bits 0–3 — volume / envelope period (0–15). */
   volume?: number;
+  /**
+   * Envelope start flag — set by a $400F length-counter write. On the next
+   * envelope clock the decay level reloads to 15 (then clears). Default true.
+   * Still WEAK vs NSF.
+   */
+  envelopeStart?: boolean;
   /**
    * $400E bit 7 — noise mode. When set, LFSR uses the short (bit6) tap
    * for metallic hats; clears to long (bit1) tap. Still WEAK vs NSF.
@@ -649,6 +667,8 @@ function noiseBurst(
     // Decay stepped on frame-sequencer envelope clocks (~240 Hz) like pulse
     const qf = 1 / NES_FRAME_SEQUENCER_HZ;
     const maxSteps = Math.max(1, Math.floor(gate / qf));
+    // $400F write sets the envelope start flag (reload to 15 on next clock)
+    let startFlag = opts.envelopeStart !== false;
     let level = amp;
     let t = t0;
     g.gain.setValueAtTime(0.0001, t0);
@@ -657,7 +677,11 @@ function noiseBurst(
       const clocks = frameSequencerClocks();
       t += qf;
       if (clocks.envelope) {
-        if (opts.lengthHalt) {
+        if (startFlag) {
+          // Envelope start: reload decay level to full (hardware $400F path)
+          level = amp;
+          startFlag = false;
+        } else if (opts.lengthHalt) {
           // Noise envelope loop under $400C bit 5 halt
           level = amp;
         } else {

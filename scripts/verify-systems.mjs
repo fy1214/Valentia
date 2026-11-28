@@ -1839,6 +1839,10 @@ mustInclude(
     'envelope: "decay"',
     'envelope: "sustain"',
     "stepped decay",
+    "envelopeStart",
+    "$4003 write sets the envelope start flag",
+    "Envelope start: reload decay level to full",
+    "$400F write sets the envelope start flag",
   ],
   "nes-2a03-pulse-envelope-sweep",
 );
