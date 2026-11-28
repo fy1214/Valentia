@@ -1552,8 +1552,26 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["SlashFx", "combat-dmg", "NesDigits", "combat-dmg--miss", "MISS"],
+  [
+    "SlashFx",
+    "combat-dmg",
+    "NesDigits",
+    "combat-dmg--miss",
+    "MISS",
+    "willDouble",
+    "swing:",
+    "combat-double",
+  ],
   "combat-slash-dmg",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
+  [
+    '"fighter": ("bank001", (0, 0)',
+    '"brigand": ("bank001", (0, 2)',
+    '"priestess": ("bank002", (5, 2)',
+  ],
+  "battler-unique-class-frames",
 );
 mustInclude(
   "src/engine/battle.ts",

@@ -191,6 +191,10 @@ export function BattleView({
     def: number;
     /** Resolved first-strike popup (set after resolveAttack). */
     popup?: { miss: boolean; crit: boolean; dmg: number };
+    /** Gaiden double attack — second swing when AS gap ≥ 4. */
+    double?: boolean;
+    /** 1 or 2 — remounts strike FX for a second swing. */
+    swing?: number;
   } | null>(null);
   const [log, setLog] = useState<BattleLogEntry[]>([
     { id: 0, text: `${chapter.title} · ${chapter.subtitle}——${map.objective}` },
@@ -486,6 +490,7 @@ export function BattleView({
           const enemyBossQuote = bossBattleQuoteFor(atk);
           if (enemyBossQuote) pushLog(`「${atk.name}」${enemyBossQuote}`);
           const hud = combatHudStats(atk, def, map, playerTurn);
+          const willDouble = forecastDamage(atk, def, map, playerTurn).double;
           setCombatFx({
             atkId: atk.id,
             defId: def.id,
@@ -502,9 +507,23 @@ export function BattleView({
             defHp: def.hp,
             defMaxHp: def.maxHp,
             terrain: tileAt(map, def.x, def.y) ?? "plains",
+            double: willDouble,
+            swing: 1,
             ...hud,
           });
           await wait(180);
+          if (cancelled) {
+            setCombatFx(null);
+            return;
+          }
+          playSfx("hit");
+          await wait(combatStyleFor(atk) === "melee" ? 420 : 480);
+          if (willDouble) {
+            setCombatFx((fx) => (fx ? { ...fx, swing: 2, popup: undefined } : fx));
+            await wait(60);
+            playSfx("hit");
+            await wait(combatStyleFor(atk) === "melee" ? 420 : 480);
+          }
           if (cancelled) {
             setCombatFx(null);
             return;
@@ -523,7 +542,7 @@ export function BattleView({
             next,
             playerTurn,
           );
-          playSfx(strike.miss ? "miss" : strike.crit ? "crit" : "hit");
+          playSfx(strike.miss ? "miss" : strike.crit ? "crit" : "ok");
           setCombatFx((fx) =>
             fx
               ? {
@@ -538,7 +557,7 @@ export function BattleView({
                 }
               : fx,
           );
-          await wait(combatStyleFor(atk) === "melee" ? 520 : 600);
+          await wait(480);
           if (defWasAlive && !def.alive && def.classId === "cantor") {
             dismissCantorSummons(next, def.id, entries, () => nid++);
           }
@@ -864,6 +883,10 @@ export function BattleView({
         void (async () => {
           const previewAtk = unitsRef.current.find((u) => u.id === atkId);
           const previewDef = unitsRef.current.find((u) => u.id === defId);
+          const willDouble =
+            previewAtk && previewDef
+              ? forecastDamage(previewAtk, previewDef, map, playerTurn).double
+              : false;
           if (previewAtk && previewDef) {
             const bq = bossBattleQuoteFor(previewDef);
             if (bq) pushLog(`「${previewDef.name}」${bq}`);
@@ -884,10 +907,26 @@ export function BattleView({
               defHp: previewDef.hp,
               defMaxHp: previewDef.maxHp,
               terrain: tileAt(map, previewDef.x, previewDef.y) ?? "plains",
+              double: willDouble,
+              swing: 1,
               ...combatHudStats(previewAtk, previewDef, map, playerTurn),
             });
           }
           await wait(180);
+          playSfx("hit");
+          await wait(
+            previewAtk && combatStyleFor(previewAtk) !== "melee" ? 480 : 420,
+          );
+          if (willDouble) {
+            setCombatFx((fx) =>
+              fx ? { ...fx, swing: 2, popup: undefined } : fx,
+            );
+            await wait(60);
+            playSfx("hit");
+            await wait(
+              previewAtk && combatStyleFor(previewAtk) !== "melee" ? 480 : 420,
+            );
+          }
           const next = unitsRef.current.map((u) => ({ ...u }));
           const atk = next.find((u) => u.id === atkId);
           const def = next.find((u) => u.id === defId);
@@ -911,7 +950,7 @@ export function BattleView({
             next,
             playerTurn,
           );
-          playSfx(strike.miss ? "miss" : strike.crit ? "crit" : "hit");
+          playSfx(strike.miss ? "miss" : strike.crit ? "crit" : "ok");
           setCombatFx((fx) =>
             fx
               ? {
@@ -926,9 +965,7 @@ export function BattleView({
                 }
               : fx,
           );
-          await wait(
-            previewAtk && combatStyleFor(previewAtk) !== "melee" ? 600 : 520,
-          );
+          await wait(480);
           if (wasAlive && !def.alive && def.classId === "cantor") {
             dismissCantorSummons(next, def.id, entries, () => nid++);
           }
@@ -1601,6 +1638,7 @@ export function BattleView({
               aria-hidden
             />
             <BattlerSprite
+              key={`atk-${combatFx.swing ?? 1}`}
               classId={combatFx.atkClass}
               team={combatFx.atkTeam}
               striking={combatFx.style === "melee" || combatFx.style === "bow"}
@@ -1608,24 +1646,32 @@ export function BattleView({
             />
             {combatFx.style === "magic" ? (
               <SpellFx
+                key={`spell-${combatFx.swing ?? 1}`}
                 palette={spellPalette(combatFx.spellId)}
                 size={56}
                 className="combat-scene__spell-fx"
               />
             ) : (
               <SlashFx
+                key={`slash-${combatFx.swing ?? 1}`}
                 kind={combatFx.style === "bow" ? "bow" : "melee"}
                 size={56}
                 className="combat-scene__slash-fx"
               />
             )}
             <BattlerSprite
+              key={`def-${combatFx.swing ?? 1}`}
               classId={combatFx.defClass}
               team={combatFx.defTeam}
               faceLeft
               hitFlash
               size={96}
             />
+            {combatFx.double ? (
+              <span className="combat-double" aria-hidden>
+                ×{combatFx.swing ?? 1}
+              </span>
+            ) : null}
             <span
               className={`combat-dmg${
                 combatFx.popup?.miss

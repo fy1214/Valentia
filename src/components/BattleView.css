@@ -1233,6 +1233,19 @@
   filter: brightness(1.35) saturate(1.4);
 }
 
+.combat-double {
+  position: absolute !important;
+  left: 50%;
+  top: 12%;
+  z-index: 4 !important;
+  transform: translateX(-50%);
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55rem;
+  color: #f8d030;
+  text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000;
+  pointer-events: none;
+}
+
 @keyframes combat-dmg-pop {
   0% {
     opacity: 0;
