@@ -2209,6 +2209,15 @@ mustInclude(
   "cmd-cursor-dense-overlay",
 );
 mustInclude(
+  "scripts/build-cmd-cursor.py",
+  [
+    "CARET_PIP",
+    "tertiary-pip=True",
+    "Dense tertiary caret edge pip",
+  ],
+  "cmd-cursor-tertiary-pip",
+);
+mustInclude(
   "scripts/build-battle-terrain.py",
   ["FOREST_OVERLAY_CHR", "dense canopy overlay"],
   "forest-dense-canopy",

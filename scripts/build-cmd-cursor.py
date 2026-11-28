@@ -15,6 +15,8 @@ PALETTE_TILE = (0, 13)
 CARET_SRC = (3, 12)
 # Dense secondary caret tip from adjacent UI CHR
 CARET_OVERLAY = (4, 12)
+# Tertiary caret edge pip — hand-placed; full ROM UI OAM still WEAK
+CARET_PIP = (5, 12)
 
 
 def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
@@ -73,8 +75,11 @@ def main() -> None:
     dark, mid, hi = palette_from_ref(ref)
     caret_on = colorize_caret(tile8(bank000, *CARET_SRC), dark, mid, hi)
     tip = colorize_caret(tile8(bank000, *CARET_OVERLAY), dark, mid, hi)
+    pip = colorize_caret(tile8(bank000, *CARET_PIP), dark, mid, hi)
     composed = caret_on.copy()
     composed.paste(tip, (0, 0), tip)
+    # Dense tertiary caret edge pip (brightens ▶ blink)
+    composed.paste(pip, (1, 0), pip)
     caret_off = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
     # 2-frame vertical atlas for cmd-caret-blink (on / off)
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
@@ -90,6 +95,7 @@ def main() -> None:
         "cmd-cursor.png",
         "caret",
         "dense-overlay=True",
+        "tertiary-pip=True",
         "frames=2",
     )
 
