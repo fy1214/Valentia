@@ -1499,8 +1499,13 @@ for (const art of [
 console.log("OK art-atlases", 13);
 mustInclude(
   "scripts/build-portraits.py",
-  ["bank003", "ALM_SLOT", "CELICA_SLOT"],
-  "portraits-bank003-heroes",
+  ["bank010", "ALM_SLOT", "CELICA_SLOT", "SABER_SLOT"],
+  "portraits-bank010-heroes",
+);
+mustInclude(
+  "src/data/portraits.ts",
+  ["celica: 0", "saber: 1", "alm: 2"],
+  "portrait-index-heroes",
 );
 mustInclude(
   "scripts/build-spell-fx.py",

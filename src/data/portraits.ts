@@ -4,14 +4,15 @@ export const PORTRAIT_CELL = 32;
 export const PORTRAIT_COUNT = 32;
 
 /**
- * Character → atlas index. Indices cycle NES CHR faces from bank009/010.
- * Order prioritizes protagonists and early-route cast.
+ * Character → atlas index. Slots 0–3 are bank010 hero row
+ * (Celica, Saber, Alm, Lukas-like) from scripts/build-portraits.py.
  */
 export const PORTRAIT_INDEX: Record<string, number> = {
-  celica: 2,
-  alm: 3,
-  nomah: 1,
-  lukas: 4,
+  celica: 0,
+  saber: 1,
+  alm: 2,
+  lukas: 3,
+  nomah: 4,
   gray: 5,
   tobin: 6,
   kliff: 7,
@@ -23,8 +24,7 @@ export const PORTRAIT_INDEX: Record<string, number> = {
   mathilda: 13,
   mae: 14,
   boey: 15,
-  genny: 0,
-  saber: 16,
+  genny: 16,
   kamui: 17,
   valbar: 18,
   leo: 19,
@@ -44,28 +44,28 @@ export const PORTRAIT_INDEX: Record<string, number> = {
 
 /** Generic enemy / boss faces by class archetype. */
 export const CLASS_PORTRAIT: Record<string, number> = {
-  soldier: 4,
-  knight: 11,
+  soldier: 3,
+  knight: 3,
   baron: 31,
-  mercenary: 16,
+  mercenary: 1,
   fighter: 5,
   archer: 6,
   cavalier: 10,
   mage_m: 27,
   mage_f: 22,
   mage: 27,
-  sage: 1,
+  sage: 4,
   witch: 22,
-  cantor: 1,
+  cantor: 4,
   gargoyle: 23,
   deathgoyle: 23,
   necrodragon: 30,
   mogall: 28,
   cleric: 8,
   saint: 29,
-  priestess: 2,
-  princess: 2,
-  hero: 3,
+  priestess: 0,
+  princess: 0,
+  hero: 2,
   dread_fighter: 23,
 };
 
@@ -79,5 +79,5 @@ export function portraitIndexFor(
   if (classId && classId in CLASS_PORTRAIT) {
     return CLASS_PORTRAIT[classId]!;
   }
-  return 4;
+  return 3;
 }

@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Rebuild public/art/portrait-atlas.png from NES CHR portraits.
 
-Base faces: bank009/010 (32 slots).
-Protagonist overrides: bank003 large Alm/Celica faces (NES Gaiden).
+Slot map (must match src/data/portraits.ts):
+  0 Celica  — bank010 (0,0)
+  1 Saber   — bank010 (2,0)
+  2 Alm     — bank010 (4,0)
+  3 Lukas   — bank010 (6,0)
+  4+        — remaining bank010/009 faces in scan order
 """
 from pathlib import Path
 from PIL import Image
@@ -10,9 +14,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "public/art/chr"
 
-# Must match src/data/portraits.ts indices.
-ALM_SLOT = 3
-CELICA_SLOT = 2
+CELICA_SLOT = 0
+SABER_SLOT = 1
+ALM_SLOT = 2
+LUKAS_SLOT = 3
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -68,20 +73,29 @@ def colorize(sprite: Image.Image) -> Image.Image:
 
 
 def main() -> None:
-    ordered: list[Image.Image] = []
-    for bi in (10, 9):
-        b = Image.open(ART / f"bank{bi:03d}.png").convert("RGBA")
+    b10 = Image.open(ART / "bank010.png").convert("RGBA")
+    b09 = Image.open(ART / "bank009.png").convert("RGBA")
+
+    # Hero row first so indices 0–3 stay stable for portraits.ts
+    ordered: list[Image.Image] = [
+        colorize(portrait32(b10, 0, 0)),  # Celica
+        colorize(portrait32(b10, 2, 0)),  # Saber
+        colorize(portrait32(b10, 4, 0)),  # Alm
+        colorize(portrait32(b10, 6, 0)),  # Lukas-like knight
+    ]
+
+    # Fill remaining from bank010 row2 then bank009
+    for im in (b10, b09):
         for my in (0, 2):
             for mx in range(0, 8, 2):
-                ordered.append(colorize(portrait32(b, mx, my)))
+                face = colorize(portrait32(im, mx, my))
+                # skip duplicates of the hero row already placed from b10 my=0
+                if im is b10 and my == 0:
+                    continue
+                ordered.append(face)
+
     while len(ordered) < 32:
         ordered.append(ordered[len(ordered) % 16])
-
-    # bank003 rows 12–15: Celica (left) + Alm (right) cinematic faces
-    b3 = Image.open(ART / "bank003.png").convert("RGBA")
-    # Celica ~ metas (0,12); Alm ~ (4,12) — 2×2 of 16px metas → 32×32
-    ordered[CELICA_SLOT] = colorize(portrait32(b3, 0, 12))
-    ordered[ALM_SLOT] = colorize(portrait32(b3, 4, 12))
 
     atlas = Image.new("RGBA", (32 * 32, 32), (0, 0, 0, 0))
     for i, p in enumerate(ordered[:32]):
@@ -89,7 +103,8 @@ def main() -> None:
     out = ROOT / "public/art/portrait-atlas.png"
     atlas.save(out)
     print(
-        f"wrote {out.name} slots=32 alm@{ALM_SLOT} celica@{CELICA_SLOT} from bank003"
+        f"wrote {out.name} slots=32 "
+        f"celica@{CELICA_SLOT} saber@{SABER_SLOT} alm@{ALM_SLOT} lukas@{LUKAS_SLOT}"
     )
 
 
