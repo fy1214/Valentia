@@ -420,6 +420,54 @@ export const CHAPTER_OPENINGS: Record<string, DialogueBeat[]> = {
       lines: ["门后就是邪神。", "我们一起。"],
     },
   ],
+  "celica-coast": [
+    {
+      speaker: "赛莉卡",
+      portraitId: "celica",
+      lines: ["索菲亚海岸……海盗封锁了航路。", "我们必须打开前往圣地的路。"],
+    },
+  ],
+  "alm-rigel-plains": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["利格尔平原上布满帝国军。", "冲破他们，直取王城。"],
+    },
+  ],
+  "alm-dragons-maw": [
+    {
+      speaker: "迈森",
+      portraitId: "mycen",
+      lines: ["龙之口有死灵龙盘踞。", "阿尔姆，握紧法尔西昂。"],
+    },
+  ],
+  "alm-border": [
+    {
+      speaker: "阿尔姆",
+      portraitId: "alm",
+      lines: ["国境线……过了这里，就再也回不去索菲亚了。", "为了赛莉卡，也为了大家。"],
+    },
+  ],
+  "alm-secret-shrine": [
+    {
+      speaker: "丝尔珂",
+      portraitId: "silque",
+      lines: ["秘密神殿回应勇者的祈祷。", "愿米拉赐福于你们。"],
+    },
+  ],
+  "celica-arena": [
+    {
+      speaker: "赛巴",
+      portraitId: "saber",
+      lines: ["竞技场只认胜负。", "赢了有赏金——别丢命就行。"],
+    },
+  ],
+  "overworld-skirmish": [
+    {
+      speaker: "斥候",
+      lines: ["游荡敌军出现了！", "消灭他们，保护附近的村庄。"],
+    },
+  ],
 };
 
 /** Spoken when a unit is defeated (bosses get priority boss quotes). */
@@ -445,6 +493,17 @@ export const DEATH_QUOTES: Record<string, string> = {
   delthea: "哥哥……",
   zeke: "塔齐亚娜……",
   tatiana: "杰刚……",
+  nomah: "赛莉卡……教团……拜托了……",
+  kamui: "……刀……折了……",
+  valbar: "雷欧……卡缪……拜托……",
+  leo: "巴尔博……先走一步……",
+  atlas: "……兄弟……抱歉……",
+  jesse: "……佣金……免了……",
+  sonya: "……有趣……就到这……",
+  deen: "……刀刃……已钝……",
+  catria: "艾丝特……姐姐……",
+  palla: "艾丝特……卡秋娅……",
+  est: "姐姐……对不起……",
 };
 
 export const BOSS_QUOTES: Record<string, string> = {

@@ -500,15 +500,29 @@
 }
 
 .deploy {
-  max-width: min(520px, 94vw);
+  max-width: min(420px, 94vw);
   max-height: min(86vh, 720px);
   overflow: auto;
+  background: #000080 !important;
+  border: 4px solid #f8f8f8 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 0 !important;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
+}
+
+.deploy h2 {
+  font-family: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+  color: #f8d030;
 }
 
 .deploy__hint {
   margin: 0.35rem 0 0.75rem;
-  color: rgba(228, 238, 230, 0.72);
-  font-size: 0.9rem;
+  color: #c8c8f8;
+  font-size: 0.48rem;
+  line-height: 1.55;
 }
 
 .deploy__list {
@@ -516,21 +530,22 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .deploy__row {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 0.65rem;
+  gap: 0.5rem;
   align-items: center;
-  padding: 0.35rem 0.45rem;
-  border: 1px solid rgba(228, 238, 230, 0.12);
+  padding: 0.3rem 0.4rem;
+  border: 2px solid #f8f8f8;
+  background: transparent;
 }
 
 .deploy__row--on {
-  border-color: rgba(212, 175, 55, 0.55);
-  background: rgba(212, 175, 55, 0.08);
+  border-color: #f8d030;
+  background: rgba(248, 208, 48, 0.12);
 }
 
 .deploy__meta {
@@ -539,20 +554,23 @@
 }
 
 .deploy__meta strong {
-  font-weight: 600;
+  font-weight: 400;
+  font-size: 0.52rem;
+  color: #f8f8f8;
 }
 
 .deploy__meta span {
-  font-size: 0.82rem;
-  color: rgba(228, 238, 230, 0.65);
+  font-size: 0.42rem;
+  color: #c8c8f8;
+  line-height: 1.4;
 }
 
 .deploy__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.45rem;
   justify-content: flex-end;
-  margin-top: 1rem;
+  margin-top: 0.85rem;
 }
 
 .unit__hp {
@@ -1191,7 +1209,9 @@
 }
 .battle__modal h2 {
   color: #f8d030 !important;
-  font-family: "Schibsted Grotesk", system-ui, sans-serif !important;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace !important;
+  font-size: 0.7rem !important;
+  font-weight: 400 !important;
 }
 .deploy {
   background: #000080;

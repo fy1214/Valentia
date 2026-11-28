@@ -818,6 +818,30 @@ mustInclude(
 );
 mustInclude("src/data/types.ts", ["bags"], "inventory");
 mustInclude("src/data/joins.ts", ["JOIN_LINES", "clair", "saber"], "joins");
+mustInclude(
+  "src/data/dialogue.ts",
+  [
+    "CHAPTER_OPENINGS",
+    '"celica-coast"',
+    '"alm-border"',
+    '"overworld-skirmish"',
+    "DEATH_QUOTES",
+    "est:",
+    "jesse:",
+    "nomah:",
+  ],
+  "dialogue-coverage",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ['"Press Start 2P"', ".deploy", "#000080"],
+  "nes-deploy-chrome",
+);
+mustInclude(
+  "src/components/EndingView.css",
+  ["#000080", "world-map-fe2.png", '"Press Start 2P"'],
+  "nes-ending-chrome",
+);
 mustInclude("src/data/sprites.ts", ["ATLAS_INDEX", "ATLAS_CELL"], "atlas");
 
 const chapters = readFileSync(join(root, "src/data/chapters/index.ts"), "utf8");
