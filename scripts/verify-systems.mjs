@@ -1916,6 +1916,19 @@ mustInclude(
   "nes-2a03-hardware-sweep",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesApuStatusWrite",
+    "nesApuChannelEnabled",
+    "$4015 APU status",
+    "apuStatusEnable",
+    "NES_APU_CHANNEL_BIT",
+    "$4015 bit 4 — DMC enable",
+    "$4015 power-on default",
+  ],
+  "nes-2a03-status-enable",
+);
+mustInclude(
   "scripts/build-battler-atlases.py",
   [
     "bank006",

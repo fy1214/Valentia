@@ -144,6 +144,8 @@ function triangleVibrato(
 ) {
   const ac = audio();
   if (!ac || freq <= 0) return;
+  // $4015 bit 2 — triangle enable
+  if (!nesApuChannelEnabled("triangle")) return;
   // 2A03 triangle channel is silent when the timer period is &lt; 2
   if (nesTriangleUltrasonicMute(nesTriangleTimerFromHz(freq))) return;
   const t0 = ac.currentTime;
@@ -331,6 +333,43 @@ export function getFrameSequencerMode(): FrameSeqMode {
 }
 
 /**
+ * $4015 APU status / channel enable (write). Bits: pulse1=0, pulse2=1,
+ * triangle=2, noise=3, DMC=4. Clearing a bit silences that channel.
+ * Still WEAK vs authentic NSF — no length-counter status reads on $4015 read.
+ */
+export type NesApuChannel =
+  | "pulse1"
+  | "pulse2"
+  | "triangle"
+  | "noise"
+  | "dmc";
+
+const NES_APU_CHANNEL_BIT: Record<NesApuChannel, number> = {
+  pulse1: 0x01,
+  pulse2: 0x02,
+  triangle: 0x04,
+  noise: 0x08,
+  dmc: 0x10,
+};
+
+/** Current $4015 write latch (default: all five channels enabled). */
+let apuStatusEnable = 0x1f;
+
+/** Write $4015 channel-enable mask (bits 0–4). */
+export function nesApuStatusWrite(mask: number) {
+  apuStatusEnable = mask & 0x1f;
+}
+
+/** Read back the last $4015 enable latch (not hardware length/IRQ status). */
+export function nesApuStatusEnable(): number {
+  return apuStatusEnable;
+}
+
+export function nesApuChannelEnabled(ch: NesApuChannel): boolean {
+  return (apuStatusEnable & NES_APU_CHANNEL_BIT[ch]) !== 0;
+}
+
+/**
  * 2A03 pulse: duty PeriodicWave + stepped volume envelope (+ optional sweep).
  * Envelope approximates the APU decay unit (not a linear ADSR).
  * Optional lengthIndex hard-cuts like the hardware length counter.
@@ -344,6 +383,8 @@ function pulse(
 ) {
   const ac = audio();
   if (!ac || freq <= 0) return;
+  // $4015 bit 0/1 — both pulse enables share this synth path
+  if (!nesApuChannelEnabled("pulse1") && !nesApuChannelEnabled("pulse2")) return;
   // 2A03 pulse channel is silent when the timer period is &lt; 8
   if (nesPulseUltrasonicMute(nesPulseTimerFromHz(freq))) return;
   const t0 = ac.currentTime;
@@ -510,6 +551,8 @@ function noiseBurst(
 ) {
   const ac = audio();
   if (!ac) return;
+  // $4015 bit 3 — noise enable
+  if (!nesApuChannelEnabled("noise")) return;
   const opts: NoiseOpts =
     typeof timerPeriod === "object" &&
     timerPeriod !== null &&
@@ -665,6 +708,8 @@ function dmcKick(
 ) {
   const ac = audio();
   if (!ac) return;
+  // $4015 bit 4 — DMC enable
+  if (!nesApuChannelEnabled("dmc")) return;
   const opts: DmcOpts =
     typeof rateIndexOrOpts === "number"
       ? { rateIndex: rateIndexOrOpts }
@@ -792,6 +837,8 @@ export function playSfx(kind: SfxKind) {
 
 export function unlockAudio() {
   audio();
+  // $4015 power-on default — all channels enabled
+  nesApuStatusWrite(0x1f);
 }
 
 /**
