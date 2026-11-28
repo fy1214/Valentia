@@ -36,7 +36,6 @@ def compose_fort(base: Image.Image) -> Image.Image:
     """Keep NES fort silhouette but ensure battlements read as a fort."""
     out = base.copy()
     px = out.load()
-    # Darken crenellations if tile is washed out
     for x in range(16):
         for y in range(0, 4):
             r, g, b, a = px[x, y]
@@ -45,21 +44,63 @@ def compose_fort(base: Image.Image) -> Image.Image:
     return out
 
 
+def compose_swamp(water: Image.Image, plains: Image.Image) -> Image.Image:
+    """Bog: muddy plains with water mottling."""
+    out = plains.copy()
+    wp = water.load()
+    op = out.load()
+    for y in range(16):
+        for x in range(16):
+            if (x + y * 3) % 5 == 0 or (x * 2 + y) % 7 == 0:
+                wr, wg, wb, wa = wp[x, y]
+                if wa:
+                    r, g, b, _ = op[x, y]
+                    op[x, y] = (
+                        (r + wr) // 2,
+                        (g + wg) // 2,
+                        max(0, (b + wb) // 2 - 20),
+                        255,
+                    )
+    return out
+
+
+def compose_warp(base: Image.Image) -> Image.Image:
+    """Warp pad: concentric NES-blue ring on stone."""
+    out = base.copy()
+    px = out.load()
+    blue, white, dark = (48, 80, 200, 255), (248, 248, 248, 255), (16, 24, 64, 255)
+    cx, cy = 7.5, 7.5
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if 5.2 <= d <= 6.4:
+                px[x, y] = white
+            elif 3.5 <= d <= 5.2:
+                px[x, y] = blue
+            elif d <= 2.2:
+                px[x, y] = dark
+    return out
+
+
 def main() -> None:
     nes = Image.open(ART / "nes-tileset.png").convert("RGBA")
     world = Image.open(ART / "nes-worldtiles.png").convert("RGBA")
     bldg = Image.open(ART / "nes-buildings.png").convert("RGBA")
+    plains = tile(nes, 0, 3)
+    water = tile(nes, 1, 6)
     # Index order must match BattleView.css .cell--* positions
     tiles = [
-        tile(nes, 0, 3),  # plains
-        tile(nes, 1, 3),  # forest (twin pines)
-        tile(world, 0, 10),  # mountain
-        compose_fort(tile(world, 1, 8)),  # fort
-        compose_village(tile(nes, 0, 3)),  # village
-        tile(nes, 1, 6),  # water
-        tile(nes, 2, 15),  # sand
-        tile(world, 8, 8),  # castle
-        tile(bldg, 8, 8),  # shrine (stone)
+        plains,  # 0 plains
+        tile(nes, 1, 3),  # 1 forest
+        tile(world, 0, 10),  # 2 mountain
+        compose_fort(tile(world, 1, 8)),  # 3 fort
+        compose_village(plains),  # 4 village
+        water,  # 5 water
+        tile(nes, 2, 15),  # 6 sand
+        tile(world, 8, 8),  # 7 castle
+        tile(bldg, 8, 8),  # 8 shrine
+        compose_swamp(water, plains),  # 9 swamp
+        compose_warp(tile(bldg, 8, 8)),  # 10 warp
     ]
     atlas = Image.new("RGBA", (16 * len(tiles), 16), (0, 0, 0, 0))
     for i, t in enumerate(tiles):

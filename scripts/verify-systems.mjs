@@ -1069,6 +1069,36 @@ mustInclude(
   "nes-ending-chrome",
 );
 mustInclude("src/data/sprites.ts", ["ATLAS_INDEX", "ATLAS_CELL"], "atlas");
+mustInclude(
+  "src/data/sprites.ts",
+  [
+    "fighter: 0",
+    "soldier: 1",
+    "cavalier: 2",
+    "mercenary: 8",
+    "knight: 14",
+    "pegasus_knight: 19",
+    "witch: 21",
+    "bank012",
+  ],
+  "atlas-bank012-class-map",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["--terrain-cols: 11", "calc(9 * var(--cell)", "calc(10 * var(--cell)"],
+  "terrain-swamp-warp-cells",
+);
+// battle-terrain strip must be 11×16 (swamp + warp appended)
+{
+  // PNG IHDR width at bytes 16-19 big-endian
+  const buf = readFileSync(join(root, "public/art/battle-terrain.png"));
+  const width = buf.readUInt32BE(16);
+  if (width < 176) {
+    console.error(`FAIL battle-terrain-width: expected ≥176px (11 tiles), got ${width}`);
+    process.exit(1);
+  }
+  console.log("OK battle-terrain-width", width);
+}
 
 const chapters = readFileSync(join(root, "src/data/chapters/index.ts"), "utf8");
 const chapterIds = [

@@ -26,7 +26,7 @@
   --tile-swamp: #3a4a28;
   /* Ripped NES tilesheet from fe2 maps/ (16×16 cells in 256×256). */
   --nes-tileset: url("/art/nes-tileset.png");
-  /* Curated 9×1 battle terrain strip (scripts/build-battle-terrain.py). */
+  /* Curated 11×1 battle terrain strip (scripts/build-battle-terrain.py). */
   --battle-terrain: url("/art/battle-terrain.png");
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Schibsted Grotesk", system-ui, sans-serif;

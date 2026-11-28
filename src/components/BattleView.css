@@ -298,8 +298,8 @@
   appearance: none;
   -webkit-appearance: none;
   image-rendering: pixelated;
-  /* battle-terrain.png is a 9×1 strip of authentic NES 16px tiles */
-  --terrain-cols: 9;
+  /* battle-terrain.png is an 11×1 strip of authentic NES 16px tiles */
+  --terrain-cols: 11;
   background-image: var(--battle-terrain);
   background-repeat: no-repeat;
   background-size: calc(var(--cell) * var(--terrain-cols)) var(--cell);
@@ -347,10 +347,8 @@
 }
 
 .cell--swamp {
-  /* Reuse sand tile graphic with bog tint until atlas gains a dedicated cell */
   background-color: #3a4a28;
-  background-position: calc(6 * var(--cell) * -1) 0;
-  filter: hue-rotate(55deg) saturate(0.85);
+  background-position: calc(9 * var(--cell) * -1) 0;
 }
 
 .cell--fog {
@@ -391,7 +389,7 @@
 
 .cell--warp {
   background-color: #5a3a78;
-  background-position: calc(8 * var(--cell) * -1) 0;
+  background-position: calc(10 * var(--cell) * -1) 0;
 }
 
 .battle__trade-cols {

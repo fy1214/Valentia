@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build public/art/battler-atlas-{player,enemy}.png — idle + strike per class.
+"""Build public/art/battler-atlas-{player,enemy}.png — idle + strike per atlas slot.
 
-Idle frames: bank012 map-unit metas (class identity).
-Strike frames: FE2 bank001 battle/walk animation metas by archetype,
-falling back to a lunge of the idle sprite when no mapping exists.
+Atlas slot N matches ATLAS_INDEX / bank012 meta N (same as unit atlases).
+Idle: bank012 map-unit meta at that slot.
+Strike: curated bank001 battle frames by class, else a lunge of the idle sprite.
 """
 from pathlib import Path
 from PIL import Image
@@ -14,41 +14,41 @@ BANK01 = ROOT / "public/art/chr/bank001.png"
 CELL = 48
 COUNT = 32
 
-# Class order matches unit atlases / ATLAS_INDEX (0..31)
-CLASS_ORDER = [
-    "soldier",
-    "knight",
-    "mercenary",
-    "cavalier",
-    "paladin",
-    "gold_knight",
-    "archer",
-    "sniper",
-    "mage",
-    "sage",
-    "cleric",
-    "saint",
-    "fighter",
-    "hero",
-    "villager",
-    "baron",
-    "pegasus_knight",
-    "falcon_knight",
-    "priestess",
-    "princess",
-    "myrmidon",
-    "dread_fighter",
-    "bow_knight",
-    "witch",
-    "cantor",
-    "gargoyle",
-    "deathgoyle",
-    "necrodragon",
-    "mogall",
-    "beast",
-    "boss",
-    "lord",
-]
+# Representative class for each bank012 atlas slot (matches src/data/sprites.ts).
+SLOT_CLASS: dict[int, str] = {
+    0: "fighter",
+    1: "soldier",
+    2: "cavalier",
+    3: "paladin",
+    4: "gold_knight",
+    5: "archer",
+    6: "sniper",
+    7: "bow_knight",
+    8: "mercenary",
+    9: "myrmidon",
+    10: "dread_fighter",
+    11: "mage",
+    12: "sage",
+    13: "villager",
+    14: "knight",
+    15: "baron",
+    16: "priestess",
+    17: "cleric",
+    18: "saint",
+    19: "pegasus_knight",
+    20: "falcon_knight",
+    21: "witch",
+    22: "revenant",
+    23: "bonewalker",
+    24: "gargoyle",
+    25: "mogall",
+    26: "brigand",
+    27: "necrodragon",
+    28: "mogall",
+    29: "boss",
+    30: "beast",
+    # 31: terrain scrap — leave empty / reuse boss idle
+}
 
 # bank001 (mx, my) idle / strike metas — curated from CHR dump
 STRIKE_FRAMES: dict[str, tuple[tuple[int, int], tuple[int, int]]] = {
@@ -84,6 +84,9 @@ STRIKE_FRAMES: dict[str, tuple[tuple[int, int], tuple[int, int]]] = {
     "beast": ((0, 12), (4, 12)),
     "boss": ((0, 14), (2, 14)),
     "lord": ((4, 0), (6, 0)),
+    "brigand": ((4, 0), (6, 0)),
+    "revenant": ((0, 12), (2, 12)),
+    "bonewalker": ((4, 0), (6, 0)),
 }
 
 
@@ -145,9 +148,10 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
     bank12 = Image.open(BANK12).convert("RGBA")
     bank01 = Image.open(BANK01).convert("RGBA") if BANK01.exists() else None
     atlas = Image.new("RGBA", (COUNT * CELL, 2 * CELL), (0, 0, 0, 0))
-    for i, name in enumerate(CLASS_ORDER):
-        my, mx = divmod(i, 8)
+    for slot in range(COUNT):
+        mx, my = slot % 8, slot // 8
         idle = meta16(bank12, mx, my)
+        name = SLOT_CLASS.get(slot, "fighter")
         strike = None
         if bank01 and name in STRIKE_FRAMES:
             (_idle_xy, strike_xy) = STRIKE_FRAMES[name]
@@ -160,8 +164,8 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             strike = strike_pose(idle)
         idle_c = colorize(idle, rgb).resize((CELL, CELL), Image.NEAREST)
         strike_c = colorize(strike, rgb).resize((CELL, CELL), Image.NEAREST)
-        atlas.paste(idle_c, (i * CELL, 0))
-        atlas.paste(strike_c, (i * CELL, CELL))
+        atlas.paste(idle_c, (slot * CELL, 0))
+        atlas.paste(strike_c, (slot * CELL, CELL))
     return atlas
 
 
@@ -174,7 +178,7 @@ def main() -> None:
     player.save(out / "battler-atlas-player.png")
     enemy.save(out / "battler-atlas-enemy.png")
     print(
-        "wrote battler atlases idle=bank012 strike=bank001",
+        "wrote battler atlases aligned to bank012 ATLAS_INDEX",
         "cell",
         CELL,
         "bank001",
