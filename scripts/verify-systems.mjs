@@ -1237,6 +1237,7 @@ mustInclude(
     "duodenary-knee-sabaton-pip=True",
     "tridecary-heel-tasset-pip=True",
     "tetradecary-heel-poleyn-pip=True",
+    "quindecary-ankle-cuirass-pip=True",
   ],
   "unit-atlas-wait-shadow",
 );
