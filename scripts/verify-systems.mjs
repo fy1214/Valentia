@@ -3112,6 +3112,10 @@ mustInclude(
     "Senary caret base pip",
     "senary-digit-se-pip=True",
     "senary-caret-base-pip=True",
+    "DIGIT_SW",
+    "septenary-digit-sw-pip=True",
+    "CARET_NE",
+    "septenary-caret-ne-spark-pip=True",
   ],
   "combat-ui-tertiary-pip",
 );
@@ -3188,6 +3192,8 @@ mustInclude(
     "MID_PIP",
     "Senary mid-edge pip",
     "senary-mid-edge-pip=True",
+    "SPARK_PIP",
+    "septenary-corner-spark-pip=True",
   ],
   "talk-window-tertiary-pip",
 );
