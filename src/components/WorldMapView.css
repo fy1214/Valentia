@@ -134,6 +134,36 @@
   opacity: 0.85;
 }
 
+.wmap__party--marauder {
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.wmap__party--marauder-near {
+  outline: 1px solid #f8f800;
+  outline-offset: 1px;
+}
+
+.wmap__party-tag--enemy {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  margin-top: 2px;
+  font-size: 8px;
+  white-space: nowrap;
+  color: #f8f8f8;
+  text-shadow: 1px 1px 0 #000;
+  pointer-events: none;
+}
+
 .wmap__party--left {
   transform: translate(-50%, -50%) scaleX(-1);
 }

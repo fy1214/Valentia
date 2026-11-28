@@ -193,6 +193,20 @@ export interface CampaignProgress {
   dungeonRooms?: Record<string, string[]>;
   /** Last room visited per dungeon (resume position). */
   dungeonRoomAt?: Record<string, string>;
+  /**
+   * Gaiden overworld turn clock — advances on Rest / entering a location.
+   * Marauding bands spawn from uncleared forts on this cadence.
+   */
+  worldTurn?: number;
+  /** Active marauding enemy bands on the overworld. */
+  marauders?: {
+    id: string;
+    x: number;
+    y: number;
+    chapterId: string;
+    sourceId: string;
+    label: string;
+  }[];
 }
 
 export interface BattleUnit {

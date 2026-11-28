@@ -654,18 +654,37 @@ mustInclude(
     "showParkedOther",
     "armiesMerged",
     "world-map-fe2.png",
+    "restOnWorldMap",
+    "advanceWorldTurn",
+    "nearestMarauder",
+    "休息",
   ],
   "nes-overworld-hud",
 );
 mustInclude(
   "src/components/WorldMapView.css",
-  ["world-map-fe2.png", "wmap__hud", "#000080"],
+  ["world-map-fe2.png", "wmap__hud", "#000080", "wmap__party--marauder"],
   "nes-overworld-css",
 );
 mustInclude(
   "src/data/types.ts",
-  ["mapX?", "mapY?"],
+  ["mapX?", "mapY?", "worldTurn?", "marauders?"],
   "overworld-pos",
+);
+mustInclude(
+  "src/data/marauders.ts",
+  ["MARAUDER_SOURCES", "MARAUDER_CAP", "alm-desaix", "celica-pirate-throne"],
+  "marauder-sources",
+);
+mustInclude(
+  "src/engine/progress.ts",
+  ["advanceWorldTurn", "restOnWorldMap", "clearMarauder", "worldTurn"],
+  "world-turn-clock",
+);
+mustInclude(
+  "src/data/chapters/index.ts",
+  ['"overworld-skirmish"', "游荡敌军"],
+  "overworld-skirmish-chapter",
 );
 mustInclude(
   "src/data/villages.ts",

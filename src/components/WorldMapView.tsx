@@ -17,12 +17,14 @@ import { Portrait } from "./Portrait";
 import { UnitSprite } from "./UnitSprite";
 import {
   addGold,
+  advanceWorldTurn,
   armiesMerged,
   armyForFocus,
   availableNodes,
   goldFor,
   mapPosFor,
   recruitCharacter,
+  restOnWorldMap,
   switchFocusRoute,
   visitHub,
   withMapPos,
@@ -110,6 +112,18 @@ export function WorldMapView({
     return best && best.d <= ENTER_RADIUS ? best : null;
   }, [pos.x, pos.y, available, progress.locationId]);
 
+  const nearestMarauder = useMemo(() => {
+    let best: { id: string; d: number; label: string; chapterId: string } | null =
+      null;
+    for (const m of progress.marauders ?? []) {
+      const d = dist(pos.x, pos.y, m.x, m.y);
+      if (!best || d < best.d) {
+        best = { id: m.id, d, label: m.label, chapterId: m.chapterId };
+      }
+    }
+    return best && best.d <= ENTER_RADIUS ? best : null;
+  }, [pos.x, pos.y, progress.marauders]);
+
   const select = (nodeId: string, fromRoam = false) => {
     const node = CAMPAIGN_NODES[nodeId];
     if (!node) return;
@@ -117,7 +131,11 @@ export function WorldMapView({
     unlockAudio();
     playSfx(fromRoam ? "ok" : "select");
     setPos({ x: node.x, y: node.y });
-    const parked = withMapPos(progressRef.current, node.x, node.y, nodeId);
+    // Entering a landmark advances the Gaiden overworld turn clock.
+    const parked = advanceWorldTurn(
+      withMapPos(progressRef.current, node.x, node.y, nodeId),
+      1,
+    );
 
     if (node.kind === "ending") {
       playSfx("ok");
@@ -150,9 +168,43 @@ export function WorldMapView({
     }
   };
 
+  const engageMarauder = (band: {
+    id: string;
+    chapterId: string;
+  }) => {
+    unlockAudio();
+    playSfx("ok");
+    const parked = withMapPos(
+      progressRef.current,
+      pos.x,
+      pos.y,
+      progressRef.current.locationId,
+    );
+    onProgress(parked);
+    onEnterBattle(band.chapterId, `marauder:${band.id}`);
+  };
+
   const tryEnterNearest = () => {
+    // Prefer engaging a marauding band when standing on one.
+    if (nearestMarauder) {
+      engageMarauder(nearestMarauder);
+      return;
+    }
     if (!nearestOpen) return;
     select(nearestOpen.id, true);
+  };
+
+  const doRest = () => {
+    unlockAudio();
+    playSfx("ok");
+    const parked = withMapPos(
+      progressRef.current,
+      pos.x,
+      pos.y,
+      progressRef.current.locationId,
+    );
+    onProgress(restOnWorldMap(parked));
+    setMenuOpen(false);
   };
 
   useEffect(() => {
@@ -177,6 +229,20 @@ export function WorldMapView({
       if (menuOpen || hubOpen) return;
 
       if (e.key === "Enter" || e.key === " " || e.key === "e" || e.key === "E") {
+        if (nearestMarauder) {
+          e.preventDefault();
+          unlockAudio();
+          playSfx("ok");
+          const parked = withMapPos(
+            progressRef.current,
+            pos.x,
+            pos.y,
+            progressRef.current.locationId,
+          );
+          onProgressRef.current(parked);
+          onEnterBattle(nearestMarauder.chapterId, `marauder:${nearestMarauder.id}`);
+          return;
+        }
         if (nearestOpen) {
           e.preventDefault();
           select(nearestOpen.id, true);
@@ -216,7 +282,7 @@ export function WorldMapView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [nearestOpen, menuOpen, hubOpen]);
+  }, [nearestOpen, nearestMarauder, menuOpen, hubOpen]);
 
   // Persist roam coords when leaving the map screen / unmount
   useEffect(() => {
@@ -283,6 +349,33 @@ export function WorldMapView({
               </button>
             );
           })}
+          {(progress.marauders ?? []).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={[
+                "wmap__party",
+                "wmap__party--marauder",
+                nearestMarauder?.id === m.id ? "wmap__party--marauder-near" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              style={{ left: `${m.x}%`, top: `${m.y}%` }}
+              title={`${m.label} · Enter 交战`}
+              onClick={() => engageMarauder(m)}
+            >
+              <UnitSprite
+                name={m.label}
+                classId="brigand"
+                team="enemy"
+                hp={20}
+                maxHp={20}
+              />
+              <span className="wmap__party-tag wmap__party-tag--enemy">
+                {m.label}
+              </span>
+            </button>
+          ))}
           {showParkedOther && (
             <div
               className={`wmap__party wmap__party--parked wmap__party--${otherRoute}`}
@@ -321,6 +414,9 @@ export function WorldMapView({
 
           {menuOpen && (
             <div className="wmap__menu" role="menu">
+              <button type="button" onClick={doRest}>
+                ▶ 休息（推进回合）
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -551,21 +647,31 @@ export function WorldMapView({
         <footer className="wmap__hud">
           <div className="wmap__hud-row">
             <h2 className="wmap__hud-title">
-              {nearNode?.title ?? here?.title ?? "——"}
+              {nearestMarauder?.label ??
+                nearNode?.title ??
+                here?.title ??
+                "——"}
             </h2>
             <p className="wmap__hud-meta">
+              第{progress.worldTurn ?? 0}回合 ·{" "}
               {progress.focusRoute === "alm" ? "阿尔姆军" : "赛莉卡军"} ·{" "}
               {armyForFocus(progress).length}人 · {goldFor(progress)}G
+              {(progress.marauders?.length ?? 0) > 0
+                ? ` · 游荡${progress.marauders!.length}`
+                : ""}
             </p>
           </div>
           <div className="wmap__hud-cmds">
             <button
               type="button"
               className="wmap__cmd wmap__cmd--go"
-              disabled={!nearestOpen}
+              disabled={!nearestOpen && !nearestMarauder}
               onClick={tryEnterNearest}
             >
-              进入
+              {nearestMarauder ? "交战" : "进入"}
+            </button>
+            <button type="button" className="wmap__cmd" onClick={doRest}>
+              休息
             </button>
             <button
               type="button"
@@ -591,7 +697,7 @@ export function WorldMapView({
             </button>
           </div>
           <p className="wmap__hint">
-            ↑↓←→／WASD 步行 · Enter 进入地点 · Esc 指令（切换军／标题）
+            ↑↓←→／WASD 步行 · Enter 进入／交战 · 休息推进回合 · Esc 指令
           </p>
         </footer>
       </div>

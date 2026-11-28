@@ -174,6 +174,18 @@ export default function App() {
               return;
             }
 
+            // Overworld marauding band: clear the band, gold only, no campaign advance
+            if (battle.nodeId.startsWith("marauder:")) {
+              const marauderId = battle.nodeId.slice("marauder:".length);
+              const marauders = (withRoster.marauders ?? []).filter(
+                (m) => m.id !== marauderId,
+              );
+              persist(addGold({ ...withRoster, marauders }, 60, routePurse));
+              setBattle(null);
+              setScreen("map");
+              return;
+            }
+
             // Dungeon room battle: mid rooms return to roam; clearRoom advances campaign
             if (battle.dungeonId && battle.dungeonRoomId) {
               const dung = dungeonForNode(battle.dungeonId);

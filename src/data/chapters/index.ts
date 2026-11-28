@@ -641,7 +641,7 @@ export const CHAPTERS: Record<string, ChapterDef> = {
     "第四章",
     "国境之战",
     "alm",
-    "forest",
+    "woods",
     "索菲亚—利格尔国境",
     [
       ...almParty([
@@ -1545,6 +1545,32 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         ["e3", "挑战者", "fighter", 9, 2],
         ["e4", "挑战者", "cavalier", 12, 4],
         ["boss", "竞技场主", "myrmidon", 7, 1],
+      ]),
+    ],
+  ),
+
+  /** Gaiden overworld marauding band — no campaign advance on clear. */
+  "overworld-skirmish": ch(
+    "overworld-skirmish",
+    "遭遇战",
+    "游荡敌军",
+    "shared",
+    "plains",
+    "野外遭遇",
+    [
+      ...almParty([
+        [2, 10],
+        [3, 10],
+        [4, 10],
+        [1, 9],
+        [5, 9],
+      ]),
+      ...foes([
+        ["e1", "游荡兵", "soldier", 10, 2],
+        ["e2", "游荡弓", "archer", 12, 3],
+        ["e3", "游荡骑", "cavalier", 9, 2],
+        ["e4", "游荡贼", "brigand", 11, 4],
+        ["boss", "巡逻队长", "mercenary", 7, 1],
       ]),
     ],
   ),

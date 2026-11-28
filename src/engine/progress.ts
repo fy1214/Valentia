@@ -1,5 +1,6 @@
 import { CHARACTERS, STARTING_ROSTER_ALM, STARTING_ROSTER_CELICA } from "../data/characters";
 import { CAMPAIGN_NODES, START_NODES, isNodeAvailable } from "../data/campaign";
+import { MARAUDER_CAP, MARAUDER_SOURCES } from "../data/marauders";
 import { isRecruitBlockedByExclusive } from "../data/talkRecruit";
 import type { CampaignProgress, RosterUnitState } from "../data/types";
 import { CLASS_DEFAULT_WEAPON, weaponForClass } from "../data/weapons";
@@ -222,6 +223,8 @@ export function newGame(focusRoute: "alm" | "celica" = "alm"): CampaignProgress 
     accessories: {},
     dungeonRooms: {},
     dungeonRoomAt: {},
+    worldTurn: 0,
+    marauders: [],
   };
 }
 
@@ -273,6 +276,8 @@ export function clearedGame(): CampaignProgress {
     accessories: {},
     dungeonRooms: {},
     dungeonRoomAt: {},
+    worldTurn: 99,
+    marauders: [],
   };
 }
 
@@ -382,6 +387,8 @@ export function loadProgress(): CampaignProgress | null {
     if (!data.accessories) data.accessories = {};
     if (!data.dungeonRooms) data.dungeonRooms = {};
     if (!data.dungeonRoomAt) data.dungeonRoomAt = {};
+    if (data.worldTurn == null) data.worldTurn = 0;
+    if (!data.marauders) data.marauders = [];
     return data;
   } catch {
     return null;
@@ -501,4 +508,43 @@ export function mergeChapterRecruits(
     next = recruitCharacter(next, id);
   }
   return next;
+}
+
+/**
+ * Advance the Gaiden overworld turn clock and spawn marauding bands from
+ * uncleared forts. Cleared sources stop emitting.
+ */
+export function advanceWorldTurn(p: CampaignProgress, steps = 1): CampaignProgress {
+  const turn = (p.worldTurn ?? 0) + Math.max(1, steps);
+  const cleared = new Set(p.cleared);
+  let marauders = [...(p.marauders ?? [])];
+  for (const src of MARAUDER_SOURCES) {
+    if (cleared.has(src.sourceId)) continue;
+    if (turn % src.every !== 0) continue;
+    if (marauders.some((m) => m.sourceId === src.sourceId)) continue;
+    if (marauders.length >= MARAUDER_CAP) break;
+    const node = CAMPAIGN_NODES[src.sourceId];
+    const x = Math.max(20, Math.min(60, (node?.x ?? 40) + src.dx));
+    const y = Math.max(2, Math.min(94, (node?.y ?? 50) + src.dy));
+    marauders.push({
+      id: `marauder-${src.sourceId}-t${turn}`,
+      x,
+      y,
+      chapterId: src.chapterId,
+      sourceId: src.sourceId,
+      label: src.label,
+    });
+  }
+  return { ...p, worldTurn: turn, marauders };
+}
+
+/** Gaiden Rest command: advance one world turn without moving. */
+export function restOnWorldMap(p: CampaignProgress): CampaignProgress {
+  return advanceWorldTurn(p, 1);
+}
+
+/** Remove a defeated marauding band from the overworld. */
+export function clearMarauder(p: CampaignProgress, marauderId: string): CampaignProgress {
+  const marauders = (p.marauders ?? []).filter((m) => m.id !== marauderId);
+  return { ...p, marauders };
 }
