@@ -14,6 +14,9 @@ WALL_CHR = (3, 13)
 # Tertiary crack/torch pips — hand-placed; full ROM dungeon OAM still WEAK
 FLOOR_PIP = (5, 10)
 WALL_PIP = (3, 14)
+# Quaternary tip pips (8×8 tile indices) — denser dungeon OAM (full ROM still WEAK)
+FLOOR_QUAT = (11, 20)
+WALL_QUAT = (7, 27)
 
 # Room-kind glyphs (order must match DungeonView DUNGEON_GLYPH_INDEX)
 # entrance / hall / battle / treasure / spring / boss
@@ -36,6 +39,10 @@ def meta16_chr(im: Image.Image, mx: int, my: int) -> Image.Image:
             )
             out.paste(tile, (dx * 8, dy * 8))
     return out
+
+
+def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
+    return im.crop((tx * 8, ty * 8, tx * 8 + 8, ty * 8 + 8))
 
 
 def colorize(sprite: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
@@ -73,11 +80,17 @@ def main() -> None:
     # Dense tertiary floor crack pip
     floor_pip = meta16_chr(bank, *FLOOR_PIP)
     floor_base.paste(floor_pip, (0, 0), floor_pip)
+    # Quaternary floor tip pip at SE
+    floor_quat = tile8(bank, *FLOOR_QUAT)
+    floor_base.paste(floor_quat, (8, 8), floor_quat)
     floor = colorize(floor_base, (72, 68, 152))
     wall_base = meta16_chr(bank, *WALL_CHR)
     # Dense tertiary wall torch pip
     wall_pip = meta16_chr(bank, *WALL_PIP)
     wall_base.paste(wall_pip, (0, 0), wall_pip)
+    # Quaternary wall tip pip at SE
+    wall_quat = tile8(bank, *WALL_QUAT)
+    wall_base.paste(wall_quat, (8, 8), wall_quat)
     wall = colorize(wall_base, (104, 96, 200))
     floor_path = ART / "dungeon-floor.png"
     wall_path = ART / "dungeon-wall.png"
@@ -92,7 +105,7 @@ def main() -> None:
     print(
         f"wrote {floor_path} {floor.size}; wrote {wall_path} {wall.size}; "
         f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)} "
-        "tertiary-pip=True"
+        "tertiary-pip=True quaternary-tip-pip=True"
     )
 
 

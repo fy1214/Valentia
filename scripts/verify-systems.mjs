@@ -2654,6 +2654,10 @@ mustInclude(
     "Dense tertiary floor crack pip",
     "Dense tertiary wall torch pip",
     "full ROM dungeon OAM still WEAK",
+    "FLOOR_QUAT",
+    "WALL_QUAT",
+    "Quaternary floor tip pip at SE",
+    "quaternary-tip-pip=True",
   ],
   "dungeon-art-tertiary-pip",
 );
