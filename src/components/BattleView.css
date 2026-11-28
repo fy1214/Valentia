@@ -237,10 +237,12 @@
   gap: 0.15rem;
   min-width: min(42%, 168px);
   max-width: min(52%, 200px);
-  padding: 0.35rem 0.4rem 0.4rem;
+  padding: 0.45rem 0.5rem 0.5rem;
   background: #000068;
-  border: 3px solid #f8f8f8;
-  box-shadow: 3px 3px 0 #000;
+  /* bank000 talk-window 9-slice — same chrome as Gaiden dialog */
+  border: 8px solid transparent;
+  border-image: url("/art/talk-window.png") 8 fill;
+  box-shadow: none;
   font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
 }
 

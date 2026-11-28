@@ -31,6 +31,14 @@ FLYING_32: set[str] = {
     "gargoyle",
     "deathgoyle",
 }
+# Casters assemble bank004 robe/staff OAM parts (full ROM OAM tables still unavailable).
+CASTER_32: set[str] = {
+    "mage",
+    "sage",
+    "witch",
+    "cantor",
+    "arcanist",
+}
 CELL = 48
 COUNT = 32
 FRAMES = 6  # idle / windup / mid / strike / recover / hurt
@@ -94,12 +102,12 @@ STRIKE_FRAMES: dict[str, StrikeSeq] = {
     "archer": ("bank006", (0, 6), (1, 6), (2, 6), (1, 6)),
     "sniper": ("bank006", (2, 6), (3, 6), (4, 6), (3, 6)),
     "bow_knight": ("bank001", (4, 6), (5, 6), (6, 6), (5, 6)),
-    # Mage cast vs dread slash — no longer shared
-    "mage": ("bank004", (3, 6), (4, 6), (3, 7), (4, 7)),
-    "sage": ("bank004", (3, 6), (4, 6), (3, 7), (4, 7)),
-    "witch": ("bank004", (3, 6), (4, 6), (3, 7), (4, 7)),
-    "cantor": ("bank004", (3, 6), (4, 6), (3, 7), (4, 7)),
-    "arcanist": ("bank004", (3, 6), (4, 6), (3, 7), (4, 7)),
+# Mage cast vs dread slash — resolved via assemble_caster_frame (coords = cast phase).
+    "mage": ("bank004", (0, 0), (1, 0), (2, 0), (1, 0)),
+    "sage": ("bank004", (0, 0), (1, 0), (2, 0), (1, 0)),
+    "witch": ("bank004", (0, 1), (1, 1), (2, 1), (1, 1)),
+    "cantor": ("bank004", (0, 0), (1, 0), (2, 0), (1, 0)),
+    "arcanist": ("bank004", (0, 0), (1, 0), (2, 0), (1, 0)),
     "cleric": ("bank002", (3, 2), (4, 2), (5, 2), (4, 2)),
     "saint": ("bank002", (3, 2), (4, 2), (6, 2), (4, 2)),
     "priestess": ("bank002", (5, 2), (6, 2), (4, 2), (6, 2)),
@@ -174,6 +182,34 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
         if p == 2:
             tip = tile8(bank, 8, 6)
             canvas.paste(tip, (10, 0), tip)
+    return canvas
+
+
+def assemble_caster_frame(bank: Image.Image, phase: int, witch: bool = False) -> Image.Image:
+    """Hand-placed bank004 8×8 OAM tiles → 16×16 robe caster with staff raise.
+
+    Full ROM OAM tables are unavailable; phase lifts the staff tip for cast.
+    """
+    p = phase % 4
+    canvas = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    # Robe body: mage meta16(3,6) tiles (6–7,12–13); witch uses (8–9,12–13)
+    bx = 8 if witch else 6
+    by = 12
+    for dy in range(2):
+        for dx in range(2):
+            canvas.paste(tile8(bank, bx + dx, by + dy), (dx * 8, dy * 8))
+    # Staff / cast tip walks up on windup→strike
+    staff_x = [3, 5, 9, 5][p]
+    staff_y = [5, 3, 0, 3][p]
+    tip = tile8(bank, 8, 6)
+    canvas.paste(tip, (staff_x, staff_y), tip)
+    if p >= 2:
+        glow = tile8(bank, 14, 4)
+        canvas.paste(glow, (max(0, staff_x - 2), max(0, staff_y - 1)), glow)
+    # Head accent for witch (denser CHR at 14,6)
+    if witch:
+        hood = tile8(bank, 14, 6)
+        canvas.paste(hood, (4, 0), hood)
     return canvas
 
 
@@ -257,13 +293,21 @@ def build(rgb: tuple[int, int, int]) -> Image.Image:
             strike = assemble_flier_frame(b4, 2, gargoyle=is_garg)
             recover = assemble_flier_frame(b4, 3, gargoyle=is_garg)
             hurt = strike_pose(idle, -2, 2)
+        elif name in CASTER_32 and b4 is not None:
+            is_witch = name == "witch"
+            idle = assemble_caster_frame(b4, 0, witch=is_witch)
+            windup = assemble_caster_frame(b4, 1, witch=is_witch)
+            mid = assemble_caster_frame(b4, 2, witch=is_witch)
+            strike = assemble_caster_frame(b4, 2, witch=is_witch)
+            recover = assemble_caster_frame(b4, 3, witch=is_witch)
+            hurt = strike_pose(idle, -2, 2)
         else:
             windup = strike_pose(idle, 1, 0)
             mid = strike_pose(idle, 2, -1)
             strike = strike_pose(idle, 3, -1)
             recover = strike_pose(idle, 1, 0)
             hurt = strike_pose(idle, -2, 1)
-        if name in STRIKE_FRAMES and name not in FLYING_32:
+        if name in STRIKE_FRAMES and name not in FLYING_32 and name not in CASTER_32:
             bank, w_xy, m_xy, s_xy, r_xy = STRIKE_FRAMES[name]
             for dest, xy in (
                 ("windup", w_xy),

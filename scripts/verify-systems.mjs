@@ -1798,6 +1798,28 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-battler-atlases.py",
+  [
+    "CASTER_32",
+    "assemble_caster_frame",
+    '"mage"',
+    '"sage"',
+    '"witch"',
+    '"cantor"',
+    '"arcanist"',
+  ],
+  "caster-32-oam-assemble",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  [
+    ".battle__cmd-strip",
+    'url("/art/talk-window.png")',
+    "border-image",
+  ],
+  "cmd-strip-talk-window",
+);
+mustInclude(
+  "scripts/build-battler-atlases.py",
   ['"archer": ("bank006"', '"sniper": ("bank006"'],
   "archer-sniper-bank006",
 );
