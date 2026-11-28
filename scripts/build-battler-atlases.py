@@ -319,6 +319,9 @@ def assemble_cavalry_frame(
         canvas.paste(tip, (tip_x, max(0, 1 + bob)), tip)
         dust = tile8(bank, 15, 18)
         canvas.paste(dust, (0, max(0, 10 + bob)), dust)
+        # Quaternary hoof spark OAM under gallop (full ROM tables still WEAK)
+        hoof = tile8(bank, 14, 19)
+        canvas.paste(hoof, (12, max(0, 12 + bob)), hoof)
     return canvas
 
 
@@ -356,6 +359,9 @@ def assemble_armor_frame(
         canvas.paste(tip, (min(8, lance_x + 4), 2), tip)
         spark = tile8(bank, 15, 22)
         canvas.paste(spark, (min(8, lance_x + 6), 1), spark)
+        # Quaternary crest flash OAM on thrust (full ROM tables still WEAK)
+        crest = tile8(bank, 10, 18)
+        canvas.paste(crest, (12, 0), crest)
     return canvas
 
 

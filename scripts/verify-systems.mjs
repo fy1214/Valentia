@@ -2167,6 +2167,8 @@ mustInclude(
     "Dense OAM: helm crest + pauldron",
     "Dense OAM: eye glow / horn accent",
     "Dense OAM: sleeve fold under robe",
+    "Quaternary hoof spark OAM under gallop",
+    "Quaternary crest flash OAM on thrust",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
