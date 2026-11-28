@@ -1242,6 +1242,8 @@ function noiseBurst(
   const len = Math.max(1, Math.floor(ac.sampleRate * gate));
   const buf = ac.createBuffer(1, len, ac.sampleRate);
   const data = buf.getChannelData(0);
+  // Blargg filter chain on noise buffer — still WEAK vs authentic Gaiden NSF
+  const noiseChain = nesApuFilterChainInit(ac.sampleRate);
   let sample = lfsrNoise(lfsrMode);
   let hold = 0;
   const tp = opts.timerPeriod ?? 1;
@@ -1254,7 +1256,7 @@ function noiseBurst(
       sample = lfsrNoise(lfsrMode);
       hold = period;
     }
-    data[i] = sample;
+    data[i] = nesApuFilterChainStep(sample, noiseChain);
     hold -= 1;
   }
   const src = ac.createBufferSource();
@@ -1665,6 +1667,8 @@ function dmcKick(
   const len = Math.max(1, Math.floor(ac.sampleRate * dur));
   const buf = ac.createBuffer(1, len, ac.sampleRate);
   const data = buf.getChannelData(0);
+  // Blargg filter chain on DMC buffer — still WEAK vs authentic Gaiden NSF
+  const dmcChain = nesApuFilterChainInit(ac.sampleRate);
   const dmcHz = nesDmcRateHz(rateIndex);
   const clocksPerSample = dmcHz / ac.sampleRate;
   // $4011 direct load seeds the 7-bit delta counter (default mid-point 64)
@@ -1690,7 +1694,7 @@ function dmcKick(
         // IRQ path: hold silence for the rest of the buffer
         // Also latch $4015 bit 7 (DMC IRQ) for nesApuStatusRead
         dmcIrqFlag = true;
-        data[i] = 0;
+        data[i] = nesApuFilterChainStep(0, dmcChain);
         continue;
       }
     }
@@ -1703,7 +1707,7 @@ function dmcKick(
       else if (level > target) level = Math.max(0, level - 2);
       bytesLeft -= 1 / 8;
     }
-    data[i] = (level / 127) * 2 - 1;
+    data[i] = nesApuFilterChainStep((level / 127) * 2 - 1, dmcChain);
   }
   const src = ac.createBufferSource();
   src.buffer = buf;
