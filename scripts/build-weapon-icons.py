@@ -207,6 +207,17 @@ ICON_NOV19S = [
     ("bank011", 8, 14),
     ("bank011", 9, 14),
 ]
+# Vigesimal NW tip pips (8×8) — denser item OAM (full ROM still WEAK)
+ICON_VIG20S = [
+    ("bank011", 10, 14),
+    ("bank011", 11, 14),
+    ("bank011", 12, 14),
+    ("bank011", 13, 14),
+    ("bank011", 14, 14),
+    ("bank011", 15, 14),
+    ("bank011", 8, 15),
+    ("bank011", 9, 15),
+]
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -357,6 +368,12 @@ def main() -> None:
         n19p = tile8(banks[nb19], nx19, ny19)
         # Novemdecary SE tip pip (full ROM item OAM still WEAK)
         composed.paste(n19p, (8, 0), n19p)
+        vb20, vx20, vy20 = ICON_VIG20S[col]
+        if vb20 not in banks:
+            banks[vb20] = Image.open(ART / f"{vb20}.png").convert("RGBA")
+        v20p = tile8(banks[vb20], vx20, vy20)
+        # Vigesimal NW tip pip (full ROM item OAM still WEAK)
+        composed.paste(v20p, (0, 0), v20p)
         atlas.paste(brighten(composed), (col * CELL, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
@@ -364,7 +381,7 @@ def main() -> None:
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons "
         f"COUNT={COUNT} tertiary-pip=True quaternary-tip-pip=True "
         f"quinary-nw-tip-pip=True senary-se-mid-pip=True "
-        f"septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True"
+        f"septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True"
     )
 
 
