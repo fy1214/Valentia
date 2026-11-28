@@ -205,8 +205,11 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
   "alm-desaix": [
     {
       id: "desaix-prisoner",
-      title: "被囚的村民",
-      lines: ["谢谢你们……德塞的暴政终于要结束了。", "这点钱请收下。"],
+      title: "玛希尔达的牢友",
+      lines: [
+        "德塞下令处刑牢里的小姐……快救她！",
+        "谢谢你们……这点钱请收下。",
+      ],
       gold: 100,
       fullHeal: true,
     },
@@ -214,10 +217,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
   "alm-rigel-forest": [
     {
       id: "rigel-hunter",
-      title: "猎人",
+      title: "森林神殿少女",
       lines: [
-        "利格尔的森林里盘踞着帝国的斥候。",
-        "别离开小路太远。",
+        "哇……吓死我了～",
+        "（她跑开了——森林村里或许能找到圣枪。）",
       ],
       gold: 45,
     },
@@ -228,7 +231,7 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       title: "山中隐士",
       lines: [
         "奴伊芭芭的巫术污染了整座山。",
-        "神殿的灯火已经熄灭很久了……",
+        "水门那边的塔塔拉控制着戴尔西娅……打倒他，咒缚才会解。",
       ],
       gold: 55,
       fullHeal: true,
@@ -239,7 +242,7 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       id: "rigel-maid",
       title: "城内侍女",
       lines: [
-        "皇帝 Rudolph 的意志……并非所有人都认同战争。",
+        "皇帝鲁道夫……并非人人都认同这场战争。",
         "请活着回来。",
       ],
       gold: 70,
@@ -251,7 +254,7 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
       title: "幸存者",
       lines: [
         "杜马之门后是无法回头的路。",
-        "带上勇气，也带上同伴。",
+        "杰达不会让你们轻易靠近……带上勇气，也带上同伴。",
       ],
       fullHeal: true,
       gold: 90,
@@ -398,7 +401,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "temple-1-echo",
       title: "回声",
-      lines: ["……米拉……杜马……", "神殿的石壁在低语。"],
+      lines: [
+        "……米拉……杜马……兄妹之神曾立下契约。",
+        "神殿的石壁在低语——力量与慈爱，本不该对立。",
+      ],
       fullHeal: true,
     },
   ],
@@ -406,7 +412,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "temple-2-altar",
       title: "破损祭坛",
-      lines: ["祭品的痕迹还在。", "再往下，气息更重了。"],
+      lines: [
+        "祭品的痕迹还在……杰达的教团在此献祭。",
+        "再往下，气息更重了。",
+      ],
       gold: 100,
     },
   ],
@@ -414,7 +423,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "temple-3-gate",
       title: "血色回廊",
-      lines: ["石像鬼的翅膀拍打着空气。", "还要继续向下。"],
+      lines: [
+        "石像鬼的翅膀拍打着空气。",
+        "杰达说：不知杜马之力的人，终将后悔。",
+      ],
       fullHeal: true,
       gold: 110,
     },
@@ -423,7 +435,7 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "temple-4-gargoyle",
       title: "碎裂石像",
-      lines: ["石像鬼会从天花板落下。", "抬头看。"],
+      lines: ["石像鬼会从天花板落下——抬头看。", "走廊尽头还有更深的门。"],
       gold: 120,
     },
   ],
@@ -431,7 +443,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "temple-5-dragon",
       title: "龙骨",
-      lines: ["死灵龙的气息……", "准备好龙杀之剑。"],
+      lines: [
+        "死灵龙的气息……没有天使之力很难取胜。",
+        "准备好龙杀之剑——法尔西昂。",
+      ],
       fullHeal: true,
       gold: 130,
     },
@@ -440,7 +455,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "temple-6-ante",
       title: "门扉守卫的残影",
-      lines: ["邪神就在门后。", "阿尔姆、赛莉卡……一起上。"],
+      lines: [
+        "邪神就在门后。力量……才是真理——杜马如是低语。",
+        "阿尔姆、赛莉卡……一起上。",
+      ],
       fullHeal: true,
       gold: 150,
     },
@@ -449,7 +467,10 @@ export const VILLAGE_EVENTS: Record<string, VillageEvent[]> = {
     {
       id: "last-prayer",
       title: "残存的神官",
-      lines: ["杜马的气息污染了一切。", "只有你们能终结这一切。"],
+      lines: [
+        "杜马的气息污染了一切。",
+        "唯有和解——米拉与杜马——才能终结瓦伦西亚的苦难。",
+      ],
       fullHeal: true,
     },
   ],

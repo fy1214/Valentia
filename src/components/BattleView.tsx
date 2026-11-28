@@ -281,7 +281,14 @@ export function BattleView({
     return list.find((e) => !firedEvents.has(e.id) && (!e.at || e.at === vk));
   }
 
-  function applyVillageHeal(unit: BattleUnit): BattleUnit {
+  function canVisitHere(unit: BattleUnit): boolean {
+    const tile = tileAt(map, unit.x, unit.y);
+    if (tile !== "village" && tile !== "fort" && tile !== "shrine") return false;
+    return !visitedVillages.has(key(unit.x, unit.y));
+  }
+
+  /** NES Gaiden Visit: talk at village/fort/shrine (not auto on Wait). */
+  function applyVillageVisit(unit: BattleUnit): BattleUnit {
     const tile = tileAt(map, unit.x, unit.y);
     if (tile !== "village" && tile !== "fort" && tile !== "shrine") return unit;
     const vk = key(unit.x, unit.y);
@@ -295,7 +302,7 @@ export function BattleView({
     if (ev) {
       setFiredEvents((s) => new Set(s).add(ev.id));
       setTalk({ title: ev.title, lines: ev.lines, line: 0 });
-      pushLog(`${unit.name} 与「${ev.title}」交谈。`);
+      pushLog(`${unit.name} 拜访「${ev.title}」。`);
       if (ev.fullHeal) nextUnit = { ...unit, hp: unit.maxHp };
       else nextUnit = { ...unit, hp: Math.min(unit.maxHp, unit.hp + 10) };
       if (ev.gold || ev.recruit || ev.item) {
@@ -857,9 +864,9 @@ export function BattleView({
         })();
         return;
       }
-      const healed = applyVillageHeal(unit);
+      // Wait on empty tile — fort regen happens at phase start (Gaiden).
       const next = units.map((u) =>
-        u.id === unit.id ? { ...healed, moved: true } : u,
+        u.id === unit.id ? { ...unit, moved: true } : u,
       );
       pushLog(`${unit.name} 待命`);
       finishUnitAction(next, unit.id);
@@ -877,14 +884,25 @@ export function BattleView({
     setMode({ kind: "idle" });
   }
 
-  /** Gaiden post-move command: Wait / Rest. */
+  /** Gaiden Visit command — village / fort / shrine talk. */
+  function commandVisit() {
+    if (mode.kind !== "moved") return;
+    const unit = units.find((u) => u.id === mode.unitId);
+    if (!unit || !canVisitHere(unit)) return;
+    const visited = applyVillageVisit(unit);
+    const next = units.map((u) =>
+      u.id === unit.id ? { ...visited, moved: true } : u,
+    );
+    finishUnitAction(next, unit.id);
+  }
+
+  /** Gaiden post-move command: Wait / Rest (no auto-visit). */
   function commandWait() {
     if (mode.kind !== "moved") return;
     const unit = units.find((u) => u.id === mode.unitId);
     if (!unit) return;
-    const healed = applyVillageHeal(unit);
     const next = units.map((u) =>
-      u.id === unit.id ? { ...healed, moved: true } : u,
+      u.id === unit.id ? { ...unit, moved: true } : u,
     );
     pushLog(`${unit.name} 待命`);
     finishUnitAction(next, unit.id);
@@ -1115,6 +1133,17 @@ export function BattleView({
             >
               交换
             </button>
+            <button
+              type="button"
+              className="battle__btn"
+              disabled={
+                !units.find((u) => u.id === mode.unitId) ||
+                !canVisitHere(units.find((u) => u.id === mode.unitId)!)
+              }
+              onClick={commandVisit}
+            >
+              拜访
+            </button>
             <button type="button" className="battle__btn" onClick={commandWait}>
               待命
             </button>
@@ -1182,7 +1211,7 @@ export function BattleView({
               </p>
             ) : (
               <p className="panel__muted">
-                选择我方单位移动；移动后使用下方指令（攻击／魔法／对话／待命）。
+                选择我方单位移动；移动后使用下方指令（攻击／魔法／对话／拜访／待命）。
               </p>
             )}
             {forecast && (

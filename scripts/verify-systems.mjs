@@ -280,7 +280,15 @@ mustInclude(
 );
 mustInclude(
   "src/components/BattleView.tsx",
-  ["creditKill", "applyVillageHeal", "levelFlash", "fallenIds", "combatFx", "striking"],
+  [
+    "creditKill",
+    "applyVillageVisit",
+    "commandVisit",
+    "levelFlash",
+    "fallenIds",
+    "combatFx",
+    "striking",
+  ],
   "BattleView",
 );
 mustInclude(
@@ -607,8 +615,20 @@ mustInclude(
     "死灵龙",
     "达哈",
     "山贼王格里斯",
+    "塔塔拉控制着戴尔西娅",
+    "法尔西昂",
   ],
   "village-gaiden-script",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["commandVisit", "拜访", "canVisitHere"],
+  "nes-visit-command",
+);
+mustInclude(
+  "src/data/dialogue.ts",
+  ["Boss death", "迈森那家伙", "海盗王达哈", "不知杜马之力"],
+  "boss-quote-gaiden",
 );
 mustInclude(
   "src/components/WorldMapView.tsx",
