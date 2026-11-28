@@ -194,6 +194,14 @@ export function nesTriangleLinearClockStep(
  * ascending/descending ramp (15…0…15). Returns the next step index and the
  * 4-bit DAC level. Still WEAK vs authentic NSF — no ROM pitch tables.
  */
+/**
+ * Triangle linear-counter mute gate: channel is silenced when the linear
+ * counter is 0 (2A03 $4008/$400B). Still WEAK vs authentic NSF.
+ */
+export function nesTriangleLinearMute(linearCounter: number): boolean {
+  return (linearCounter | 0) <= 0;
+}
+
 export function nesTriangleSequencerClockStep(
   step: number,
 ): { step: number; level: number } {

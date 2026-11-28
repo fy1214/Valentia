@@ -1923,6 +1923,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesTriangleLinearMute",
+    "linearCounter",
+    "<= 0",
+  ],
+  "nes-2a03-triangle-linear-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepChannelMute",
     "nesSweepStep",
     "null",
