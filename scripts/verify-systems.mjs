@@ -2203,6 +2203,16 @@ mustInclude(
   "pulse-ultrasonic-mute",
 );
 mustInclude(
+  "src/engine/sfx.ts",
+  [
+    "nesTriangleUltrasonicMute",
+    "nesTriangleTimerFromHz",
+    "timer period is &lt; 2",
+    "Still WEAK vs authentic NSF",
+  ],
+  "triangle-ultrasonic-mute",
+);
+mustInclude(
   "scripts/build-spell-fx.py",
   ["FRAME_OVERLAY", "dense-overlay=True"],
   "spell-fx-dense-overlay",

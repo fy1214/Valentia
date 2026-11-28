@@ -137,6 +137,8 @@ function triangleVibrato(
 ) {
   const ac = audio();
   if (!ac || freq <= 0) return;
+  // 2A03 triangle channel is silent when the timer period is &lt; 2
+  if (nesTriangleUltrasonicMute(nesTriangleTimerFromHz(freq))) return;
   const t0 = ac.currentTime;
   const osc = ac.createOscillator();
   const g = ac.createGain();
@@ -206,6 +208,19 @@ export function nesPulseUltrasonicMute(timer: number): boolean {
 /** Hz from NES pulse timer period. */
 export function nesPulseHzFromTimer(timer: number): number {
   return NES_CPU_NTSC_HZ / (16 * (Math.max(0, timer) + 1));
+}
+
+/** NES triangle timer period from Hz: f = CPU / (32 × (t+1)). */
+export function nesTriangleTimerFromHz(freq: number): number {
+  return Math.round(NES_CPU_NTSC_HZ / (32 * Math.max(1, freq)) - 1);
+}
+
+/**
+ * Hardware ultrasonic mute when triangle timer &lt; 2 (2A03 $4008–$400B).
+ * Still WEAK vs authentic NSF — no ROM pitch tables.
+ */
+export function nesTriangleUltrasonicMute(timer: number): boolean {
+  return timer < 2 || timer > 0x7ff;
 }
 
 /** One sweep-unit step on a raw timer period (mute if result overflows 0x7ff). */
