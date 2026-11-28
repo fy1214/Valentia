@@ -2221,6 +2221,11 @@ mustInclude(
     "Quinary pauldron spark OAM on thrust",
     "Quinary blade-trail OAM on swing",
     "Quinary recoil shard OAM on hurt",
+    "Quinary saddle glint OAM on flap",
+    "Quinary robe-hem spark OAM on cast",
+    "Quinary horn-tip OAM on lurch",
+    "Quinary stole-edge OAM on raise",
+    "Quinary quiver-fletch OAM on draw",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
