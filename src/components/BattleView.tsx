@@ -43,7 +43,10 @@ import { classCanUseWeapon, WEAPONS } from "../data/weapons";
 import { deathQuoteFor, openingForChapter } from "../data/dialogue";
 import { joinLine } from "../data/joins";
 import { wavesForChapter } from "../data/reinforcements";
-import { matchTalkRule } from "../data/talkRecruit";
+import {
+  exclusiveRivalOf,
+  matchTalkRule,
+} from "../data/talkRecruit";
 import { bossDropForChapter } from "../data/bossDrops";
 import { eventsForChapter, type VillageEvent } from "../data/villages";
 import { gainExp, rosterFromCharacter, type StatGainKey } from "../engine/growth";
@@ -493,12 +496,17 @@ export function BattleView({
     };
   }, [phase, map, pushLog, deployed, chapter.id]);
 
+  function armyIds(): string[] {
+    return army ?? Object.keys(roster);
+  }
+
   function computeTalkCells(unit: BattleUnit, fromX: number, fromY: number): string[] {
     const cells: string[] = [];
+    const ids = armyIds();
     for (const foe of units.filter((u) => u.team === "enemy" && u.alive)) {
       const d = Math.abs(foe.x - fromX) + Math.abs(foe.y - fromY);
       if (d !== 1) continue;
-      if (matchTalkRule(chapter.id, unit, foe)) cells.push(key(foe.x, foe.y));
+      if (matchTalkRule(chapter.id, unit, foe, ids)) cells.push(key(foe.x, foe.y));
     }
     return cells;
   }
@@ -692,13 +700,25 @@ export function BattleView({
         return;
       }
       if (mode.talkCells.includes(key(x, y)) && clicked && clicked.team === "enemy") {
-        const rule = matchTalkRule(chapter.id, unit, clicked);
+        const rule = matchTalkRule(chapter.id, unit, clicked, armyIds());
         if (rule) {
+          const rival = exclusiveRivalOf(rule.recruitId);
+          let fledName: string | undefined;
           const next = units.map((u) => {
             if (u.id === clicked.id) {
               return { ...u, team: "player" as const, moved: true, characterId: rule.recruitId };
             }
             if (u.id === unit.id) return { ...u, moved: true };
+            // Gaiden exclusive pair: the other leaves the field when one joins.
+            if (
+              rival &&
+              u.team === "enemy" &&
+              u.alive &&
+              (u.characterId === rival || u.id === rival)
+            ) {
+              fledName = u.name;
+              return { ...u, alive: false, hp: 0 };
+            }
             return u;
           });
           setTalk({
@@ -708,6 +728,9 @@ export function BattleView({
             portraitId: rule.recruitId,
           });
           pushLog(`${unit.name} 与 ${clicked.name} 交谈——${clicked.name} 加入了队伍！`);
+          if (fledName) {
+            pushLog(`${fledName} 不愿与之为伍，离开了战场……`);
+          }
           onVillageReward?.({ recruit: rule.recruitId });
           const line = joinLine(rule.recruitId);
           if (line) pushLog(line);

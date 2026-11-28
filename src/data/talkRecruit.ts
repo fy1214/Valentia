@@ -53,21 +53,26 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "kamui",
     },
   ],
-  "celica-valley": [
+  /** Gaiden: Jesse is rescued at the Desert Stronghold. */
+  "celica-desert-keep": [
     {
       enemyId: "jesse",
       speakers: ["celica", "saber"],
       lines: ["杰西：「佣金谈妥了？那就跟你们混一阵子。」"],
       recruitId: "jesse",
     },
+  ],
+  /**
+   * Gaiden: after Grieth falls, recruit either Sonya or Deen — not both.
+   * See EXCLUSIVE_RECRUIT_PAIRS.
+   */
+  "celica-grieth": [
     {
       enemyId: "sonya",
       speakers: ["celica"],
-      lines: ["索尼娅：「……有趣。我加入你们。」"],
+      lines: ["索尼娅：「……格里斯完了。有趣——我加入你们。」"],
       recruitId: "sonya",
     },
-  ],
-  "celica-grieth": [
     {
       enemyId: "deen",
       speakers: ["celica", "saber"],
@@ -187,10 +192,35 @@ export function talkRulesForChapter(chapterId: string): TalkRecruitRule[] {
   return TALK_RECRUITS[chapterId] ?? [];
 }
 
+/**
+ * Gaiden mutually exclusive recruits: picking one permanently blocks the other.
+ * (Echoes / Gaiden: Sonya XOR Deen after Grieth's Citadel.)
+ */
+export const EXCLUSIVE_RECRUIT_PAIRS: [string, string][] = [["sonya", "deen"]];
+
+/** Rival id blocked once `recruitId` is already in the army, else undefined. */
+export function exclusiveRivalOf(recruitId: string): string | undefined {
+  for (const [a, b] of EXCLUSIVE_RECRUIT_PAIRS) {
+    if (a === recruitId) return b;
+    if (b === recruitId) return a;
+  }
+  return undefined;
+}
+
+/** True if recruiting `recruitId` is blocked because a rival is already in army. */
+export function isRecruitBlockedByExclusive(
+  recruitId: string,
+  armyIds: readonly string[],
+): boolean {
+  const rival = exclusiveRivalOf(recruitId);
+  return !!rival && armyIds.includes(rival);
+}
+
 export function matchTalkRule(
   chapterId: string,
   speaker: { characterId?: string; id: string },
   enemy: { characterId?: string; id: string; team: string },
+  armyIds: readonly string[] = [],
 ): TalkRecruitRule | undefined {
   if (enemy.team !== "enemy") return undefined;
   const speakerId = speaker.characterId ?? speaker.id;
@@ -198,6 +228,8 @@ export function matchTalkRule(
     const eid = enemy.characterId ?? enemy.id;
     if (eid !== r.enemyId && enemy.id !== r.enemyId) return false;
     if (r.speakers.length && !r.speakers.includes(speakerId)) return false;
+    if (armyIds.includes(r.recruitId)) return false;
+    if (isRecruitBlockedByExclusive(r.recruitId, armyIds)) return false;
     return true;
   });
 }

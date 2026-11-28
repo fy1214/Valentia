@@ -1,5 +1,6 @@
 import { CHARACTERS, STARTING_ROSTER_ALM, STARTING_ROSTER_CELICA } from "../data/characters";
 import { CAMPAIGN_NODES, START_NODES, isNodeAvailable } from "../data/campaign";
+import { isRecruitBlockedByExclusive } from "../data/talkRecruit";
 import type { CampaignProgress, RosterUnitState } from "../data/types";
 import { CLASS_DEFAULT_WEAPON, weaponForClass } from "../data/weapons";
 import { rosterFromCharacter } from "./growth";
@@ -454,6 +455,8 @@ export function recruitCharacter(
 ): CampaignProgress {
   if (p.roster.includes(characterId)) return p;
   if (p.fallen?.includes(characterId)) return p;
+  // Gaiden: Sonya XOR Deen (and any future exclusive pairs).
+  if (isRecruitBlockedByExclusive(characterId, p.roster)) return p;
   const units: Record<string, RosterUnitState> = {
     ...p.units,
     [characterId]: p.units[characterId] ?? rosterFromCharacter(characterId),

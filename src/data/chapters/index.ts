@@ -752,9 +752,11 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
+      // Jesse held at the Desert Stronghold — Talk (Celica/Saber).
+      unitFromCharacter("jesse", "enemy", 10, 2),
       ...foes([
-        ["e1", "沙漠兵", "mercenary", 10, 2],
-        ["e2", "弓兵", "archer", 11, 3],
+        ["e1", "沙漠兵", "mercenary", 11, 3],
+        ["e2", "弓兵", "archer", 12, 3],
         ["e3", "重装", "knight", 9, 2],
         ["e4", "女巫", "mage_f", 12, 4],
         ["boss", "要塞队长", "baron", 7, 1],
@@ -777,8 +779,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("jesse", "enemy", 10, 2),
-      unitFromCharacter("sonya", "enemy", 0, 2),
       ...foes([
         ["e1", "山贼", "brigand", 11, 3],
         ["e2", "山贼", "fighter", 12, 3],
@@ -804,6 +804,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 7],
         [5, 7],
       ]),
+      // Gaiden exclusive choice: Talk Sonya XOR Deen (not both).
+      unitFromCharacter("sonya", "enemy", 0, 2),
       unitFromCharacter("deen", "enemy", 9, 2),
       ...foes([
         ["e1", "格里斯兵", "knight", 7, 2],
