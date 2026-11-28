@@ -31,6 +31,14 @@ export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
       recruitId: "atlas",
     },
   ],
+  "celica-desert": [
+    {
+      enemyId: "leo",
+      speakers: ["celica", "saber"],
+      lines: ["雷欧：「沙漠活不下去了。弓就借你们用用。」"],
+      recruitId: "leo",
+    },
+  ],
   "celica-valley": [
     {
       enemyId: "jesse",

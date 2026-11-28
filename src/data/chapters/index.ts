@@ -726,7 +726,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 7],
         [5, 8],
       ]),
-      unitFromCharacter("leo", "player", 6, 7),
+      // Leo in the desert sands — Talk (Celica) to recruit (Gaiden).
+      unitFromCharacter("leo", "enemy", 6, 3),
       ...foes([
         ["e1", "沙漠匪", "brigand", 10, 2],
         ["e2", "女巫", "mage_f", 11, 3],

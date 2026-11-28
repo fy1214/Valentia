@@ -480,8 +480,15 @@ mustInclude(
     'recruitId: "mathilda"',
     "alm-nuibaba",
     'recruitId: "tatiana"',
+    "celica-desert",
+    'recruitId: "leo"',
   ],
   "talk-recruit-gaiden",
+);
+mustInclude(
+  "scripts/verify-dual-clear.mjs",
+  ["dual-clear", "switchFocusRoute", "isEndingReached", "alm-last-bastion", "celica-white-door"],
+  "dual-clear-script",
 );
 mustInclude(
   "src/data/recruits.ts",
