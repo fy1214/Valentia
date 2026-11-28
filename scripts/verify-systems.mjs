@@ -1876,6 +1876,11 @@ mustInclude(
     "frameSequencerClocks",
     "resetFrameSequencer",
     "FrameSeqMode",
+    "nesFrameSequencerWrite4017",
+    "$4017 bit 6",
+    "frameSeqIrqInhibit",
+    "getFrameSequencerIrqInhibit",
+    "getFrameSequencerIrq",
   ],
   "nes-2a03-frame-sequencer",
 );
