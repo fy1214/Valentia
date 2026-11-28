@@ -1905,6 +1905,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesEnvelopeOutputVolume",
+    "constantVolume",
+    "0x0f",
+  ],
+  "nes-2a03-envelope-output-volume",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepChannelMute",
     "nesSweepStep",
     "null",

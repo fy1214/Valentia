@@ -652,6 +652,20 @@ export function nesEnvelopeDecayStep(
 }
 
 /**
+ * Envelope unit output volume (0–15) for the mixer. Constant-volume mode uses
+ * the volume nibble; decay mode uses the decay level. Still WEAK vs NSF.
+ */
+export function nesEnvelopeOutputVolume(
+  level: number,
+  opts: { constantVolume?: boolean; volume?: number } = {},
+): number {
+  if (opts.constantVolume) {
+    return (opts.volume ?? 0) & 0x0f;
+  }
+  return Math.max(0, Math.min(15, level | 0));
+}
+
+/**
  * One envelope divider clock (2A03 quarter-frame). The period divider counts
  * from `period` (volume nibble, 0–15 → period+1) down to 0; when it underflows
  * it reloads and returns `clockDecay: true` so the decay unit steps.
