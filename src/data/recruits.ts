@@ -3,7 +3,9 @@
  * Keys are campaign node ids; values are character ids not yet in roster.
  */
 export const HUB_RECRUITS: Record<string, string[]> = {
-  "alm-start": ["silque", "gray", "tobin", "kliff", "lukas"],
+  // Silque joins at the Thieves' Shrine (village/talk), not the starting hub.
+  "alm-start": ["gray", "tobin", "kliff", "lukas"],
+  "alm-thieves-shrine": ["silque"],
   "alm-hub-zofia": [
     "mycen",
     "python",

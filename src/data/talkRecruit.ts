@@ -15,6 +15,22 @@ export interface TalkRecruitRule {
 
 /** Per-chapter talk recruit opportunities. */
 export const TALK_RECRUITS: Record<string, TalkRecruitRule[]> = {
+  "alm-thieves-shrine": [
+    {
+      enemyId: "silque",
+      speakers: ["alm"],
+      lines: ["丝尔珂：「谢谢你们……米拉与你同在。」"],
+      recruitId: "silque",
+    },
+  ],
+  "celica-seabound": [
+    {
+      enemyId: "atlas",
+      speakers: ["celica", "saber"],
+      lines: ["阿特拉斯：「海盗抓了我兄弟。算我一个！」"],
+      recruitId: "atlas",
+    },
+  ],
   "celica-valley": [
     {
       enemyId: "jesse",

@@ -136,6 +136,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
+      // Silque is held in the shrine — Talk (Alm) to recruit (Gaiden).
+      unitFromCharacter("silque", "enemy", 7, 1),
       ...foes([
         ["e1", "山贼", "brigand", 6, 2],
         ["e2", "山贼", "brigand", 8, 3],
@@ -210,6 +212,8 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
+      // Atlas waits near the shrine — Talk to recruit (Gaiden mountain/coast join).
+      unitFromCharacter("atlas", "enemy", 5, 3),
       ...foes([
         ["e1", "海盗", "brigand", 8, 2],
         ["e2", "海盗", "brigand", 10, 3],
@@ -417,7 +421,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [1, 6],
         [5, 6],
       ]),
-      unitFromCharacter("silque", "player", 0, 7),
       ...foes([
         ["e1", "帝国兵", "soldier", 10, 2],
         ["e2", "弓兵", "archer", 11, 3],
@@ -722,7 +725,6 @@ export const CHAPTERS: Record<string, ChapterDef> = {
         [5, 8],
       ]),
       unitFromCharacter("leo", "player", 6, 7),
-      unitFromCharacter("atlas", "player", 7, 7),
       ...foes([
         ["e1", "沙漠匪", "brigand", 10, 2],
         ["e2", "女巫", "mage_f", 11, 3],

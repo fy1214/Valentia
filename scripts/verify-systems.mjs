@@ -460,6 +460,23 @@ mustInclude(
   "boss-drops",
 );
 mustInclude(
+  "src/data/talkRecruit.ts",
+  [
+    "alm-thieves-shrine",
+    'recruitId: "silque"',
+    "celica-seabound",
+    'recruitId: "atlas"',
+    'recruitId: "jesse"',
+    'recruitId: "deen"',
+  ],
+  "talk-recruit-gaiden",
+);
+mustInclude(
+  "src/data/recruits.ts",
+  ['"alm-thieves-shrine": ["silque"]'],
+  "silque-shrine-recruit",
+);
+mustInclude(
   "src/components/BattleView.tsx",
   ["onBossDrop", "bossDropForChapter", "缴获了"],
   "boss-drop-ui",
