@@ -541,6 +541,19 @@ export function nesSweepStep(
 }
 
 /**
+ * Hardware sweep mute gate: channel is silenced when the sweep target would
+ * fall outside [8, 0x7ff] (nesSweepStep returns null). Still WEAK vs NSF.
+ */
+export function nesSweepChannelMute(
+  timerPeriod: number,
+  shift: number,
+  negate: boolean,
+  pulse1 = true,
+): boolean {
+  return nesSweepStep(timerPeriod, shift, negate, pulse1) === null;
+}
+
+/**
  * One sweep divider clock (2A03 half-frame). Counts `divider` down from
  * `period` (0–7 → period+1); when it underflows, reloads and returns
  * `clockSweep: true` so `nesSweepStep` may rewrite the timer. A $4001/$4005

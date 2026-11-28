@@ -1904,6 +1904,15 @@ mustInclude(
 mustInclude(
   "src/engine/sfx.ts",
   [
+    "nesSweepChannelMute",
+    "nesSweepStep",
+    "null",
+  ],
+  "nes-2a03-sweep-channel-mute",
+);
+mustInclude(
+  "src/engine/sfx.ts",
+  [
     "nesSweepDividerClockStep",
     "clockSweep",
     "reload",
