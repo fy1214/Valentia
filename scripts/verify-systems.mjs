@@ -1749,6 +1749,9 @@ mustInclude(
     "ICON_QUINS",
     "Quinary NW tip pip",
     "quinary-nw-tip-pip=True",
+    "ICON_SENS",
+    "Senary SE mid pip",
+    "senary-se-mid-pip=True",
   ],
   "weapon-icons-tertiary-pip",
 );
