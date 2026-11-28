@@ -2280,6 +2280,10 @@ mustInclude(
     "FRAME_OFF_PIP",
     "tertiary-pip=True",
     "Dense tertiary corner pip",
+    "FRAME_ON_QUAT",
+    "FRAME_OFF_QUAT",
+    "Quaternary SE tip pip",
+    "quaternary-tip-pip=True",
   ],
   "map-cursor-tertiary-pip",
 );
