@@ -78,11 +78,14 @@ def main() -> None:
     DIGIT_SE = to_white(tile8(bank, 4, 14))
     # Septenary digit SW pip — denser HUD OAM (full ROM tables still WEAK)
     DIGIT_SW = to_white(tile8(bank, 5, 14))
+    # Octonary digit NE pip — denser HUD OAM (full ROM tables still WEAK)
+    DIGIT_NE = to_white(tile8(bank, 6, 14))
     for d in digits:
         d.paste(DIGIT_EDGE, (6, 6), DIGIT_EDGE)
         d.paste(DIGIT_NW, (0, 0), DIGIT_NW)
         d.paste(DIGIT_SE, (6, 0), DIGIT_SE)
         d.paste(DIGIT_SW, (0, 6), DIGIT_SW)
+        d.paste(DIGIT_NE, (4, 2), DIGIT_NE)
     heart = to_red(tile8(bank, 13, 14))
     # Dense tertiary heart pip — hand-placed; full ROM HUD OAM still WEAK
     HEART_PIP = (12, 14)
@@ -118,6 +121,10 @@ def main() -> None:
     CARET_NE = (11, 24)
     caret_ne = to_lime(tile8(bank, *CARET_NE))
     caret.paste(caret_ne, (3, 0), caret_ne)
+    # Octonary caret SW spark pip (full ROM HUD OAM still WEAK)
+    CARET_SW = (8, 24)
+    caret_sw = to_lime(tile8(bank, *CARET_SW))
+    caret.paste(caret_sw, (0, 5), caret_sw)
     kan_def = to_white(tile8(bank, 0, 15))  # 守
     kan_spd = to_white(tile8(bank, 1, 15))  # 速
     kan_skl = to_white(tile8(bank, 2, 15))  # 技
@@ -141,7 +148,8 @@ def main() -> None:
         "(NES bank000 HUD) tertiary-pip=True quaternary-digit-pip=True "
         "quinary-digit-nw-pip=True quinary-caret-mid-pip=True "
         "senary-digit-se-pip=True senary-caret-base-pip=True "
-        "septenary-digit-sw-pip=True septenary-caret-ne-spark-pip=True"
+        "septenary-digit-sw-pip=True septenary-caret-ne-spark-pip=True "
+        "octonary-digit-ne-pip=True octonary-caret-sw-spark-pip=True"
     )
 
 

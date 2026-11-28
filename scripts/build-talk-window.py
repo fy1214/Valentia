@@ -25,6 +25,8 @@ OUTER_PIP = (6, 12)
 MID_PIP = (7, 12)
 # Septenary corner spark pip — denser dialog chrome (full ROM OAM still WEAK)
 SPARK_PIP = (11, 24)
+# Octonary rim pip — denser dialog chrome (full ROM OAM still WEAK)
+RIM_PIP = (8, 24)
 BORDER = (248, 248, 248, 255)
 INNER = (0, 0, 104, 255)  # matches .talk-box #000068
 
@@ -86,6 +88,7 @@ def main() -> None:
     outer = tile8(bank, *OUTER_PIP)
     mid = tile8(bank, *MID_PIP)
     spark = tile8(bank, *SPARK_PIP)
+    rim = tile8(bank, *RIM_PIP)
 
     def with_pip(base: Image.Image, pip: Image.Image, at=(0, 0)) -> Image.Image:
         out = base.copy()
@@ -103,6 +106,8 @@ def main() -> None:
         out.paste(mid, (0, 4), mid)
         # Septenary corner spark pip (full ROM dialog OAM still WEAK)
         out.paste(spark, (4, 0), spark)
+        # Octonary rim pip (full ROM dialog OAM still WEAK)
+        out.paste(rim, (4, 4), rim)
         return out
 
     tiles = {
@@ -127,7 +132,8 @@ def main() -> None:
         "(9-slice talk window) tertiary-pip=True quaternary-inner-pip=True "
         "quinary-outer-rim-pip=True "
         "senary-mid-edge-pip=True "
-        "septenary-corner-spark-pip=True"
+        "septenary-corner-spark-pip=True "
+        "octonary-rim-pip=True"
     )
 
 
