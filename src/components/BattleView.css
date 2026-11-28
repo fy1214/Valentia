@@ -1101,7 +1101,7 @@
   flex-shrink: 0;
   align-self: center;
   margin-bottom: 3.5rem;
-  animation: spell-fx-fly 0.5s steps(4) both;
+  animation: spell-fx-fly 0.55s steps(6) both;
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
 }
 
@@ -1112,8 +1112,8 @@
     opacity: 0.35;
   }
   to {
-    background-position-x: calc(var(--spell-fx-size, 48px) * -4);
-    transform: translateX(36px) scale(1.15);
+    background-position-x: calc(var(--spell-fx-size, 48px) * -6);
+    transform: translateX(36px) scale(1.2);
     opacity: 1;
   }
 }

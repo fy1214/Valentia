@@ -20,7 +20,7 @@ import {
   shrineRoleLabel,
 } from "../engine/growth";
 import { playSfx, startBgm, stopBgm, unlockAudio } from "../engine/sfx";
-import { PromoteCeremony } from "./CombatHud";
+import { NesDigits, NesHeart, PromoteCeremony } from "./CombatHud";
 import { Portrait } from "./Portrait";
 import { UnitSprite } from "./UnitSprite";
 import {
@@ -496,9 +496,13 @@ export function WorldMapView({
                 关闭
               </button>
               <h2>状态</h2>
-              <p className="wmap__hint">
+              <p className="wmap__status-gold">
                 {progress.focusRoute === "alm" ? "阿尔姆军" : "赛莉卡军"} ·{" "}
-                {goldFor(progress)}G · 第{progress.worldTurn ?? 0}回合
+                <span className="wmap__gold-row">
+                  G
+                  <NesDigits value={goldFor(progress)} scale={2} pad={4} />
+                </span>
+                · 第{progress.worldTurn ?? 0}回合
               </p>
               <ul className="wmap__status-list">
                 {armyForFocus(progress).map((id) => {
@@ -515,15 +519,21 @@ export function WorldMapView({
                         characterId={id}
                         classId={st.classId}
                         name={c.name}
-                        size={40}
+                        size={48}
                       />
                       <div>
                         <strong>
-                          {c.name} · {CLASSES[st.classId]?.name} Lv.{st.level}
+                          {c.name} · {CLASSES[st.classId]?.name} Lv.
+                          <NesDigits value={st.level} scale={2} pad={2} />
                         </strong>
-                        <p className="wmap__hint">
-                          HP{st.maxHp} 力{st.atk} 技{st.skl} 速{st.spd} 幸{st.lck}{" "}
-                          防{st.def} 魔{st.res}
+                        <p className="wmap__status-hp">
+                          <NesHeart scale={2} />
+                          <NesDigits value={st.maxHp} scale={2} pad={2} />
+                          <span className="wmap__hint">
+                            {" "}
+                            力{st.atk} 技{st.skl} 速{st.spd} 幸{st.lck} 防
+                            {st.def} 魔{st.res}
+                          </span>
                         </p>
                         <p className="wmap__hint">
                           武器：{WEAPONS[eq]?.name ?? eq}
@@ -590,10 +600,19 @@ export function WorldMapView({
                                 characterId={id}
                                 classId={c.classId}
                                 name={c.name}
-                                size={36}
+                                size={40}
                               />
-                              {c.name} · {CLASSES[c.classId]?.name} Lv.{c.level}
-                              {fee > 0 ? ` · ${fee}G` : ""}
+                              <span>
+                                {c.name} · {CLASSES[c.classId]?.name} Lv.
+                                <NesDigits value={c.level} scale={2} pad={2} />
+                                {fee > 0 ? (
+                                  <span className="wmap__gold-row">
+                                    {" "}
+                                    ·
+                                    <NesDigits value={fee} scale={2} pad={3} />G
+                                  </span>
+                                ) : null}
+                              </span>
                             </span>
                             <button
                               type="button"
@@ -601,6 +620,7 @@ export function WorldMapView({
                               disabled={fee > 0 && gold < fee}
                               onClick={() => {
                                 if (fee > 0 && goldFor(progress) < fee) return;
+                                playSfx("ok");
                                 let next =
                                   fee > 0 ? addGold(progress, -fee) : progress;
                                 next = recruitCharacter(next, id);
@@ -941,7 +961,13 @@ function ShopPanel({
 
   return (
     <div className="wmap__promote">
-      <h3>武器整备 · {gold}G</h3>
+      <h3 className="wmap__shop-title">
+        武器整备 ·{" "}
+        <span className="wmap__gold-row">
+          G
+          <NesDigits value={gold} scale={2} pad={4} />
+        </span>
+      </h3>
       <p className="wmap__hint">
         外传原版无武器店：装备来自战场缴获与据点发现。金币主要用于雇佣（如赛巴）。
       </p>

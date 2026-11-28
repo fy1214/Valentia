@@ -1525,13 +1525,23 @@ mustInclude(
 );
 mustInclude(
   "scripts/build-spell-fx.py",
-  ["bank001", "fire", "thunder", "holy", "dark"],
+  ["bank001", "bank008", "FRAMES = 6", "fire", "thunder", "holy", "dark"],
   "spell-fx-chr-build",
 );
 mustInclude(
   "src/components/SpellFx.tsx",
-  ["spell-fx.png", "PALETTE_ROW", "FRAMES"],
+  ["spell-fx.png", "PALETTE_ROW", "FRAMES = 6", "bank008"],
   "spell-fx-component",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["NesDigits", "NesHeart", "wmap__status-hp", "wmap__gold-row"],
+  "nes-status-hire-glyphs",
+);
+mustInclude(
+  "src/components/BattleView.css",
+  ["steps(6)", "spell-fx-fly"],
+  "spell-fx-six-step-css",
 );
 mustInclude(
   "src/components/BattleView.tsx",
@@ -1542,8 +1552,8 @@ mustInclude(
   const buf = readFileSync(join(root, "public/art/spell-fx.png"));
   const w = buf.readUInt32BE(16);
   const h = buf.readUInt32BE(20);
-  if (w < 64 || h < 80) {
-    console.error(`FAIL spell-fx atlas: expected ≥64×80, got ${w}×${h}`);
+  if (w < 96 || h < 80) {
+    console.error(`FAIL spell-fx atlas: expected ≥96×80, got ${w}×${h}`);
     process.exit(1);
   }
   console.log("OK spell-fx-atlas", { w, h });

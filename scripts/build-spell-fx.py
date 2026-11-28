@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build public/art/spell-fx.png — NES CHR spell/projectile frames.
+"""Build public/art/spell-fx.png — NES CHR spell/projectile + impact frames.
 
-Layout: 5 palettes (fire/thunder/holy/dark/arcane) × 4 frames, each 16×16.
-Source metas: bank001 orb/impact tiles + bank000 arrow tips, colorized per palette.
+Layout: 5 palettes (fire/thunder/holy/dark/arcane) × 6 frames, each 16×16.
+Frames 0–1: bank001 orbs · 2–3: bank008 spirals · 4–5: bank008 impact burst.
 """
 from pathlib import Path
 from PIL import Image
@@ -11,15 +11,17 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "public/art/chr"
 OUT = ROOT / "public/art/spell-fx.png"
 CELL = 16
-FRAMES = 4
+FRAMES = 6
 PALETTES = ("fire", "thunder", "holy", "dark", "arcane")
 
-# (bank, mx, my) animation frames — orb / spark / impact / fade
+# (bank, mx, my) — fly-in orbs → spiral charge → impact burst
 FRAME_SRC = [
     ("bank001", 4, 12),
     ("bank001", 5, 12),
-    ("bank001", 6, 12),
-    ("bank001", 1, 14),
+    ("bank008", 1, 2),
+    ("bank008", 2, 2),
+    ("bank008", 3, 5),
+    ("bank008", 4, 5),
 ]
 
 # RGB triples: dark, mid, hi
@@ -86,7 +88,10 @@ def main() -> None:
             atlas.paste(colorize(fr, dark, mid, hi), (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
-    print(f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} palettes={len(PALETTES)} frames={FRAMES}")
+    print(
+        f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} "
+        f"palettes={len(PALETTES)} frames={FRAMES} bank008=impact"
+    )
 
 
 if __name__ == "__main__":

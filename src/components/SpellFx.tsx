@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
-const FRAMES = 4;
+/** Must match scripts/build-spell-fx.py FRAMES (orb → spiral → impact). */
+const FRAMES = 6;
 const PALETTE_ROW: Record<string, number> = {
   fire: 0,
   thunder: 1,
@@ -16,7 +17,7 @@ interface Props {
   className?: string;
 }
 
-/** CHR-based spell/projectile flash (bank001 orbs, palette-tinted). */
+/** CHR spell FX — bank001 orbs + bank008 spiral/impact, palette-tinted. */
 export function SpellFx({ palette, size = 48, className = "" }: Props) {
   const row = PALETTE_ROW[palette] ?? PALETTE_ROW.arcane!;
   const style: CSSProperties = {
@@ -27,8 +28,8 @@ export function SpellFx({ palette, size = 48, className = "" }: Props) {
     backgroundSize: `${FRAMES * size}px ${5 * size}px`,
     backgroundPositionY: `-${row * size}px`,
     imageRendering: "pixelated",
-    // CSS anim steps through X
     ["--spell-fx-size" as string]: `${size}px`,
+    ["--spell-fx-frames" as string]: String(FRAMES),
   };
   return (
     <span

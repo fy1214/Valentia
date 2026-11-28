@@ -185,8 +185,38 @@
 }
 
 .wmap__status-row strong {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
   font-size: 0.85rem;
+}
+
+.wmap__status-gold {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: #c8c8f8;
+}
+
+.wmap__status-hp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0.2rem 0;
+}
+
+.wmap__gold-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.45rem;
+  color: #f8d030;
 }
 
 .wmap__party--left {
