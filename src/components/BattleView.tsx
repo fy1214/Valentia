@@ -1128,6 +1128,42 @@ export function BattleView({
           </div>
         )}
 
+        <footer className="battle__hud">
+          <div className="battle__hud-row">
+            <strong className="battle__hud-title">
+              {hoverUnit?.name ?? selectedUnit?.name ?? chapter.subtitle}
+            </strong>
+            <span className="battle__hud-meta">
+              {phase === "player"
+                ? "我方"
+                : phase === "enemy"
+                  ? "敌方"
+                  : phase === "victory"
+                    ? "胜利"
+                    : phase === "defeat"
+                      ? "败北"
+                      : phase}
+              {" · "}
+              {map.objective}
+            </span>
+          </div>
+          {(hoverUnit || selectedUnit) && (
+            <p className="battle__hud-stats">
+              {(() => {
+                const u = hoverUnit ?? selectedUnit!;
+                return `HP ${u.hp}/${u.maxHp} · 力${u.atk} 技${u.skl} 速${u.spd} 幸${u.lck} 防${u.def} 魔${u.res}`;
+              })()}
+            </p>
+          )}
+          {forecast && (
+            <p className="battle__hud-stats">
+              预估 {forecast.dmg}
+              {forecast.double ? "×2" : ""} · 命中 {forecast.hit}% · 必杀{" "}
+              {forecast.crit}%
+            </p>
+          )}
+        </footer>
+
         {sideOpen && (
         <aside className="battle__side">
           <section className="panel">

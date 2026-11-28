@@ -6,7 +6,6 @@ import { isDungeonNode } from "../data/dungeons";
 import { HUB_HIRE_COST, recruitsForHub } from "../data/recruits";
 import {
   classCanUseWeapon,
-  shopStockForHub,
   WEAPONS,
   weaponForClass,
 } from "../data/weapons";
@@ -860,9 +859,13 @@ export function WorldMapView({
 }
 
 
+/**
+ * NES Gaiden has no armories — hubs only equip/sell loot already found
+ * (boss drops, village finds, story grants). Gold is mainly for hires.
+ */
 function ShopPanel({
   progress,
-  hubId,
+  hubId: _hubId,
   onProgress,
 }: {
   progress: CampaignProgress;
@@ -875,14 +878,17 @@ function ShopPanel({
   const equipped =
     progress.equipment?.[buyer] ?? weaponForClass(classId).id;
   const accessory = progress.accessories?.[buyer];
-  const stock = shopStockForHub(hubId);
   const gold = goldFor(progress);
+  const bag = progress.bags?.[buyer] ?? [];
 
   return (
     <div className="wmap__promote">
-      <h3>武器店 · {gold}G</h3>
+      <h3>武器整备 · {gold}G</h3>
+      <p className="wmap__hint">
+        外传原版无武器店：装备来自战场缴获与据点发现。金币主要用于雇佣（如赛巴）。
+      </p>
       <label className="wmap__shop-buyer">
-        装备对象
+        整备对象
         <select value={buyer} onChange={(e) => setBuyer(e.target.value)}>
           {army.map((id) => (
             <option key={id} value={id}>
@@ -896,139 +902,75 @@ function ShopPanel({
         {accessory ? ` · 饰品：${WEAPONS[accessory]?.name ?? accessory}` : ""} ·{" "}
         {CLASSES[classId]?.name ?? classId}
       </p>
-      <ul>
-        {stock.map((wid) => {
-          const w = WEAPONS[wid];
-          if (!w || w.cost <= 0) return null;
-          const usable = classCanUseWeapon(classId, wid, buyer);
-          if (!usable) return null;
-          const isAccessory =
-            w.kind === "shield" ||
-            !!(w.passive && w.passive !== "expel" && w.passive !== "warp") ||
-            !!w.defBonus ||
-            !!w.doubleGrowth;
-          return (
-            <li key={wid}>
-              <span>
-                {w.name}
-                {isAccessory
-                  ? w.kind === "shield"
-                    ? ` · 防+${w.defBonus ?? 0}${w.resBonus ? ` 魔防+${w.resBonus}` : ""}${w.terrorDefBonus ? " · 对魔物" : ""}`
-                    : w.passive === "rewarp"
-                      ? " · 战斗中传送一次"
-                      : w.passive === "speed"
-                        ? " · 移动+5 · 速度锁定"
-                        : w.passive === "mage"
-                          ? " · 魔法射程5"
-                          : w.passive === "prayer"
-                            ? " · 残血必暴"
-                            : w.passive === "angel"
-                              ? " · 幸运40 · 成长加倍"
-                              : ` · 每回合回${w.passiveAmount ?? 5}HP`
-                  : ` · Mt${w.mt} Hit${w.hit}`}
-                {w.hpCost ? ` · HP${w.hpCost}` : ""} · {w.cost}G
-              </span>
-              <button
-                type="button"
-                className="battle__btn"
-                disabled={gold < w.cost}
-                onClick={() => {
-                  if (goldFor(progress) < w.cost) return;
-                  const bag = progress.bags?.[buyer] ?? [];
-                  const nextBag = bag.includes(w.id) ? bag : [...bag, w.id];
-                  const paid = addGold(progress, -w.cost);
-                  if (isAccessory) {
-                    onProgress({
-                      ...paid,
-                      accessories: {
-                        ...(paid.accessories ?? {}),
-                        [buyer]: w.id,
-                      },
-                      bags: { ...(paid.bags ?? {}), [buyer]: nextBag },
-                    });
-                  } else {
-                    onProgress({
-                      ...paid,
-                      equipment: { ...(paid.equipment ?? {}), [buyer]: w.id },
-                      bags: { ...(paid.bags ?? {}), [buyer]: nextBag },
-                    });
+      {bag.length === 0 ? (
+        <p className="wmap__hint">背包空空——击败首领或探访村庄可获得武器。</p>
+      ) : (
+        <ul>
+          {bag.map((wid) => {
+            const w = WEAPONS[wid];
+            if (!w) return null;
+            const isAccessory =
+              w.kind === "shield" ||
+              !!(w.passive && w.passive !== "expel" && w.passive !== "warp") ||
+              !!w.defBonus ||
+              !!w.doubleGrowth;
+            const on = isAccessory ? accessory === wid : equipped === wid;
+            const sell = Math.floor(w.cost / 2);
+            return (
+              <li key={wid}>
+                <span>
+                  {w.name}
+                  {on ? "（装备中）" : ""}
+                  {sell > 0 ? ` · 售价 ${sell}G` : ""}
+                </span>
+                <button
+                  type="button"
+                  className="battle__btn"
+                  disabled={on || !classCanUseWeapon(classId, wid, buyer)}
+                  onClick={() =>
+                    isAccessory
+                      ? onProgress({
+                          ...progress,
+                          accessories: {
+                            ...(progress.accessories ?? {}),
+                            [buyer]: wid,
+                          },
+                        })
+                      : onProgress({
+                          ...progress,
+                          equipment: {
+                            ...(progress.equipment ?? {}),
+                            [buyer]: wid,
+                          },
+                        })
                   }
-                }}
-              >
-                购入并装备
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {(progress.bags?.[buyer]?.length ?? 0) > 0 && (
-        <>
-          <h3>背包 · 装备 / 出售</h3>
-          <ul>
-            {(progress.bags?.[buyer] ?? []).map((wid) => {
-              const w = WEAPONS[wid];
-              if (!w) return null;
-              const isAccessory = !!w.passive;
-              const on = isAccessory ? accessory === wid : equipped === wid;
-              const sell = Math.floor(w.cost / 2);
-              return (
-                <li key={wid}>
-                  <span>
-                    {w.name}
-                    {on ? "（装备中）" : ""}
-                    {sell > 0 ? ` · 售价 ${sell}G` : ""}
-                  </span>
-                  <button
-                    type="button"
-                    className="battle__btn"
-                    disabled={on || !classCanUseWeapon(classId, wid, buyer)}
-                    onClick={() =>
-                      isAccessory
-                        ? onProgress({
-                            ...progress,
-                            accessories: {
-                              ...(progress.accessories ?? {}),
-                              [buyer]: wid,
-                            },
-                          })
-                        : onProgress({
-                            ...progress,
-                            equipment: {
-                              ...(progress.equipment ?? {}),
-                              [buyer]: wid,
-                            },
-                          })
+                >
+                  装备
+                </button>
+                <button
+                  type="button"
+                  className="battle__btn battle__btn--ghost"
+                  disabled={on || sell <= 0}
+                  onClick={() => {
+                    const nextBag = bag.filter((id) => id !== wid);
+                    const nextAcc = { ...(progress.accessories ?? {}) };
+                    if (isAccessory && nextAcc[buyer] === wid) {
+                      delete nextAcc[buyer];
                     }
-                  >
-                    装备
-                  </button>
-                  <button
-                    type="button"
-                    className="battle__btn battle__btn--ghost"
-                    disabled={on || sell <= 0}
-                    onClick={() => {
-                      const bag = (progress.bags?.[buyer] ?? []).filter(
-                        (id) => id !== wid,
-                      );
-                      const nextAcc = { ...(progress.accessories ?? {}) };
-                      if (isAccessory && nextAcc[buyer] === wid) {
-                        delete nextAcc[buyer];
-                      }
-                      const sold = addGold(progress, sell);
-                      onProgress({
-                        ...sold,
-                        bags: { ...(sold.bags ?? {}), [buyer]: bag },
-                        accessories: nextAcc,
-                      });
-                    }}
-                  >
-                    出售
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
+                    const sold = addGold(progress, sell);
+                    onProgress({
+                      ...sold,
+                      bags: { ...(sold.bags ?? {}), [buyer]: nextBag },
+                      accessories: nextAcc,
+                    });
+                  }}
+                >
+                  出售
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );

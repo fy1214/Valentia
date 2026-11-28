@@ -288,14 +288,12 @@ mustInclude(
     "canPromote",
     "promoteTargets",
     "转职",
-    "入队",
-    "武器店",
-    "shopStockForHub",
+    "武器整备",
+    "外传原版无武器店",
     "classCanUseWeapon",
     "出售",
     "英灵录",
     "accessories",
-    "passiveAmount",
     "竞技场",
     "celica-arena",
     "圣泉",
@@ -516,11 +514,23 @@ mustInclude(
     "SHOP_TIER_LATE",
     "SHOP_BY_HUB",
     "shopStockForHub",
-    '"alm-hub-zofia"',
-    '"celica-mila"',
-    'hubId.includes("zofia")',
   ],
   "hub-shop-tiers",
+);
+mustInclude(
+  "src/components/WorldMapView.tsx",
+  ["武器整备", "外传原版无武器店", "背包空空"],
+  "gaiden-no-armory",
+);
+mustInclude(
+  "src/data/bossDrops.ts",
+  ['"alm-northern-gate": "ridersbane"', '"celica-desert-keep"', "BOSS_DROPS"],
+  "gaiden-boss-loot",
+);
+mustInclude(
+  "src/components/BattleView.tsx",
+  ["battle__hud", "battle__hud-stats"],
+  "nes-battle-hud",
 );
 mustInclude(
   "src/data/villages.ts",

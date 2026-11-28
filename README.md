@@ -47,7 +47,7 @@ npm run build
 - Mid-battle adjacent free trade; Duma warp pads
 - Bow/magic combat projectiles; weapon weight → attack speed
 - Witch warp AI, cantor summons (NES Gaiden has no battle fog — FOW hook disabled)
-- Shops / bags, villager multi-path promote; Alm story weapons
+- No armories (NES Gaiden): equip/sell loot from boss drops & finds; hire gold; bags; villager multi-path promote; Alm story weapons
 - NES CHR unit + portrait + battler + terrain atlases
 - Procedural map / battle / dungeon BGM + UI SFX
 

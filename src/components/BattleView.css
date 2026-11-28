@@ -168,10 +168,51 @@
   }
 }
 
+.battle__hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  padding: 0.35rem 0.5rem 0.4rem;
+  background: #000080;
+  border-top: 3px solid #f8f8f8;
+  color: #f8f8f8;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.battle__hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+}
+
+.battle__hud-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.48rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.battle__hud-meta {
+  font-size: 0.72rem;
+  color: #c8c8f8;
+}
+
+.battle__hud-stats {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  color: #f8f8f8;
+  line-height: 1.35;
+}
+
 .battle__cmd-strip {
   position: absolute;
   left: 50%;
-  bottom: 0.45rem;
+  bottom: 3.1rem;
   transform: translateX(-50%);
   z-index: 9;
   display: flex;
