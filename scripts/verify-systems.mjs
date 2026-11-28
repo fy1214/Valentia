@@ -2298,6 +2298,9 @@ mustInclude(
     "CARET_PIP",
     "tertiary-pip=True",
     "Dense tertiary caret edge pip",
+    "CARET_QUAT",
+    "Quaternary caret tip pip under edge",
+    "quaternary-tip-pip=True",
   ],
   "cmd-cursor-tertiary-pip",
 );
