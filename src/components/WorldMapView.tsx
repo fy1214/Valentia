@@ -30,6 +30,9 @@ import {
 import "./BattleView.css";
 import "./WorldMapView.css";
 
+/** NES Gaiden overworld backdrop (public/art/world-map-fe2.png). */
+const NES_OVERWORLD_ART = "/art/world-map-fe2.png";
+
 const STEP = 1.6;
 const ENTER_RADIUS = 4.2;
 const BOUNDS = { minX: 4, maxX: 96, minY: 6, maxY: 94 };
@@ -70,6 +73,8 @@ export function WorldMapView({
   const stageRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(() => mapPosFor(progress));
   const [facing, setFacing] = useState<"left" | "right">("right");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hubOpen, setHubOpen] = useState(false);
   const progressRef = useRef(progress);
   progressRef.current = progress;
   const onProgressRef = useRef(onProgress);
@@ -124,10 +129,17 @@ export function WorldMapView({
     if (node.kind === "hub") {
       playSfx("ok");
       onProgress(visitHub(parked, nodeId));
+      setHubOpen(true);
       return;
     }
 
     if (node.kind === "battle" && node.chapterId) {
+      // Cleared battle / shrine nodes reopen as hubs (shop / spring / promote).
+      if (cleared.has(nodeId) && !fromRoam) {
+        onProgress(visitHub(parked, nodeId));
+        setHubOpen(true);
+        return;
+      }
       playSfx("ok");
       onProgress(parked);
       if (isDungeonNode(nodeId) && onEnterDungeon) {
@@ -138,6 +150,11 @@ export function WorldMapView({
     }
   };
 
+  const tryEnterNearest = () => {
+    if (!nearestOpen) return;
+    select(nearestOpen.id, true);
+  };
+
   useEffect(() => {
     stageRef.current?.focus();
   }, []);
@@ -146,6 +163,18 @@ export function WorldMapView({
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (e.key === "Escape") {
+        e.preventDefault();
+        if (hubOpen) {
+          setHubOpen(false);
+          return;
+        }
+        setMenuOpen((v) => !v);
+        return;
+      }
+
+      if (menuOpen || hubOpen) return;
 
       if (e.key === "Enter" || e.key === " " || e.key === "e" || e.key === "E") {
         if (nearestOpen) {
@@ -187,7 +216,7 @@ export function WorldMapView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [nearestOpen]);
+  }, [nearestOpen, menuOpen, hubOpen]);
 
   // Persist roam coords when leaving the map screen / unmount
   useEffect(() => {
@@ -198,371 +227,378 @@ export function WorldMapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const here = CAMPAIGN_NODES[progress.locationId];
+  const nearNode = nearestOpen ? CAMPAIGN_NODES[nearestOpen.id] : null;
+  const atHubServices =
+    here?.kind === "hub" ||
+    (progress.cleared.includes(progress.locationId) &&
+      (isDungeonNode(progress.locationId) ||
+        progress.locationId.includes("statue") ||
+        progress.locationId.includes("shrine")));
+
   return (
     <section className="wmap">
-      <header className="wmap__top">
-        <div>
-          <p className="wmap__brand">VALENTIA</p>
-          <h1 className="wmap__title">瓦伦西亚大陆</h1>
-          <p className="wmap__lede">
-            外传双军同图：停驻军可见；切换路线回到该军位置。WASD 步行，Enter 进入。
-          </p>
-        </div>
-        <div className="wmap__actions">
-          <button
-            type="button"
-            className={
-              progress.focusRoute === "alm" ? "wmap__tab wmap__tab--on" : "wmap__tab"
-            }
-            onClick={() => {
-              playSfx("ok");
-              onProgress(switchFocusRoute(progress, "alm", pos));
-            }}
-          >
-            阿尔姆线
-          </button>
-          <button
-            type="button"
-            className={
-              progress.focusRoute === "celica"
-                ? "wmap__tab wmap__tab--on"
-                : "wmap__tab"
-            }
-            onClick={() => {
-              playSfx("ok");
-              onProgress(switchFocusRoute(progress, "celica", pos));
-            }}
-          >
-            赛莉卡线
-          </button>
-          <button type="button" className="battle__btn" onClick={onTitle}>
-            标题
-          </button>
-        </div>
-      </header>
-
-      <div
-        className="wmap__stage"
-        ref={stageRef}
-        tabIndex={0}
-        role="application"
-        aria-label="瓦伦西亚大地图，可用方向键移动"
-      >
-        <div className="wmap__sea" aria-hidden />
-        <div className="wmap__land" aria-hidden />
-        <svg className="wmap__routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          {Object.values(CAMPAIGN_NODES).flatMap((node) =>
-            node.next.map((nid) => {
-              const dest = CAMPAIGN_NODES[nid];
-              if (!dest) return null;
-              const lit = cleared.has(node.id) || available.has(nid) || nid === progress.locationId;
-              return (
-                <line
-                  key={`${node.id}->${nid}`}
-                  x1={node.x}
-                  y1={node.y}
-                  x2={dest.x}
-                  y2={dest.y}
-                  className={lit ? "wmap__route wmap__route--lit" : "wmap__route"}
-                />
-              );
-            }),
-          )}
-        </svg>
-        {Object.values(CAMPAIGN_NODES).map((node) => {
-          const isCleared = cleared.has(node.id);
-          const isHere = progress.locationId === node.id;
-          const isOpen = available.has(node.id) || isHere;
-          const near = nearestOpen?.id === node.id;
-          const dimRoute =
-            node.route !== "shared" &&
-            node.route !== progress.focusRoute &&
-            !isHere;
-          return (
-            <button
-              key={node.id}
-              type="button"
-              className={[
-                "wmap__node",
-                `wmap__node--${node.kind}`,
-                `wmap__node--${node.route}`,
-                isDungeonNode(node.id) ? "wmap__node--dungeon" : "",
-                isCleared ? "wmap__node--cleared" : "",
-                isHere ? "wmap__node--here" : "",
-                isOpen ? "wmap__node--open" : "wmap__node--locked",
-                near ? "wmap__node--near" : "",
-                dimRoute ? "wmap__node--dim" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              style={{ left: `${node.x}%`, top: `${node.y}%` }}
-              disabled={!isOpen}
-              onClick={() => select(node.id)}
-              title={
-                isDungeonNode(node.id)
-                  ? `${node.blurb}（神殿／塔内多房间探索）`
-                  : node.blurb
-              }
+      <div className="wmap__shell">
+        <div
+          className="wmap__stage"
+          ref={stageRef}
+          tabIndex={0}
+          role="application"
+          aria-label="外传大地图：方向键移动，Enter 进入，Esc 指令"
+          data-overworld={NES_OVERWORLD_ART}
+        >
+          {Object.values(CAMPAIGN_NODES).map((node) => {
+            const isCleared = cleared.has(node.id);
+            const isHere = progress.locationId === node.id;
+            const isOpen = available.has(node.id) || isHere;
+            const near = nearestOpen?.id === node.id;
+            const dimRoute =
+              node.route !== "shared" &&
+              node.route !== progress.focusRoute &&
+              !isHere;
+            return (
+              <button
+                key={node.id}
+                type="button"
+                className={[
+                  "wmap__node",
+                  `wmap__node--${node.kind}`,
+                  `wmap__node--${node.route}`,
+                  isDungeonNode(node.id) ? "wmap__node--dungeon" : "",
+                  isCleared ? "wmap__node--cleared" : "",
+                  isHere ? "wmap__node--here" : "",
+                  isOpen ? "wmap__node--open" : "wmap__node--locked",
+                  near ? "wmap__node--near" : "",
+                  dimRoute ? "wmap__node--dim" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                style={{ left: `${node.x}%`, top: `${node.y}%` }}
+                disabled={!isOpen}
+                onClick={() => select(node.id)}
+                title={node.title}
+              >
+                <span className="wmap__node-glyph" aria-hidden />
+                <span className="wmap__node-label">{node.title}</span>
+              </button>
+            );
+          })}
+          {showParkedOther && (
+            <div
+              className={`wmap__party wmap__party--parked wmap__party--${otherRoute}`}
+              style={{ left: `${otherPos.x}%`, top: `${otherPos.y}%` }}
+              title={`${CHARACTERS[otherLordId]?.name ?? otherLordId}军（停驻）`}
+              aria-hidden
             >
-              <span className="wmap__node-glyph" aria-hidden />
-              <span className="wmap__node-label">{node.title}</span>
-            </button>
-          );
-        })}
-        {showParkedOther && (
+              <UnitSprite
+                name={CHARACTERS[otherLordId]?.name ?? otherLordId}
+                classId={otherLordClass}
+                team="player"
+                hp={progress.units[otherLordId]?.maxHp ?? 20}
+                maxHp={progress.units[otherLordId]?.maxHp ?? 20}
+              />
+              <span className="wmap__party-tag">
+                {otherRoute === "alm" ? "阿尔姆" : "赛莉卡"}
+              </span>
+            </div>
+          )}
           <div
-            className={`wmap__party wmap__party--parked wmap__party--${otherRoute}`}
-            style={{ left: `${otherPos.x}%`, top: `${otherPos.y}%` }}
-            title={`${CHARACTERS[otherLordId]?.name ?? otherLordId}军（停驻）`}
+            className={`wmap__party wmap__party--active wmap__party--${progress.focusRoute} wmap__party--${facing}`}
+            style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
             aria-hidden
           >
             <UnitSprite
-              name={CHARACTERS[otherLordId]?.name ?? otherLordId}
-              classId={otherLordClass}
+              name={CHARACTERS[lordId]?.name ?? lordId}
+              classId={lordClass}
               team="player"
-              hp={progress.units[otherLordId]?.maxHp ?? 20}
-              maxHp={progress.units[otherLordId]?.maxHp ?? 20}
+              hp={progress.units[lordId]?.maxHp ?? 20}
+              maxHp={progress.units[lordId]?.maxHp ?? 20}
             />
-            <span className="wmap__party-tag">
-              {otherRoute === "alm" ? "阿尔姆" : "赛莉卡"}
+            <span className="wmap__party-tag wmap__party-tag--active">
+              {progress.focusRoute === "alm" ? "阿尔姆" : "赛莉卡"}
             </span>
           </div>
-        )}
-        <div
-          className={`wmap__party wmap__party--active wmap__party--${progress.focusRoute} wmap__party--${facing}`}
-          style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-          aria-hidden
-        >
-          <UnitSprite
-            name={CHARACTERS[lordId]?.name ?? lordId}
-            classId={lordClass}
-            team="player"
-            hp={progress.units[lordId]?.maxHp ?? 20}
-            maxHp={progress.units[lordId]?.maxHp ?? 20}
-          />
-          <span className="wmap__party-tag wmap__party-tag--active">
-            {progress.focusRoute === "alm" ? "阿尔姆" : "赛莉卡"}
-          </span>
-        </div>
-        {nearestOpen && (
-          <div
-            className="wmap__enter-hint"
-            style={{
-              left: `${CAMPAIGN_NODES[nearestOpen.id]!.x}%`,
-              top: `${Math.max(2, CAMPAIGN_NODES[nearestOpen.id]!.y - 6)}%`,
-            }}
-          >
-            Enter 进入 · {CAMPAIGN_NODES[nearestOpen.id]!.title}
-            {isDungeonNode(nearestOpen.id) ? "（神殿）" : ""}
-          </div>
-        )}
-      </div>
 
-      <aside className="wmap__panel">
-        <h2>{CAMPAIGN_NODES[progress.locationId]?.title ?? "——"}</h2>
-        <p>
-          {CAMPAIGN_NODES[progress.locationId]?.blurb}
-          {isDungeonNode(progress.locationId)
-            ? " · 进入后将探索神殿内部房间。"
-            : ""}
-        </p>
-        <p className="wmap__meta">
-          已通关节点 {progress.cleared.length} · 本军{" "}
-          {armyForFocus(progress).length} 人 · 名册 {progress.roster.length} · 本军金币{" "}
-          {goldFor(progress)}G
-          {nearestOpen ? ` · 靠近「${CAMPAIGN_NODES[nearestOpen.id]?.title}」` : ""}
-        </p>
-        <p className="wmap__hint">
-          方向键／WASD 步行；双军分进——阿尔姆与赛莉卡各自编制，汇合前不可混编。走近地点后 Enter／空格／E 进入。
-        </p>
-
-        {(CAMPAIGN_NODES[progress.locationId]?.kind === "hub" ||
-          (progress.cleared.includes(progress.locationId) &&
-            (isDungeonNode(progress.locationId) ||
-              progress.locationId.includes("statue") ||
-              progress.locationId.includes("shrine")))) && (
-          <>
-            {CAMPAIGN_NODES[progress.locationId]?.kind === "hub" && (
-              <>
-            <div className="wmap__promote">
-              <h3>村庄招募</h3>
-              <ul>
-                {recruitsForHub(progress.locationId)
-                  .filter((id) => !progress.roster.includes(id))
-                  .filter((id) => {
-                    const c = CHARACTERS[id];
-                    if (!c) return false;
-                    if (progress.locationId === "merge-ready") return true;
-                    const focus = progress.focusRoute;
-                    return c.route === focus || c.route === "both";
-                  })
-                  .map((id) => {
-                    const c = CHARACTERS[id];
-                    if (!c) return null;
-                    return (
-                      <li key={id}>
-                        <span className="wmap__recruit-row">
-                          <Portrait
-                            characterId={id}
-                            classId={c.classId}
-                            name={c.name}
-                            size={36}
-                          />
-                          {c.name} · {CLASSES[c.classId]?.name} Lv.{c.level}
-                        </span>
-                        <button
-                          type="button"
-                          className="battle__btn"
-                          onClick={() => onProgress(recruitCharacter(progress, id))}
-                        >
-                          入队
-                        </button>
-                      </li>
-                    );
-                  })}
-              </ul>
-              {recruitsForHub(progress.locationId).every((id) =>
-                progress.roster.includes(id),
-              ) && <p className="wmap__hint">此地暂无新同伴。</p>}
-            </div>
-
-            <ShopPanel
-              progress={progress}
-              hubId={progress.locationId}
-              onProgress={onProgress}
-            />
-
-            <TradePanel progress={progress} onProgress={onProgress} />
-
-            <div className="wmap__promote">
-              <h3>圣泉</h3>
-              <p className="wmap__hint">
-                外传圣泉：涤净伤势，全员获得少许经验（每座村庄可祈愿一次）。
-              </p>
+          {menuOpen && (
+            <div className="wmap__menu" role="menu">
               <button
                 type="button"
-                className="battle__btn"
-                disabled={progress.cleared.includes(`spring:${progress.locationId}`)}
                 onClick={() => {
-                  const mark = `spring:${progress.locationId}`;
-                  if (progress.cleared.includes(mark)) return;
-                  const units = { ...progress.units };
-                  for (const id of armyForFocus(progress)) {
-                    const st = units[id];
-                    if (!st) continue;
-                    units[id] = gainExp(st, 8).state;
-                  }
-                  onProgress({
-                    ...progress,
-                    units,
-                    cleared: [...progress.cleared, mark],
-                  });
+                  playSfx("ok");
+                  onProgress(switchFocusRoute(progress, "alm", pos));
+                  setMenuOpen(false);
                 }}
               >
-                {progress.cleared.includes(`spring:${progress.locationId}`)
-                  ? "已祈愿"
-                  : "圣泉祈愿"}
+                ▶ 阿尔姆军
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playSfx("ok");
+                  onProgress(switchFocusRoute(progress, "celica", pos));
+                  setMenuOpen(false);
+                }}
+              >
+                ▶ 赛莉卡军
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onTitle();
+                }}
+              >
+                ▶ 标题画面
+              </button>
+              <button type="button" onClick={() => setMenuOpen(false)}>
+                ▶ 关闭
               </button>
             </div>
+          )}
 
-            {(progress.focusRoute === "celica" ||
-              progress.locationId.startsWith("celica") ||
-              progress.locationId === "merge-ready") && (
-              <div className="wmap__promote">
-                <h3>竞技场</h3>
-                <p className="wmap__hint">
-                  外传式试炼战：赢得金币，败则撤回地图（不影响主线）。
-                </p>
-                <button
-                  type="button"
-                  className="battle__btn"
-                  onClick={() => onEnterBattle("celica-arena", "celica-arena")}
-                >
-                  挑战竞技场
-                </button>
-              </div>
-            )}
+          {hubOpen && atHubServices && (
+            <div className="wmap__sheet" role="dialog" aria-label="据点">
+              <button
+                type="button"
+                className="wmap__sheet-close"
+                onClick={() => setHubOpen(false)}
+              >
+                关闭
+              </button>
+              <h2>{here?.title ?? "据点"}</h2>
+              <p>{here?.blurb}</p>
+              <>
+                          {CAMPAIGN_NODES[progress.locationId]?.kind === "hub" && (
+                            <>
+                          <div className="wmap__promote">
+                            <h3>村庄招募</h3>
+                            <ul>
+                              {recruitsForHub(progress.locationId)
+                                .filter((id) => !progress.roster.includes(id))
+                                .filter((id) => {
+                                  const c = CHARACTERS[id];
+                                  if (!c) return false;
+                                  if (progress.locationId === "merge-ready") return true;
+                                  const focus = progress.focusRoute;
+                                  return c.route === focus || c.route === "both";
+                                })
+                                .map((id) => {
+                                  const c = CHARACTERS[id];
+                                  if (!c) return null;
+                                  return (
+                                    <li key={id}>
+                                      <span className="wmap__recruit-row">
+                                        <Portrait
+                                          characterId={id}
+                                          classId={c.classId}
+                                          name={c.name}
+                                          size={36}
+                                        />
+                                        {c.name} · {CLASSES[c.classId]?.name} Lv.{c.level}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        className="battle__btn"
+                                        onClick={() => onProgress(recruitCharacter(progress, id))}
+                                      >
+                                        入队
+                                      </button>
+                                    </li>
+                                  );
+                                })}
+                            </ul>
+                            {recruitsForHub(progress.locationId).every((id) =>
+                              progress.roster.includes(id),
+                            ) && <p className="wmap__hint">此地暂无新同伴。</p>}
+                          </div>
 
-            {(progress.fallen?.length ?? 0) > 0 && (
-              <div className="wmap__promote wmap__fallen">
-                <h3>英灵录</h3>
-                <p className="wmap__hint">
-                  {progress.fallen
-                    .map((id) => CHARACTERS[id]?.name ?? id)
-                    .join("、")}
-                  — 已永久离队（外传规则）。
-                </p>
-              </div>
-            )}
-              </>
-            )}
+                          <ShopPanel
+                            progress={progress}
+                            hubId={progress.locationId}
+                            onProgress={onProgress}
+                          />
 
-            <div className="wmap__promote">
-              <h3>神殿转职（Lv.3+）</h3>
-              <ul>
-                {armyForFocus(progress).map((id) => {
-                  const st = progress.units[id];
-                  if (!st || !canPromote(st)) return null;
-                  const targets = promoteTargets(st);
-                  const multi = targets.length > 1;
-                  return (
-                    <li key={id}>
-                      <span>
-                        {CHARACTERS[id]?.name ?? id} · {CLASSES[st.classId]?.name}{" "}
-                        Lv.{st.level}
-                        {!multi && targets[0]
-                          ? ` → ${CLASSES[targets[0]]?.name ?? targets[0]}`
-                          : multi
-                            ? " · 选择职业"
-                            : ""}
-                      </span>
-                      {multi ? (
-                        <span className="wmap__promote-picks">
-                          {targets.map((tid) => (
+                          <TradePanel progress={progress} onProgress={onProgress} />
+
+                          <div className="wmap__promote">
+                            <h3>圣泉</h3>
+                            <p className="wmap__hint">
+                              外传圣泉：涤净伤势，全员获得少许经验（每座村庄可祈愿一次）。
+                            </p>
                             <button
-                              key={tid}
                               type="button"
                               className="battle__btn"
+                              disabled={progress.cleared.includes(`spring:${progress.locationId}`)}
                               onClick={() => {
-                                const p = promote(st, tid);
-                                if (!p) return;
+                                const mark = `spring:${progress.locationId}`;
+                                if (progress.cleared.includes(mark)) return;
+                                const units = { ...progress.units };
+                                for (const id of armyForFocus(progress)) {
+                                  const st = units[id];
+                                  if (!st) continue;
+                                  units[id] = gainExp(st, 8).state;
+                                }
                                 onProgress({
                                   ...progress,
-                                  units: { ...progress.units, [id]: p },
+                                  units,
+                                  cleared: [...progress.cleared, mark],
                                 });
                               }}
                             >
-                              {CLASSES[tid]?.name ?? tid}
+                              {progress.cleared.includes(`spring:${progress.locationId}`)
+                                ? "已祈愿"
+                                : "圣泉祈愿"}
                             </button>
-                          ))}
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          className="battle__btn"
-                          onClick={() => {
-                            const p = promote(st);
-                            if (!p) return;
-                            onProgress({
-                              ...progress,
-                              units: { ...progress.units, [id]: p },
-                            });
-                          }}
-                        >
-                          转职
-                        </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+                          </div>
+
+                          {(progress.focusRoute === "celica" ||
+                            progress.locationId.startsWith("celica") ||
+                            progress.locationId === "merge-ready") && (
+                            <div className="wmap__promote">
+                              <h3>竞技场</h3>
+                              <p className="wmap__hint">
+                                外传式试炼战：赢得金币，败则撤回地图（不影响主线）。
+                              </p>
+                              <button
+                                type="button"
+                                className="battle__btn"
+                                onClick={() => onEnterBattle("celica-arena", "celica-arena")}
+                              >
+                                挑战竞技场
+                              </button>
+                            </div>
+                          )}
+
+                          {(progress.fallen?.length ?? 0) > 0 && (
+                            <div className="wmap__promote wmap__fallen">
+                              <h3>英灵录</h3>
+                              <p className="wmap__hint">
+                                {progress.fallen
+                                  .map((id) => CHARACTERS[id]?.name ?? id)
+                                  .join("、")}
+                                — 已永久离队（外传规则）。
+                              </p>
+                            </div>
+                          )}
+                            </>
+                          )}
+
+                          <div className="wmap__promote">
+                            <h3>神殿转职（Lv.3+）</h3>
+                            <ul>
+                              {armyForFocus(progress).map((id) => {
+                                const st = progress.units[id];
+                                if (!st || !canPromote(st)) return null;
+                                const targets = promoteTargets(st);
+                                const multi = targets.length > 1;
+                                return (
+                                  <li key={id}>
+                                    <span>
+                                      {CHARACTERS[id]?.name ?? id} · {CLASSES[st.classId]?.name}{" "}
+                                      Lv.{st.level}
+                                      {!multi && targets[0]
+                                        ? ` → ${CLASSES[targets[0]]?.name ?? targets[0]}`
+                                        : multi
+                                          ? " · 选择职业"
+                                          : ""}
+                                    </span>
+                                    {multi ? (
+                                      <span className="wmap__promote-picks">
+                                        {targets.map((tid) => (
+                                          <button
+                                            key={tid}
+                                            type="button"
+                                            className="battle__btn"
+                                            onClick={() => {
+                                              const p = promote(st, tid);
+                                              if (!p) return;
+                                              onProgress({
+                                                ...progress,
+                                                units: { ...progress.units, [id]: p },
+                                              });
+                                            }}
+                                          >
+                                            {CLASSES[tid]?.name ?? tid}
+                                          </button>
+                                        ))}
+                                      </span>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        className="battle__btn"
+                                        onClick={() => {
+                                          const p = promote(st);
+                                          if (!p) return;
+                                          onProgress({
+                                            ...progress,
+                                            units: { ...progress.units, [id]: p },
+                                          });
+                                        }}
+                                      >
+                                        转职
+                                      </button>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        </>
             </div>
-          </>
-        )}
-      </aside>
+          )}
+        </div>
+
+        <footer className="wmap__hud">
+          <div className="wmap__hud-row">
+            <h2 className="wmap__hud-title">
+              {nearNode?.title ?? here?.title ?? "——"}
+            </h2>
+            <p className="wmap__hud-meta">
+              {progress.focusRoute === "alm" ? "阿尔姆军" : "赛莉卡军"} ·{" "}
+              {armyForFocus(progress).length}人 · {goldFor(progress)}G
+            </p>
+          </div>
+          <div className="wmap__hud-cmds">
+            <button
+              type="button"
+              className="wmap__cmd wmap__cmd--go"
+              disabled={!nearestOpen}
+              onClick={tryEnterNearest}
+            >
+              进入
+            </button>
+            <button
+              type="button"
+              className="wmap__cmd"
+              disabled={!atHubServices}
+              onClick={() => {
+                if (!atHubServices) return;
+                setHubOpen(true);
+                playSfx("select");
+              }}
+            >
+              设施
+            </button>
+            <button
+              type="button"
+              className={menuOpen ? "wmap__cmd wmap__cmd--on" : "wmap__cmd"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              指令
+            </button>
+            <button type="button" className="wmap__cmd" onClick={onTitle}>
+              标题
+            </button>
+          </div>
+          <p className="wmap__hint">
+            ↑↓←→／WASD 步行 · Enter 进入地点 · Esc 指令（切换军／标题）
+          </p>
+        </footer>
+      </div>
     </section>
   );
 }
+
 
 function ShopPanel({
   progress,

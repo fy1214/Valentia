@@ -37,17 +37,17 @@ export function TitleScreen({
       </div>
 
       <div className="title__content">
-        <p className="title__brand">VALENTIA</p>
-        <h1 className="title__headline">外传重制</h1>
+        <p className="title__brand">FIRE EMBLEM</p>
+        <h1 className="title__headline">外　伝</h1>
         <p className="title__lede">
-          完整双线流程骨架：从拉姆村 / 诺维斯到杜马终战。职业与人物表已对齐原作编成。
+          瓦伦西亚大陆。先走阿尔姆军（拉姆村），再用指令切换赛莉卡军——与原作外传一样分进合击。
         </p>
         <div className="title__actions">
           <button type="button" className="title__cta" onClick={onStartAlm}>
-            阿尔姆线开局
+            ▶ 开始（阿尔姆）
           </button>
           <button type="button" className="title__cta title__cta--ghost" onClick={onStartCelica}>
-            赛莉卡线开局
+            ▶ 赛莉卡篇
           </button>
           {hasSave && (
             <button type="button" className="battle__btn" onClick={onContinue}>

@@ -642,8 +642,8 @@ mustInclude(
 mustInclude(
   "src/components/WorldMapView.tsx",
   [
-    "wmap__routes",
-    "wmap__route--lit",
+    "wmap__shell",
+    "wmap__hud",
     "wmap__party",
     "ENTER_RADIUS",
     "ArrowLeft",
@@ -653,8 +653,14 @@ mustInclude(
     "wmap__party--parked",
     "showParkedOther",
     "armiesMerged",
+    "world-map-fe2.png",
   ],
-  "world-routes-roam",
+  "nes-overworld-hud",
+);
+mustInclude(
+  "src/components/WorldMapView.css",
+  ["world-map-fe2.png", "wmap__hud", "#000080"],
+  "nes-overworld-css",
 );
 mustInclude(
   "src/data/types.ts",

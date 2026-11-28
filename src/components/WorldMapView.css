@@ -1,306 +1,103 @@
+/* NES Gaiden–style overworld: black letterbox + pixel map + command HUD */
+
 .wmap {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  background: linear-gradient(165deg, #1a2a38 0%, #243d32 45%, #1e2f28 100%);
-  color: var(--paper);
+  place-items: center;
+  background: #000;
+  color: #f8f8f8;
+  font-family: "Press Start 2P", "Schibsted Grotesk", monospace;
+  overflow: hidden;
 }
 
-.wmap__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem clamp(1rem, 3vw, 2rem);
-  border-bottom: 1px solid rgba(228, 238, 230, 0.12);
-}
-
-.wmap__brand {
-  margin: 0;
-  font-family: var(--font-display);
-  letter-spacing: 0.18em;
-  color: var(--gold);
-  font-size: 0.95rem;
-}
-
-.wmap__title {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.wmap__lede {
-  margin: 0.35rem 0 0;
-  max-width: 36rem;
-  color: rgba(228, 238, 230, 0.7);
-  font-size: 0.92rem;
-}
-
-.wmap__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.wmap__tab {
-  border: 1px solid rgba(228, 238, 230, 0.25);
-  background: transparent;
-  color: var(--paper);
-  padding: 0.4rem 0.85rem;
-  cursor: pointer;
-  font: inherit;
-}
-
-.wmap__tab--on {
-  background: var(--gold);
-  color: var(--deep);
-  border-color: var(--gold);
+.wmap__shell {
+  width: min(100vw, calc(100dvh * 256 / 240));
+  height: min(100dvh, calc(100vw * 240 / 256));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #000;
+  box-shadow: 0 0 0 2px #181818, 0 0 40px rgba(0, 0, 0, 0.8);
 }
 
 .wmap__stage {
   position: relative;
-  margin: 1rem clamp(1rem, 3vw, 2rem);
-  min-height: min(58vh, 520px);
-  border: 1px solid rgba(228, 238, 230, 0.15);
-  overflow: hidden;
-  image-rendering: pixelated;
-  background:
-    linear-gradient(180deg, rgba(8, 16, 22, 0.22), rgba(12, 24, 20, 0.12)),
-    url("/art/world-map.png") center / contain no-repeat,
-    linear-gradient(180deg, #143048 0%, #1c3340 40%, #243d32 100%);
-  image-rendering: pixelated;
-}
-
-.wmap__sea {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    -12deg,
-    transparent,
-    transparent 12px,
-    rgba(255, 255, 255, 0.02) 12px,
-    rgba(255, 255, 255, 0.02) 13px
-  );
-  pointer-events: none;
-}
-
-.wmap__land {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 12%;
-  bottom: 10%;
-  border-radius: 40% 35% 45% 38%;
-  background: rgba(70, 120, 85, 0.18);
-  pointer-events: none;
-}
-
-.wmap__routes {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 1;
+  min-height: 0;
+  outline: none;
+  overflow: hidden;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background:
+    url("/art/world-map-fe2.png") center / cover no-repeat,
+    #1848a0;
 }
 
-.wmap__route {
-  stroke: rgba(228, 238, 230, 0.18);
-  stroke-width: 0.35;
-  stroke-dasharray: 1.2 0.8;
+.wmap__stage:focus-visible {
+  box-shadow: inset 0 0 0 2px #f8f8f8;
 }
 
-.wmap__route--lit {
-  stroke: rgba(212, 175, 55, 0.55);
-  stroke-width: 0.45;
-  stroke-dasharray: none;
-}
-
+/* Location markers: building glyphs only — no modern node chrome */
 .wmap__node {
   position: absolute;
   z-index: 2;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(228, 238, 230, 0.35);
-  background: rgba(20, 32, 28, 0.85);
-  color: var(--paper);
-  padding: 0.2rem 0.4rem;
-  max-width: 7.5rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-width: none;
   cursor: pointer;
   font: inherit;
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  transition: transform 160ms ease, border-color 160ms ease, opacity 160ms ease;
-}
-
-.wmap__node--open:hover {
-  transform: translate(-50%, -50%) scale(1.06);
-  border-color: var(--gold);
-}
-
-.wmap__node--here {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45);
-}
-
-.wmap__node--near {
-  border-color: #f0e6a8;
-  transform: translate(-50%, -50%) scale(1.08);
-  z-index: 4;
-}
-
-.wmap__party {
-  position: absolute;
-  z-index: 5;
-  transform: translate(-50%, -50%);
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.65));
-}
-
-.wmap__party--active {
-  z-index: 6;
-  animation: wmap-party-bob 0.7s ease-in-out infinite alternate;
-}
-
-.wmap__party--parked {
-  z-index: 4;
-  opacity: 0.72;
-  filter: grayscale(0.25) drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55));
-}
-
-.wmap__party--left {
-  transform: translate(-50%, -50%) scaleX(-1);
-}
-
-.wmap__party--left .wmap__party-tag {
-  transform: scaleX(-1);
-}
-
-.wmap__party .unit {
-  width: 24px;
-  height: 24px;
-  image-rendering: pixelated;
-}
-
-.wmap__party-tag {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  translate: -50% 1px;
-  padding: 0 0.2rem;
-  border: 1px solid rgba(228, 238, 230, 0.35);
-  background: rgba(10, 16, 14, 0.88);
-  color: rgba(228, 238, 230, 0.85);
-  font-size: 0.58rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  line-height: 1.2;
-}
-
-.wmap__party-tag--active {
-  border-color: rgba(212, 175, 55, 0.7);
-  color: var(--gold);
-}
-
-.wmap__party--alm .wmap__party-tag {
-  border-color: rgba(80, 160, 120, 0.55);
-}
-
-.wmap__party--celica .wmap__party-tag {
-  border-color: rgba(160, 110, 180, 0.55);
-}
-
-@keyframes wmap-party-bob {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -2px;
-  }
-}
-
-.wmap__enter-hint {
-  position: absolute;
-  z-index: 6;
-  transform: translate(-50%, -100%);
-  padding: 0.2rem 0.45rem;
-  border: 1px solid rgba(212, 175, 55, 0.65);
-  background: rgba(12, 18, 16, 0.92);
-  color: var(--gold);
-  font-size: 0.72rem;
-  white-space: nowrap;
-  pointer-events: none;
-  animation: wmap-hint-in 180ms ease-out;
-}
-
-@keyframes wmap-hint-in {
-  from {
-    opacity: 0;
-    translate: 0 4px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-.wmap__node--cleared {
-  opacity: 0.85;
+  color: #f8f8f8;
 }
 
 .wmap__node--locked {
-  opacity: 0.35;
-  cursor: not-allowed;
-  padding: 0.35rem;
-  max-width: none;
-  min-width: 0.55rem;
-  min-height: 0.55rem;
-  border-radius: 999px;
+  opacity: 0.25;
+  cursor: default;
+  pointer-events: none;
 }
 
-.wmap__node--locked 
+.wmap__node--open:hover .wmap__node-glyph,
+.wmap__node--near .wmap__node-glyph {
+  filter: brightness(1.35);
+}
+
+.wmap__node--here .wmap__node-glyph {
+  outline: 2px solid #f8f8f8;
+  outline-offset: 1px;
+}
+
 .wmap__node-glyph {
   display: block;
   width: 16px;
   height: 16px;
-  margin: 0 auto 0.2rem;
+  margin: 0;
   image-rendering: pixelated;
   background-image: url("/art/nes-buildings.png");
   background-repeat: no-repeat;
   background-size: 256px 256px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
 }
-/* Crop 16×16 cells from nes-buildings.png (16×16 grid). */
+
 .wmap__node--battle .wmap__node-glyph {
-  background-position: -128px -128px; /* fort-like */
+  background-position: -128px -128px;
 }
 .wmap__node--hub .wmap__node-glyph {
-  background-position: -64px -64px; /* village / house */
+  background-position: -64px -64px;
 }
 .wmap__node--ending .wmap__node-glyph {
-  background-position: -144px -128px; /* shrine / finale */
-  filter: saturate(1.2) brightness(1.1);
+  background-position: -144px -128px;
 }
-.wmap__node--alm .wmap__node-glyph {
-  filter: hue-rotate(-8deg) saturate(1.05);
-}
-.wmap__node--celica .wmap__node-glyph {
-  filter: hue-rotate(28deg) saturate(1.05);
+.wmap__node--dungeon .wmap__node-glyph {
+  background-position: -144px -128px;
 }
 .wmap__node--locked .wmap__node-glyph {
-  width: 10px;
-  height: 10px;
-  margin: 0;
+  width: 6px;
+  height: 6px;
   background-image: none;
-  background: rgba(228, 238, 230, 0.35);
-  border-radius: 1px;
-  filter: none;
+  background: #f8f8f8;
+  opacity: 0.35;
 }
 
 .wmap__node-label {
@@ -312,76 +109,178 @@
 }
 
 .wmap__node--dim:not(.wmap__node--here):not(.wmap__node--open) {
-  opacity: 0.35;
+  opacity: 0.2;
 }
 
-.wmap__node--battle {
-  border-left: 3px solid var(--enemy);
+.wmap__party {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  filter: drop-shadow(1px 1px 0 #000);
 }
 
-.wmap__node--dungeon {
-  border-left: 3px solid #c9a66b;
-  box-shadow: inset 0 0 0 1px rgba(201, 166, 107, 0.25);
+.wmap__party--active {
+  z-index: 6;
+  animation: wmap-party-bob 0.55s steps(2) infinite alternate;
 }
 
-.wmap__node--hub {
-  border-left: 3px solid var(--player);
+.wmap__party--parked {
+  z-index: 4;
+  opacity: 0.85;
 }
 
-.wmap__node--ending {
-  border-left: 3px solid var(--gold);
+.wmap__party--left {
+  transform: translate(-50%, -50%) scaleX(-1);
 }
 
-.wmap__node--alm {
-  background: rgba(24, 48, 40, 0.92);
+.wmap__party--left .wmap__party-tag {
+  transform: scaleX(-1);
 }
 
-.wmap__node--celica {
-  background: rgba(40, 32, 48, 0.92);
+.wmap__party .unit {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
 }
 
-.wmap__node-label {
-  display: block;
-  text-align: left;
+.wmap__party-tag {
+  display: none;
 }
 
-.wmap__panel {
-  padding: 1rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-top: 1px solid rgba(228, 238, 230, 0.12);
-  background: rgba(0, 0, 0, 0.18);
+@keyframes wmap-party-bob {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -1px;
+  }
 }
 
-.wmap__panel h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-}
-
-.wmap__panel p {
-  margin: 0.4rem 0 0;
-  color: rgba(228, 238, 230, 0.78);
-}
-
-.wmap__meta {
+/* Bottom NES command / status window */
+.wmap__hud {
+  background: #000080;
+  border-top: 4px solid #f8f8f8;
+  color: #f8f8f8;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
   font-size: 0.85rem;
+  padding: 0.45rem 0.65rem 0.55rem;
+  display: grid;
+  gap: 0.35rem;
 }
 
-.wmap__hint {
+.wmap__hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.wmap__hud-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f8f8d0;
+}
+
+.wmap__hud-meta {
+  margin: 0;
+  color: #c0c0f8;
+  font-size: 0.78rem;
+}
+
+.wmap__hud-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wmap__cmd {
+  border: 2px solid #f8f8f8;
+  background: #000080;
+  color: #f8f8f8;
+  padding: 0.2rem 0.55rem;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+.wmap__cmd:hover:not(:disabled),
+.wmap__cmd--on {
+  background: #f8f8f8;
+  color: #000080;
+}
+
+.wmap__cmd:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.wmap__cmd--go {
+  border-color: #f8d030;
+  color: #f8d030;
+}
+
+.wmap__cmd--go:hover:not(:disabled),
+.wmap__cmd--go.wmap__cmd--on {
+  background: #f8d030;
+  color: #000;
+}
+
+/* Hub / shrine service sheet over map (NES window, not modern dashboard) */
+.wmap__sheet {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92%, 420px);
+  max-height: min(72%, 420px);
+  overflow: auto;
+  background: #000080;
+  border: 4px solid #f8f8f8;
+  color: #f8f8f8;
+  padding: 0.65rem 0.75rem 0.75rem;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.wmap__sheet h2,
+.wmap__sheet h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: #f8f8d0;
+  font-weight: 700;
+}
+
+.wmap__sheet p {
+  margin: 0 0 0.45rem;
   font-size: 0.8rem;
-  color: rgba(228, 238, 230, 0.55) !important;
+  color: #c8c8f8;
+}
+
+.wmap__sheet-close {
+  float: right;
+  border: 2px solid #f8f8f8;
+  background: transparent;
+  color: #f8f8f8;
+  padding: 0.1rem 0.4rem;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
 .wmap__promote {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(228, 238, 230, 0.12);
-}
-
-.wmap__promote h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-  font-family: var(--font-display);
-  font-weight: 400;
+  margin-top: 0.65rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(248, 248, 248, 0.25);
 }
 
 .wmap__promote ul {
@@ -389,66 +288,119 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .wmap__promote li {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.85rem;
+  gap: 0.35rem;
+  font-size: 0.78rem;
 }
 
 .wmap__recruit-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
-.wmap__promote-picks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  justify-content: flex-end;
+.wmap__hint {
+  margin: 0.25rem 0;
+  font-size: 0.72rem;
+  color: #a8a8e0;
+}
+
+.wmap__meta {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #a8a8e0;
 }
 
 .wmap__shop-buyer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
   align-items: center;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  margin-bottom: 0.35rem;
 }
 
 .wmap__shop-buyer select {
-  background: rgba(0, 0, 0, 0.35);
-  color: inherit;
-  border: 1px solid rgba(228, 238, 230, 0.2);
-  border-radius: 2px;
-  padding: 0.25rem 0.4rem;
+  background: #000060;
+  color: #f8f8f8;
+  border: 1px solid #f8f8f8;
+  font: inherit;
 }
 
-.wmap__trade-pick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-bottom: 0.55rem;
-  font-size: 0.85rem;
-}
-
-.wmap__trade-pick label {
+.wmap__promote-picks {
   display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
-.wmap__trade-pick select {
-  background: rgba(0, 0, 0, 0.35);
-  color: inherit;
-  border: 1px solid rgba(228, 238, 230, 0.2);
-  border-radius: 2px;
-  padding: 0.25rem 0.4rem;
+.wmap__fallen {
+  opacity: 0.9;
+}
+
+.wmap__menu {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  min-width: 10rem;
+  background: #000080;
+  border: 4px solid #f8f8f8;
+  padding: 0.5rem;
+  display: grid;
+  gap: 0.35rem;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.wmap__menu button {
+  border: 2px solid transparent;
+  background: transparent;
+  color: #f8f8f8;
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.wmap__menu button:hover,
+.wmap__menu button:focus-visible {
+  border-color: #f8f8f8;
+  background: #f8f8f8;
+  color: #000080;
+}
+
+/* Reuse battle buttons inside NES windows with FE2 palette */
+.wmap .battle__btn {
+  border: 2px solid #f8f8f8;
+  background: #000080;
+  color: #f8f8f8;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+}
+
+.wmap .battle__btn:hover:not(:disabled) {
+  background: #f8f8f8;
+  color: #000080;
+}
+
+.wmap .battle__btn:disabled {
+  opacity: 0.4;
+}
+
+@media (max-width: 520px) {
+  .wmap__shell {
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  .wmap__hud {
+    font-size: 0.78rem;
+  }
 }
