@@ -2044,6 +2044,17 @@ mustInclude(
   "portraits-bank003-heroes",
 );
 mustInclude(
+  "scripts/build-portraits.py",
+  [
+    "face_nonempty",
+    "underfilled",
+    "unique",
+    "bank009",
+    "(0, 2, 4, 6)",
+  ],
+  "portraits-unique-32-no-pad",
+);
+mustInclude(
   "scripts/build-arrow-fx.py",
   ["bank003", "ARROW_TILES", "arrow-fx.png"],
   "arrow-fx-bank003-build",

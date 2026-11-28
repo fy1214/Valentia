@@ -91,28 +91,59 @@ def hero_face(im: Image.Image, origin: tuple[int, int]) -> Image.Image:
     return colorize(face.resize((32, 32), Image.NEAREST))
 
 
+def face_nonempty(face: Image.Image, min_px: int = 80) -> bool:
+    px = face.load()
+    n = 0
+    for y in range(face.size[1]):
+        for x in range(face.size[0]):
+            r, g, b, a = px[x, y]
+            if a > 0 and (r + g + b) > 40:
+                n += 1
+                if n >= min_px:
+                    return True
+    return False
+
+
 def main() -> None:
     b10 = Image.open(ART / "bank010.png").convert("RGBA")
     b09 = Image.open(ART / "bank009.png").convert("RGBA")
     b03 = Image.open(ART / "bank003.png").convert("RGBA")
 
+    # Slot 0–3 fixed heroes (must match portraits.ts)
     ordered: list[Image.Image] = [
         hero_face(b03, CELICA_BANK003),
         colorize(portrait32(b10, 2, 0)),
         hero_face(b03, ALM_BANK003),
         colorize(portrait32(b10, 6, 0)),
     ]
+    # Skip saber/lukas origins already placed
+    used = {(id(b10), 2, 0), (id(b10), 6, 0)}
 
+    # Full bank010 + bank009 face grid — 4×4 metas per bank → unique cast faces
+    # (no duplicate pad; Gaiden talk roster needs 32 distinct CHR faces)
     for im in (b10, b09):
-        for my in (0, 2):
+        for my in (0, 2, 4, 6):
             for mx in range(0, 8, 2):
-                face = colorize(portrait32(im, mx, my))
-                if im is b10 and my == 0:
+                key = (id(im), mx, my)
+                if key in used:
                     continue
-                ordered.append(face)
+                raw = portrait32(im, mx, my)
+                if not face_nonempty(raw):
+                    continue
+                ordered.append(colorize(raw))
+                used.add(key)
+                if len(ordered) >= 32:
+                    break
+            if len(ordered) >= 32:
+                break
+        if len(ordered) >= 32:
+            break
 
-    while len(ordered) < 32:
-        ordered.append(ordered[len(ordered) % 16])
+    if len(ordered) < 32:
+        raise SystemExit(
+            f"portrait atlas underfilled: {len(ordered)}/32 unique faces "
+            "(need denser bank009/010 CHR)"
+        )
 
     atlas = Image.new("RGBA", (32 * 32, 32), (0, 0, 0, 0))
     for i, p in enumerate(ordered[:32]):
@@ -120,9 +151,9 @@ def main() -> None:
     out = ROOT / "public/art/portrait-atlas.png"
     atlas.save(out)
     print(
-        f"wrote {out.name} slots=32 "
+        f"wrote {out.name} slots=32 unique "
         f"celica@{CELICA_SLOT} saber@{SABER_SLOT} alm@{ALM_SLOT} lukas@{LUKAS_SLOT} "
-        f"bank003 heroes"
+        f"bank003+009+010"
     )
 
 
