@@ -131,6 +131,8 @@ def main() -> None:
     v20_pip = tile(sheet, 6, 9)
     # Unvigesimal landmark SE tip pip — denser overworld OAM (full ROM still WEAK)
     u21_pip = tile(sheet, 1, 9)
+    # Duovigesimal landmark SW tip pip — denser overworld OAM (full ROM still WEAK)
+    d22_pip = tile(sheet, 2, 9)
     for x, y, t in [
         (7, 21, village),   # Ram
         (20, 14, castle),   # Zofia
@@ -198,6 +200,9 @@ def main() -> None:
             # Unvigesimal SE tip pip (full ROM overworld OAM still WEAK)
             u21 = u21_pip.crop((0, TW // 2, TW // 2, TW))
             composed.paste(u21, (0, TW // 2), u21)
+            # Duovigesimal SW tip pip (full ROM overworld OAM still WEAK)
+            d22 = d22_pip.crop((TW // 2, TW // 2, TW, TW))
+            composed.paste(d22, (TW // 2, TW // 2), d22)
             out.paste(composed, (x * TW, y * TW))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -205,7 +210,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {out.size} tertiary-pip=True quaternary-flag-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-sw-tip-pip=True"
     )
 
 

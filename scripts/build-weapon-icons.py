@@ -229,6 +229,17 @@ ICON_UNV21S = [
     ("bank011", 8, 16),
     ("bank011", 9, 16),
 ]
+# Duovigesimal NW mid pips (8×8) — denser item OAM (full ROM still WEAK)
+ICON_DUO22S = [
+    ("bank011", 10, 16),
+    ("bank011", 11, 16),
+    ("bank011", 12, 16),
+    ("bank011", 13, 16),
+    ("bank011", 14, 16),
+    ("bank011", 15, 16),
+    ("bank011", 8, 17),
+    ("bank011", 9, 17),
+]
 
 
 def meta16(im: Image.Image, mx: int, my: int) -> Image.Image:
@@ -391,6 +402,12 @@ def main() -> None:
         u21p = tile8(banks[ub21], ux21, uy21)
         # Unvigesimal SE tip pip (full ROM item OAM still WEAK)
         composed.paste(u21p, (4, 4), u21p)
+        db22, dx22, dy22 = ICON_DUO22S[col]
+        if db22 not in banks:
+            banks[db22] = Image.open(ART / f"{db22}.png").convert("RGBA")
+        d22p = tile8(banks[db22], dx22, dy22)
+        # Duovigesimal NW mid pip (full ROM item OAM still WEAK)
+        composed.paste(d22p, (8, 8), d22p)
         atlas.paste(brighten(composed), (col * CELL, 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
@@ -398,7 +415,7 @@ def main() -> None:
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} weapon-icons "
         f"COUNT={COUNT} tertiary-pip=True quaternary-tip-pip=True "
         f"quinary-nw-tip-pip=True senary-se-mid-pip=True "
-        f"septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True"
+        f"septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-nw-mid-pip=True"
     )
 
 
