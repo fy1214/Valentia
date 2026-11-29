@@ -1724,6 +1724,22 @@ export const NES_APU_BATTLE_PHRASE_STUB: readonly NesApuPhraseStep[] = [
   { period: 0x11c, duty: 2, volume: 7 },
 ];
 
+/**
+ * One music-engine phrase tick: advance the table index and apply the step to pulse.
+ * Still WEAK vs authentic Gaiden NSF — no ROM tempo / transpose / multi-voice tables.
+ */
+export function nesApuPhraseTick(
+  table: NesApuPhraseTable,
+  index: number,
+): {
+  applied: ReturnType<typeof nesApuPhraseApplyPulse>;
+  nextIndex: number;
+  step: NesApuPhraseStep;
+} {
+  const { step, nextIndex } = nesApuPhraseTableStep(table, index);
+  return { applied: nesApuPhraseApplyPulse(step), nextIndex, step };
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
