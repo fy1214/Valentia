@@ -454,6 +454,25 @@ SPARK_TRI23 = [
     ("bank007", 10, 15),
     ("bank007", 11, 15),
 ]
+# Quattuorvigesimal NW mid pips (8×8) — denser slash OAM (full ROM still WEAK)
+MELEE_QUAT24 = [
+    ("bank002", 14, 20),
+    ("bank002", 15, 20),
+    ("bank002", 14, 28),
+    ("bank002", 15, 28),
+]
+BOW_QUAT24 = [
+    ("bank011", 8, 9),
+    ("bank011", 9, 9),
+    ("bank011", 8, 9),
+    ("bank011", 9, 9),
+]
+SPARK_QUAT24 = [
+    ("bank007", 12, 15),
+    ("bank007", 13, 15),
+    ("bank007", 14, 15),
+    ("bank007", 15, 15),
+]
 
 COLORS = {
     "melee": ((40, 40, 48), (200, 200, 216), (248, 248, 248)),
@@ -509,11 +528,11 @@ def main() -> None:
     banks: dict[str, Image.Image] = {}
     atlas = Image.new("RGBA", (FRAMES * CELL, ROWS * CELL), (0, 0, 0, 0))
     rows = (
-        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN, MELEE_SEPT, MELEE_OCT, MELEE_NON, MELEE_DEN, MELEE_UND, MELEE_DUO, MELEE_TRI, MELEE_TET, MELEE_Q15, MELEE_SEX, MELEE_SEPT17, MELEE_OCT18, MELEE_NOV19, MELEE_VIG20, MELEE_UNV21, MELEE_DUO22, MELEE_TRI23),
-        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN, BOW_SEPT, BOW_OCT, BOW_NON, BOW_DEN, BOW_UND, BOW_DUO, BOW_TRI, BOW_TET, BOW_Q15, BOW_SEX, BOW_SEPT17, BOW_OCT18, BOW_NOV19, BOW_VIG20, BOW_UNV21, BOW_DUO22, BOW_TRI23),
-        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN, SPARK_SEPT, SPARK_OCT, SPARK_NON, SPARK_DEN, SPARK_UND, SPARK_DUO, SPARK_TRI, SPARK_TET, SPARK_Q15, SPARK_SEX, SPARK_SEPT17, SPARK_OCT18, SPARK_NOV19, SPARK_VIG20, SPARK_UNV21, SPARK_DUO22, SPARK_TRI23),
+        ("melee", MELEE, MELEE_OVERLAY, MELEE_PIP, MELEE_QUAT, MELEE_QUIN, MELEE_SEN, MELEE_SEPT, MELEE_OCT, MELEE_NON, MELEE_DEN, MELEE_UND, MELEE_DUO, MELEE_TRI, MELEE_TET, MELEE_Q15, MELEE_SEX, MELEE_SEPT17, MELEE_OCT18, MELEE_NOV19, MELEE_VIG20, MELEE_UNV21, MELEE_DUO22, MELEE_TRI23, MELEE_QUAT24),
+        ("bow", BOW, BOW_OVERLAY, BOW_PIP, BOW_QUAT, BOW_QUIN, BOW_SEN, BOW_SEPT, BOW_OCT, BOW_NON, BOW_DEN, BOW_UND, BOW_DUO, BOW_TRI, BOW_TET, BOW_Q15, BOW_SEX, BOW_SEPT17, BOW_OCT18, BOW_NOV19, BOW_VIG20, BOW_UNV21, BOW_DUO22, BOW_TRI23, BOW_QUAT24),
+        ("spark", SPARK, SPARK_OVERLAY, SPARK_PIP, SPARK_QUAT, SPARK_QUIN, SPARK_SEN, SPARK_SEPT, SPARK_OCT, SPARK_NON, SPARK_DEN, SPARK_UND, SPARK_DUO, SPARK_TRI, SPARK_TET, SPARK_Q15, SPARK_SEX, SPARK_SEPT17, SPARK_OCT18, SPARK_NOV19, SPARK_VIG20, SPARK_UNV21, SPARK_DUO22, SPARK_TRI23, SPARK_QUAT24),
     )
-    for row, (kind, srcs, overlays, pips, quats, quins, sens, septs, octs, nons, dens, unds, duos, tris, tets, q15s, sexs, s17s, o18s, n19s, v20s, u21s, d22s, t23s) in enumerate(rows):
+    for row, (kind, srcs, overlays, pips, quats, quins, sens, septs, octs, nons, dens, unds, duos, tris, tets, q15s, sexs, s17s, o18s, n19s, v20s, u21s, d22s, t23s, q24s) in enumerate(rows):
         dark, mid, hi = COLORS[kind]
         for col, (bank, mx, my) in enumerate(srcs):
             if bank not in banks:
@@ -651,6 +670,12 @@ def main() -> None:
             t23p = tile8(banks[tb23], tx23, ty23)
             # Trivigesimal SE tip pip (full ROM slash OAM still WEAK)
             composed.paste(t23p, (12, 0), t23p)
+            qb24, qx24, qy24 = q24s[col]
+            if qb24 not in banks:
+                banks[qb24] = Image.open(ART / f"{qb24}.png").convert("RGBA")
+            q24p = tile8(banks[qb24], qx24, qy24)
+            # Quattuorvigesimal NW mid pip (full ROM slash OAM still WEAK)
+            composed.paste(q24p, (0, 12), q24p)
             fr = colorize(composed, dark, mid, hi)
             atlas.paste(fr, (col * CELL, row * CELL))
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -659,7 +684,7 @@ def main() -> None:
         f"wrote {OUT} {atlas.size[0]}x{atlas.size[1]} melee+bow+spark "
         "dense-overlay=True tertiary-pip=True quaternary-tip-pip=True "
         "quinary-nw-tip-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-nw-mid-pip=True trivigesimal-se-tip-pip=True "
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-nw-mid-pip=True trivigesimal-se-tip-pip=True quattuorvigesimal-nw-mid-pip=True "
         "bank002/001/011/007"
     )
 

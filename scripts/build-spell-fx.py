@@ -223,6 +223,15 @@ FRAME_TRI23 = [
     ("bank008", 7, 12),
     ("bank008", 1, 13),
 ]
+# Quattuorvigesimal NW mid pip (8×8) — denser spell OAM (full ROM tables still WEAK)
+FRAME_QUAT24 = [
+    ("bank008", 3, 13),
+    ("bank008", 4, 13),
+    ("bank008", 5, 13),
+    ("bank008", 6, 13),
+    ("bank008", 3, 13),
+    ("bank008", 5, 13),
+]
 
 # RGB triples: dark, mid, hi
 COLORS: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
@@ -420,6 +429,12 @@ def main() -> None:
         t23p = tile8(banks[tb23], tx23, ty23)
         # Trivigesimal SE tip pip (full ROM spell OAM still WEAK)
         composed.paste(t23p, (12, 0), t23p)
+        qb24, qx24, qy24 = FRAME_QUAT24[i]
+        if qb24 not in banks:
+            banks[qb24] = Image.open(ART / f"{qb24}.png").convert("RGBA")
+        q24p = tile8(banks[qb24], qx24, qy24)
+        # Quattuorvigesimal NW mid pip (full ROM spell OAM still WEAK)
+        composed.paste(q24p, (0, 12), q24p)
         frames.append(composed)
 
     atlas = Image.new("RGBA", (FRAMES * CELL, len(PALETTES) * CELL), (0, 0, 0, 0))
@@ -434,7 +449,7 @@ def main() -> None:
         f"palettes={len(PALETTES)} frames={FRAMES} dense-overlay=True "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True septenary-sw-mid-pip=True octonary-ne-mid-pip=True "
-        "nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-nw-mid-pip=True trivigesimal-se-tip-pip=True "
+        "nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-nw-mid-pip=True trivigesimal-se-tip-pip=True quattuorvigesimal-nw-mid-pip=True "
         "bank008=impact"
     )
 
