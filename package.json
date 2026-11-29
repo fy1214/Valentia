@@ -1,0 +1,42 @@
+{
+  "name": "valentia",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "verify": "node scripts/verify-campaign.mjs && node scripts/verify-systems.mjs && node scripts/verify-dual-army.mjs && node scripts/verify-dual-clear.mjs && node scripts/verify-dungeons.mjs",
+    "verify:playthrough": "node scripts/verify-playthrough.mjs",
+    "verify:dual-army": "node scripts/verify-dual-army.mjs",
+    "verify:dual-clear": "node scripts/verify-dual-clear.mjs",
+    "import:maps": "node scripts/import-fe2-maps.mjs",
+    "art:atlases": "python3 scripts/build-unit-atlases.py",
+    "art:portraits": "python3 scripts/build-portraits.py",
+    "art:world": "python3 scripts/build-world-map.py",
+    "art:landmarks": "python3 scripts/build-world-landmarks.py",
+    "art:terrain": "python3 scripts/build-battle-terrain.py",
+    "art:cursor": "python3 scripts/build-map-cursor.py",
+    "art:combat-ui": "python3 scripts/build-combat-ui.py",
+    "art:spell-fx": "python3 scripts/build-spell-fx.py",
+    "art:talk-window": "python3 scripts/build-talk-window.py",
+    "art:dungeon": "python3 scripts/build-dungeon-art.py",
+    "art:all": "python3 scripts/build-battle-terrain.py && python3 scripts/build-map-cursor.py && python3 scripts/build-unit-atlases.py && python3 scripts/build-portraits.py && python3 scripts/build-battler-atlases.py && python3 scripts/build-combat-ui.py && python3 scripts/build-spell-fx.py && python3 scripts/build-talk-window.py && python3 scripts/build-dungeon-art.py && python3 scripts/build-world-map.py && python3 scripts/build-world-landmarks.py"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
