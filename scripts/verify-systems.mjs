@@ -1249,6 +1249,9 @@ mustInclude(
     "duovigesimal-knee-greave-pip=True",
     "Duovigesimal leading-knee pip OAM under walk bob",
     "Duovigesimal wait-greave pip OAM",
+    "trivigesimal-heel-poleyn-pip=True",
+    "Trivigesimal trailing-heel pip OAM under walk bob",
+    "Trivigesimal wait-poleyn pip OAM",
   ],
   "unit-atlas-wait-shadow",
 );
