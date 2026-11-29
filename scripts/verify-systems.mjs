@@ -1252,6 +1252,9 @@ mustInclude(
     "trivigesimal-heel-poleyn-pip=True",
     "Trivigesimal trailing-heel pip OAM under walk bob",
     "Trivigesimal wait-poleyn pip OAM",
+    "quattuorvigesimal-toe-sabaton-pip=True",
+    "Quattuorvigesimal leading-toe pip OAM under walk bob",
+    "Quattuorvigesimal wait-sabaton pip OAM",
   ],
   "unit-atlas-wait-shadow",
 );
