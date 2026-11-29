@@ -1740,6 +1740,35 @@ export function nesApuPhraseTick(
   return { applied: nesApuPhraseApplyPulse(step), nextIndex, step };
 }
 
+/**
+ * Pack a phrase step into triangle $4008/$400A/$400B-shaped fields.
+ * Control halt + linear reload so the step holds until the next tick.
+ * Still WEAK vs authentic Gaiden NSF — no ROM bank / bass-phrase dumps.
+ */
+export function nesApuPhraseApplyTriangle(step: NesApuPhraseStep): {
+  linear: number;
+  timerLow: number;
+  timerHigh: number;
+  timer: number;
+} {
+  const period = Math.max(0, Math.min(0x7ff, step.period | 0));
+  const volume = Math.max(0, Math.min(0x7f, (step.volume | 0) * 8));
+  // $4008: halt + linear counter reload value
+  const linear = 0x80 | volume;
+  const timerLow = period & 0xff;
+  const timerHigh = (period >> 8) & 0x07;
+  const timer = nesPulseTimerFromRegs(timerLow, timerHigh);
+  return { linear, timerLow, timerHigh, timer };
+}
+
+/** Tiny map-BGM triangle bass stub. Still WEAK vs Gaiden NSF. */
+export const NES_APU_MAP_TRI_PHRASE_STUB: readonly NesApuPhraseStep[] = [
+  { period: 0x355, duty: 0, volume: 8 },
+  { period: 0x2f8, duty: 0, volume: 7 },
+  { period: 0x2a2, duty: 0, volume: 8 },
+  { period: 0x2f8, duty: 0, volume: 6 },
+];
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,

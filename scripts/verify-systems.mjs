@@ -2022,6 +2022,8 @@ mustInclude(
     "nesApuPhraseApplyPulse",
     "NES_APU_BATTLE_PHRASE_STUB",
     "nesApuPhraseTick",
+    "nesApuPhraseApplyTriangle",
+    "NES_APU_MAP_TRI_PHRASE_STUB",
     "Still WEAK vs authentic Gaiden NSF",
     "nesDmcSampleMute",
     "enabled",
