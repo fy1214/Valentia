@@ -2024,6 +2024,7 @@ mustInclude(
     "nesApuPhraseTick",
     "nesApuPhraseApplyTriangle",
     "NES_APU_MAP_TRI_PHRASE_STUB",
+    "nesApuPhraseTickTriangle",
     "Still WEAK vs authentic Gaiden NSF",
     "nesDmcSampleMute",
     "enabled",

@@ -1769,6 +1769,22 @@ export const NES_APU_MAP_TRI_PHRASE_STUB: readonly NesApuPhraseStep[] = [
   { period: 0x2f8, duty: 0, volume: 6 },
 ];
 
+/**
+ * One music-engine triangle phrase tick: advance the table index and apply the step to triangle.
+ * Still WEAK vs authentic Gaiden NSF — no ROM tempo / transpose / multi-voice bass tables.
+ */
+export function nesApuPhraseTickTriangle(
+  table: NesApuPhraseTable,
+  index: number,
+): {
+  applied: ReturnType<typeof nesApuPhraseApplyTriangle>;
+  nextIndex: number;
+  step: NesApuPhraseStep;
+} {
+  const { step, nextIndex } = nesApuPhraseTableStep(table, index);
+  return { applied: nesApuPhraseApplyTriangle(step), nextIndex, step };
+}
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
