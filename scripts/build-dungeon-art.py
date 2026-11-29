@@ -71,6 +71,9 @@ WALL_UNV21 = (2, 27)
 # Duovigesimal mid pips (8×8) — denser dungeon OAM (full ROM still WEAK)
 FLOOR_DUO22 = (7, 20)
 WALL_DUO22 = (3, 27)
+# Trivigesimal NE tip pips (8×8) — denser dungeon OAM (full ROM still WEAK)
+FLOOR_TRI23 = (0, 21)
+WALL_TRI23 = (4, 27)
 
 # Room-kind glyphs (order must match DungeonView DUNGEON_GLYPH_INDEX)
 # entrance / hall / battle / treasure / spring / boss
@@ -191,6 +194,9 @@ def main() -> None:
     # Duovigesimal floor mid pip (full ROM dungeon OAM still WEAK)
     floor_d22 = tile8(bank, *FLOOR_DUO22)
     floor_base.paste(floor_d22, (4, 4), floor_d22)
+    # Trivigesimal floor NE tip pip (full ROM dungeon OAM still WEAK)
+    floor_t23 = tile8(bank, *FLOOR_TRI23)
+    floor_base.paste(floor_t23, (8, 0), floor_t23)
     floor = colorize(floor_base, (72, 68, 152))
     wall_base = meta16_chr(bank, *WALL_CHR)
     # Dense tertiary wall torch pip
@@ -253,6 +259,9 @@ def main() -> None:
     # Duovigesimal wall mid pip (full ROM dungeon OAM still WEAK)
     wall_d22 = tile8(bank, *WALL_DUO22)
     wall_base.paste(wall_d22, (4, 4), wall_d22)
+    # Trivigesimal wall NE tip pip (full ROM dungeon OAM still WEAK)
+    wall_t23 = tile8(bank, *WALL_TRI23)
+    wall_base.paste(wall_t23, (8, 0), wall_t23)
     wall = colorize(wall_base, (104, 96, 200))
     floor_path = ART / "dungeon-floor.png"
     wall_path = ART / "dungeon-wall.png"
@@ -269,7 +278,7 @@ def main() -> None:
         f"wrote {glyphs_path} {glyphs.size} kinds={len(GLYPH_CHR)} "
         "tertiary-pip=True quaternary-tip-pip=True quinary-nw-tip-pip=True "
         "senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-mid-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-mid-pip=True trivigesimal-ne-tip-pip=True"
     )
 
 
