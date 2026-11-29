@@ -2009,6 +2009,8 @@ mustInclude(
     "nesApuPhraseTableInit",
     "nesApuPhraseTableStep",
     "NES_APU_MAP_PHRASE_STUB",
+    "nesApuPhraseApplyPulse",
+    "NES_APU_BATTLE_PHRASE_STUB",
     "Still WEAK vs authentic Gaiden NSF",
     "nesDmcSampleMute",
     "enabled",

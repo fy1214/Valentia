@@ -1692,6 +1692,38 @@ export const NES_APU_MAP_PHRASE_STUB: readonly NesApuPhraseStep[] = [
   { period: 0x17c, duty: 2, volume: 7 },
 ];
 
+/**
+ * Pack a phrase step into pulse $4000/$4002/$4003 register writes and decode.
+ * Constant-volume + length-halt so the step holds until the next phrase tick.
+ * Still WEAK vs authentic Gaiden NSF — no ROM bank / tempo / transpose tables.
+ */
+export function nesApuPhraseApplyPulse(step: NesApuPhraseStep): {
+  ctrl: ReturnType<typeof nesPulseWrite4000>;
+  timerLow: number;
+  timerHigh: ReturnType<typeof nesPulseWrite4003>;
+  timer: number;
+} {
+  const period = Math.max(0, Math.min(0x7ff, step.period | 0));
+  const volume = Math.max(0, Math.min(0x0f, step.volume | 0));
+  const duty = (step.duty & 0x03) as 0 | 1 | 2 | 3;
+  // $4000: duty | length-halt | constant-volume | volume nibble
+  const ctrl = nesPulseWrite4000((duty << 6) | 0x30 | volume);
+  const timerLow = nesPulseWrite4002(period & 0xff);
+  const timerHigh = nesPulseWrite4003((period >> 8) & 0x07);
+  const timer = nesPulseTimerFromRegs(timerLow, timerHigh.timerHigh);
+  return { ctrl, timerLow, timerHigh, timer };
+}
+
+/** Tiny battle-BGM pulse stub (register-shaped only). Still WEAK vs Gaiden NSF. */
+export const NES_APU_BATTLE_PHRASE_STUB: readonly NesApuPhraseStep[] = [
+  { period: 0x0fd, duty: 1, volume: 12 },
+  { period: 0x0be, duty: 1, volume: 10 },
+  { period: 0x0a9, duty: 2, volume: 11 },
+  { period: 0x0be, duty: 1, volume: 8 },
+  { period: 0x0fd, duty: 2, volume: 9 },
+  { period: 0x11c, duty: 2, volume: 7 },
+];
+
 function dmcKick(
   dur = 0.09,
   gain = 0.028,
