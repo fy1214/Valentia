@@ -148,6 +148,9 @@ def portrait32(im: Image.Image, mx: int, my: int) -> Image.Image:
     # Trivigesimal chin-flare pip — denser face OAM (full ROM tables still WEAK)
     chin_flare = meta16(im, mx + 2, my + 2).crop((8, 8, 16, 16))
     out.paste(chin_flare, (12, 28), chin_flare)
+    # Quattuorvigesimal brow-flare pip — denser face OAM (full ROM tables still WEAK)
+    brow_flare = meta16(im, mx, my).crop((0, 8, 8, 16))
+    out.paste(brow_flare, (4, 0), brow_flare)
     return out
 
 
@@ -253,7 +256,7 @@ def main() -> None:
         f"bank003+009+010 tertiary-pip=True quaternary-cheek-pip=True "
         f"quinary-temple-jaw-pip=True senary-chin-ear-pip=True "
         f"septenary-brow-collar-pip=True octonary-nose-cheek-pip=True "
-        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True undenary-chin-flare-pip=True duodenary-cheek-glint-pip=True tridecary-brow-glint-pip=True tetradecary-nose-glint-pip=True quindecary-lip-glint-pip=True sexdecary-temple-glint-pip=True septendecary-cheek-flare-pip=True octodecary-brow-flare-pip=True novemdecary-jaw-flare-pip=True vigesimal-ear-flare-pip=True unvigesimal-cheek-flare-pip=True duovigesimal-temple-flare-pip=True trivigesimal-chin-flare-pip=True"
+        f"nonary-lip-temple-pip=True denary-eye-brow-pip=True undenary-chin-flare-pip=True duodenary-cheek-glint-pip=True tridecary-brow-glint-pip=True tetradecary-nose-glint-pip=True quindecary-lip-glint-pip=True sexdecary-temple-glint-pip=True septendecary-cheek-flare-pip=True octodecary-brow-flare-pip=True novemdecary-jaw-flare-pip=True vigesimal-ear-flare-pip=True unvigesimal-cheek-flare-pip=True duovigesimal-temple-flare-pip=True trivigesimal-chin-flare-pip=True quattuorvigesimal-brow-flare-pip=True"
     )
 
 
