@@ -53,6 +53,8 @@ RING_PIP = (15, 25)
 CLASP_PIP = (8, 24)
 # Unvigesimal hook pip — denser dialog chrome (full ROM OAM still WEAK)
 HOOK_PIP = (11, 25)
+# Duovigesimal latch pip — denser dialog chrome (full ROM OAM still WEAK)
+LATCH2_PIP = (13, 25)
 BORDER = (248, 248, 248, 255)
 INNER = (0, 0, 104, 255)  # matches .talk-box #000068
 
@@ -128,6 +130,7 @@ def main() -> None:
     ring = tile8(bank, *RING_PIP)
     clasp = tile8(bank, *CLASP_PIP)
     hook = tile8(bank, *HOOK_PIP)
+    latch2 = tile8(bank, *LATCH2_PIP)
 
     def with_pip(base: Image.Image, pip: Image.Image, at=(0, 0)) -> Image.Image:
         out = base.copy()
@@ -165,6 +168,7 @@ def main() -> None:
         out.paste(ring, (4, 2), ring)
         out.paste(clasp, (0, 6), clasp)
         out.paste(hook, (3, 5), hook)
+        out.paste(latch2, (1, 3), latch2)
         return out
 
     tiles = {
@@ -192,7 +196,7 @@ def main() -> None:
         "septenary-corner-spark-pip=True "
         "octonary-rim-pip=True "
         "nonary-hinge-pip=True "
-        "denary-latch-pip=True undenary-bolt-pip=True duodenary-stud-pip=True tridecary-rivet-pip=True tetradecary-peg-pip=True quindecary-clip-pip=True sexdecary-pin-pip=True septendecary-bead-pip=True octodecary-knot-pip=True novemdecary-ring-pip=True vigesimal-clasp-pip=True unvigesimal-hook-pip=True"
+        "denary-latch-pip=True undenary-bolt-pip=True duodenary-stud-pip=True tridecary-rivet-pip=True tetradecary-peg-pip=True quindecary-clip-pip=True sexdecary-pin-pip=True septendecary-bead-pip=True octodecary-knot-pip=True novemdecary-ring-pip=True vigesimal-clasp-pip=True unvigesimal-hook-pip=True duovigesimal-latch-pip=True"
     )
 
 
