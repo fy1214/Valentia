@@ -2716,6 +2716,9 @@ mustInclude(
     "duovigesimal-septenary-scrape-pip=True",
     "Duovigesimal septenary pip OAM on flap",
     "Duovigesimal scrape pip OAM on hurt",
+    "trivigesimal-octonary-gash-pip=True",
+    "Trivigesimal octonary pip OAM on flap",
+    "Trivigesimal gash pip OAM on hurt",
   ],
   "dense-oam-cavalry-armor-monster-caster",
 );
