@@ -57,6 +57,8 @@ CARET_UNV21 = (11, 25)
 CARET_DUO22 = (0, 13)
 # Trivigesimal caret NE tip pip — denser blink OAM (full ROM UI tables still WEAK)
 CARET_TRI23 = (14, 14)
+# Quattuorvigesimal caret SW tip pip — denser blink OAM (full ROM UI tables still WEAK)
+CARET_QUAT24 = (12, 14)
 
 
 def tile8(im: Image.Image, tx: int, ty: int) -> Image.Image:
@@ -136,6 +138,7 @@ def main() -> None:
     u21p = colorize_caret(tile8(bank000, *CARET_UNV21), dark, mid, hi)
     d22p = colorize_caret(tile8(bank000, *CARET_DUO22), dark, mid, hi)
     t23p = colorize_caret(tile8(bank000, *CARET_TRI23), dark, mid, hi)
+    q24p = colorize_caret(tile8(bank000, *CARET_QUAT24), dark, mid, hi)
     composed = caret_on.copy()
     composed.paste(tip, (0, 0), tip)
     # Dense tertiary caret edge pip (brightens ▶ blink)
@@ -170,6 +173,7 @@ def main() -> None:
     composed.paste(u21p, (3, 5), u21p)
     composed.paste(d22p, (0, 7), d22p)
     composed.paste(t23p, (5, 5), t23p)
+    composed.paste(q24p, (3, 5), q24p)
     caret_off = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
     # 2-frame vertical atlas for cmd-caret-blink (on / off)
     atlas = Image.new("RGBA", (CELL, CELL * 2), (0, 0, 0, 0))
@@ -206,6 +210,7 @@ def main() -> None:
         "unvigesimal-caret-ne-tip-pip=True",
         "duovigesimal-caret-sw-tip-pip=True",
         "trivigesimal-caret-ne-tip-pip=True",
+        "quattuorvigesimal-caret-sw-tip-pip=True",
         "frames=2",
     )
 

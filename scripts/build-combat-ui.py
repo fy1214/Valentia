@@ -110,6 +110,8 @@ def main() -> None:
     DIGIT_NW6 = to_white(tile8(bank, 8, 14))
     # Trivigesimal digit SE mid pip — denser HUD OAM (full ROM UI tables still WEAK)
     DIGIT_SE7 = to_white(tile8(bank, 9, 14))
+    # Quattuorvigesimal digit NW mid pip — denser HUD OAM (full ROM UI tables still WEAK)
+    DIGIT_NW7 = to_white(tile8(bank, 10, 14))
     for d in digits:
         d.paste(DIGIT_EDGE, (6, 6), DIGIT_EDGE)
         d.paste(DIGIT_NW, (0, 0), DIGIT_NW)
@@ -131,6 +133,7 @@ def main() -> None:
         d.paste(DIGIT_SE6, (6, 3), DIGIT_SE6)
         d.paste(DIGIT_NW6, (1, 6), DIGIT_NW6)
         d.paste(DIGIT_SE7, (5, 1), DIGIT_SE7)
+        d.paste(DIGIT_NW7, (3, 5), DIGIT_NW7)
     heart = to_red(tile8(bank, 13, 14))
     # Dense tertiary heart pip — hand-placed; full ROM HUD OAM still WEAK
     HEART_PIP = (12, 14)
@@ -230,6 +233,10 @@ def main() -> None:
     CARET_NE7 = (8, 25)
     caret_ne7 = to_lime(tile8(bank, *CARET_NE7))
     caret.paste(caret_ne7, (4, 0), caret_ne7)
+    # Quattuorvigesimal caret SW tip pip — denser HUD OAM (full ROM UI tables still WEAK)
+    CARET_SW7 = (10, 25)
+    caret_sw7 = to_lime(tile8(bank, *CARET_SW7))
+    caret.paste(caret_sw7, (0, 6), caret_sw7)
     kan_def = to_white(tile8(bank, 0, 15))  # 守
     kan_spd = to_white(tile8(bank, 1, 15))  # 速
     kan_skl = to_white(tile8(bank, 2, 15))  # 技
@@ -258,7 +265,7 @@ def main() -> None:
         "nonary-digit-se-pip=True nonary-caret-ne-tip-pip=True "
         "denary-digit-nw-pip=True denary-caret-se-tip-pip=True "
         "undenary-digit-sw-pip=True undenary-caret-nw-tip-pip=True "
-        "duodenary-digit-ne-pip=True duodenary-caret-se-tip-pip=True tridecary-digit-se-pip=True tridecary-caret-ne-tip-pip=True tetradecary-digit-nw-pip=True tetradecary-caret-se-tip-pip=True quindecary-digit-sw-pip=True quindecary-caret-nw-tip-pip=True sexdecary-digit-ne-pip=True sexdecary-caret-se-tip-pip=True septendecary-digit-se-pip=True septendecary-caret-ne-tip-pip=True octodecary-digit-nw-pip=True octodecary-caret-sw-tip-pip=True novemdecary-digit-se-pip=True novemdecary-caret-ne-tip-pip=True vigesimal-digit-nw-pip=True vigesimal-caret-sw-tip-pip=True unvigesimal-digit-se-pip=True unvigesimal-caret-ne-tip-pip=True duovigesimal-digit-nw-pip=True duovigesimal-caret-sw-tip-pip=True trivigesimal-digit-se-pip=True trivigesimal-caret-ne-tip-pip=True"
+        "duodenary-digit-ne-pip=True duodenary-caret-se-tip-pip=True tridecary-digit-se-pip=True tridecary-caret-ne-tip-pip=True tetradecary-digit-nw-pip=True tetradecary-caret-se-tip-pip=True quindecary-digit-sw-pip=True quindecary-caret-nw-tip-pip=True sexdecary-digit-ne-pip=True sexdecary-caret-se-tip-pip=True septendecary-digit-se-pip=True septendecary-caret-ne-tip-pip=True octodecary-digit-nw-pip=True octodecary-caret-sw-tip-pip=True novemdecary-digit-se-pip=True novemdecary-caret-ne-tip-pip=True vigesimal-digit-nw-pip=True vigesimal-caret-sw-tip-pip=True unvigesimal-digit-se-pip=True unvigesimal-caret-ne-tip-pip=True duovigesimal-digit-nw-pip=True duovigesimal-caret-sw-tip-pip=True trivigesimal-digit-se-pip=True trivigesimal-caret-ne-tip-pip=True quattuorvigesimal-digit-nw-pip=True quattuorvigesimal-caret-sw-tip-pip=True"
     )
 
 
