@@ -206,13 +206,21 @@ def main() -> None:
             )
             t23 = t23_src.crop((CELL // 2, 0, CELL, CELL // 2))
             composed.paste(t23, (CELL // 2, 0), t23)
+            # Quattuorvigesimal SW tip pip from neighbor column right+13
+            # (denser overworld OAM; full ROM landmark tables still WEAK)
+            q24_gx = min(im.size[0] // CELL - 1, gx + t + 13)
+            q24_src = im.crop(
+                (q24_gx * CELL, gy * CELL, (q24_gx + 1) * CELL, (gy + 1) * CELL)
+            )
+            q24 = q24_src.crop((0, CELL // 2, CELL // 2, CELL))
+            composed.paste(q24, (0, CELL // 2), q24)
             atlas.paste(composed, (dest_x + t * CELL, 0))
     atlas.save(OUT)
     print(
         f"wrote {OUT.relative_to(ROOT)} ({atlas.size[0]}x{atlas.size[1]}) "
         "dense-overlay=True tertiary-pip=True quaternary-side-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-sw-tip-pip=True trivigesimal-ne-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-sw-tip-pip=True trivigesimal-ne-tip-pip=True quattuorvigesimal-sw-tip-pip=True"
     )
 
 

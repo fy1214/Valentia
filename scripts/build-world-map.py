@@ -135,6 +135,8 @@ def main() -> None:
     d22_pip = tile(sheet, 2, 9)
     # Trivigesimal landmark NE tip pip — denser overworld OAM (full ROM still WEAK)
     t23_pip = tile(sheet, 3, 9)
+    # Quattuorvigesimal landmark SW tip pip — denser overworld OAM (full ROM still WEAK)
+    q24_pip = tile(sheet, 4, 9)
     for x, y, t in [
         (7, 21, village),   # Ram
         (20, 14, castle),   # Zofia
@@ -208,6 +210,9 @@ def main() -> None:
             # Trivigesimal NE tip pip (full ROM overworld OAM still WEAK)
             t23 = t23_pip.crop((TW // 2, 0, TW, TW // 2))
             composed.paste(t23, (TW // 2, 0), t23)
+            # Quattuorvigesimal SW tip pip (full ROM overworld OAM still WEAK)
+            q24 = q24_pip.crop((0, TW // 2, TW // 2, TW))
+            composed.paste(q24, (0, TW // 2), q24)
             out.paste(composed, (x * TW, y * TW))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -215,7 +220,7 @@ def main() -> None:
     print(
         f"wrote {OUT} {out.size} tertiary-pip=True quaternary-flag-pip=True "
         "quinary-nw-corner-pip=True senary-se-mid-pip=True "
-        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-sw-tip-pip=True trivigesimal-ne-tip-pip=True"
+        "septenary-sw-mid-pip=True octonary-ne-mid-pip=True nonary-sw-tip-pip=True denary-se-tip-pip=True undenary-nw-tip-pip=True duodenary-se-mid-pip=True tridecary-sw-tip-pip=True tetradecary-se-tip-pip=True quindecary-nw-tip-pip=True sexdecary-se-tip-pip=True septendecary-ne-tip-pip=True octodecary-sw-tip-pip=True novemdecary-se-tip-pip=True vigesimal-nw-tip-pip=True unvigesimal-se-tip-pip=True duovigesimal-sw-tip-pip=True trivigesimal-ne-tip-pip=True quattuorvigesimal-sw-tip-pip=True"
     )
 
 
