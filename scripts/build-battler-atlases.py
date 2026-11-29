@@ -303,6 +303,9 @@ def assemble_flier_frame(bank: Image.Image, phase: int, gargoyle: bool = False) 
             # Trivigesimal octonary pip OAM on flap (full ROM tables still WEAK)
             octo = tile8(bank, 13, wing_row + 1)
             canvas.paste(octo, (10, max(0, 2 + oy)), octo)
+            # Quattuorvigesimal nonary pip OAM on flap (full ROM tables still WEAK)
+            nona = tile8(bank, 12, wing_row + 1)
+            canvas.paste(nona, (2, max(0, 8 + oy)), nona)
     return canvas
 
 
@@ -873,6 +876,9 @@ def assemble_hurt_flash(
     # Trivigesimal gash pip OAM on hurt (full ROM tables still WEAK)
     gash_t = tile8(flash_bank, 2, 19)
     canvas.paste(gash_t, (10, 12), gash_t)
+    # Quattuorvigesimal welt pip OAM on hurt (full ROM tables still WEAK)
+    welt_q = tile8(flash_bank, 3, 19)
+    canvas.paste(welt_q, (6, 2), welt_q)
     return canvas
 
 
@@ -1065,6 +1071,7 @@ def main() -> None:
         "unvigesimal-senary-nick-pip=True",
         "duovigesimal-septenary-scrape-pip=True",
         "trivigesimal-octonary-gash-pip=True",
+        "quattuorvigesimal-nonary-welt-pip=True",
         "cell",
         CELL,
         "bank000",
